@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"/>
 <meta name="viewport" content="width=1280"/>
-<title>Paz Tobar</title>
+<title>Paz Tobar — Diseño escénico</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -377,7 +377,7 @@ const TWEAKS_DEFAULTS = /*EDITMODE-BEGIN*/{
 const I18N = {
   es: {
     // Nav
-    nav_index: 'Inicio', nav_works: 'Obras', nav_about: 'Biografía', nav_contact: 'Contacto',
+    nav_hub: '← Paz Tobar', nav_index: 'Inicio', nav_works: 'Obras', nav_about: 'Biografía', nav_contact: 'Contacto',
     // Landing
     land_badge: 'En producción — Infancias desplazadas · 2026',
     land_tagline: 'Artista visual que trabaja en la intersección entre performance, escenografía e imagen. Basada en Santiago.',
@@ -468,7 +468,7 @@ const I18N = {
     ],
   },
   en: {
-    nav_index: 'Index', nav_works: 'Works', nav_about: 'About', nav_contact: 'Contact',
+    nav_hub: '← Paz Tobar', nav_index: 'Index', nav_works: 'Works', nav_about: 'About', nav_contact: 'Contact',
     land_badge: 'Currently in production — Infancias desplazadas · 2026',
     land_tagline: 'Visual artist working at the intersection of performance, scenography, and image. Based in Santiago.',
     land_cta: 'View works', land_cta_sub: '— 05 selected',
@@ -560,46 +560,46 @@ const FORMSPREE_ID = 'YOUR_FORM_ID'; // Replace with your Formspree form ID (e.g
 // ── Images ──────────────────────────────────────────────────────────────────
 const IMGS = {
   sirena: [
-    'images/sirena-01.jpg',
-    'images/sirena-02.jpg',
-    'images/sirena-03.jpg',
+    '../images/sirena-01.jpg',
+    '../images/sirena-02.jpg',
+    '../images/sirena-03.jpg',
   ],
   process: [
-    'images/sirena-bitacora-01.jpg',
-    'images/sirena-bitacora-02.jpg',
-    'images/sirena-bitacora-03.jpg',
+    '../images/sirena-bitacora-01.jpg',
+    '../images/sirena-bitacora-02.jpg',
+    '../images/sirena-bitacora-03.jpg',
   ],
   dibujos: [
-    'images/obras/dibujos/portada.webp',
-    'images/obras/dibujos/autoretrato-01.webp',
-    'images/obras/dibujos/autoretrato-02.webp',
-    'images/obras/dibujos/autoretrato-04.webp',
-    'images/obras/dibujos/autoretrato-05.webp',
-    'images/obras/dibujos/autoretrato-06.webp',
-    'images/obras/dibujos/el-grito-el-grito-el-grito.webp',
-    'images/obras/dibujos/familia.webp',
-    'images/obras/dibujos/flores-amarillas.webp',
-    'images/obras/dibujos/luna.webp',
-    'images/obras/dibujos/maestra-vida.webp',
-    'images/obras/dibujos/mama.webp',
-    'images/obras/dibujos/miguel-barrios.webp',
-    'images/obras/dibujos/milicos.webp',
-    'images/obras/dibujos/mujer-de-kao.webp',
-    'images/obras/dibujos/mujer-yamana.webp',
-    'images/obras/dibujos/mujer.webp',
-    'images/obras/dibujos/multitud.webp',
-    'images/obras/dibujos/valparaiso.webp',
-    'images/obras/dibujos/vera.webp',
-    'images/obras/dibujos/violeta.webp',
+    '../images/obras/dibujos/portada.webp',
+    '../images/obras/dibujos/autoretrato-01.webp',
+    '../images/obras/dibujos/autoretrato-02.webp',
+    '../images/obras/dibujos/autoretrato-04.webp',
+    '../images/obras/dibujos/autoretrato-05.webp',
+    '../images/obras/dibujos/autoretrato-06.webp',
+    '../images/obras/dibujos/el-grito-el-grito-el-grito.webp',
+    '../images/obras/dibujos/familia.webp',
+    '../images/obras/dibujos/flores-amarillas.webp',
+    '../images/obras/dibujos/luna.webp',
+    '../images/obras/dibujos/maestra-vida.webp',
+    '../images/obras/dibujos/mama.webp',
+    '../images/obras/dibujos/miguel-barrios.webp',
+    '../images/obras/dibujos/milicos.webp',
+    '../images/obras/dibujos/mujer-de-kao.webp',
+    '../images/obras/dibujos/mujer-yamana.webp',
+    '../images/obras/dibujos/mujer.webp',
+    '../images/obras/dibujos/multitud.webp',
+    '../images/obras/dibujos/valparaiso.webp',
+    '../images/obras/dibujos/vera.webp',
+    '../images/obras/dibujos/violeta.webp',
   ],
 };
 
 const WORKS = [
-  { id:'sujeto',      num:'01', year:'2026', hero: IMGS.process[1], cover: 'images/obras/sujeto/portada/portadasujeto01.jpg' },
-  { id:'infancias',   num:'02', year:'2026', hero: IMGS.sirena[2],  cover: 'images/obras/infancias/portada/portadainfa01.jpg' },
-  { id:'sirena',      num:'03', year:'2025', hero: IMGS.sirena[1],  cover: 'images/obras/sirena/portada/portadasirena01.jpg' },
-  { id:'resiste',     num:'04', year:'2023', hero: IMGS.sirena[0],  cover: 'images/obras/resiste/portada/portadaresiste01.jpeg' },
-  { id:'etlamar',     num:'05', year:'2021', hero: IMGS.process[0], cover: 'images/obras/et-la-mer/portada/portadaetlamer01.jpeg' },
+  { id:'sujeto',      num:'01', year:'2026', hero: IMGS.process[1], cover: '../images/obras/sujeto/portada/portadasujeto01.webp' },
+  { id:'infancias',   num:'02', year:'2026', hero: IMGS.sirena[2],  cover: '../images/obras/infancias/portada/portadainfa01.webp' },
+  { id:'sirena',      num:'03', year:'2025', hero: IMGS.sirena[1],  cover: '../images/obras/sirena/portada/portadasirena01.webp' },
+  { id:'resiste',     num:'04', year:'2023', hero: IMGS.sirena[0],  cover: '../images/obras/resiste/portada/portadaresiste01.webp' },
+  { id:'etlamar',     num:'05', year:'2021', hero: IMGS.process[0], cover: '../images/obras/et-la-mer/portada/portadaetlamer01.webp' },
 ];
 
 // ── Nav ──────────────────────────────────────────────────────────────────────
@@ -624,6 +624,7 @@ function Nav({ page, setPage, tweaks, setTweaks }) {
             </a>
           </li>
         ))}
+        <li><a href="../" title="paztobar.github.io">{t.nav_hub}</a></li>
         <li style={{ marginLeft: 'auto', display: 'flex', gap: 12 }}>
           <button onClick={() => setTweaks({ ...tweaks, lang: 'es' })}
             style={{ background: 'none', border: 'none', color: lang === 'es' ? 'var(--ink)' : 'var(--ink-dim)', cursor: 'pointer', fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', fontFamily: "'JetBrains Mono', monospace", transition: 'color 200ms' }}>
