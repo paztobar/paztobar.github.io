@@ -212,6 +212,25 @@ body { overflow-x: hidden; }
 }
 .gallery-img:hover { filter:none; }
 
+/* Landing covers */
+.cover-list { display:flex; flex-direction:column; gap:3px; }
+.cover-item {
+  position:relative;
+  aspect-ratio:16/9;
+  /* fits the viewport below the fixed nav so each snapped photo is fully visible */
+  width:min(100%, calc((100vh - 96px) * 16 / 9));
+  margin:0 auto;
+  background-size:cover; background-position:center;
+  cursor:pointer; overflow:hidden;
+}
+.cover-title {
+  position:absolute; left:16px; bottom:16px;
+  background:#000; color:var(--ink);
+  padding:8px 12px;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px; letter-spacing:0.22em; text-transform:uppercase;
+}
+
 /* --- About --- */
 .about-statement {
   padding:160px 48px 72px;
@@ -576,11 +595,11 @@ const IMGS = {
 };
 
 const WORKS = [
-  { id:'sujeto',      num:'01', year:'2026', hero: IMGS.process[1] },
-  { id:'infancias',   num:'02', year:'2026', hero: IMGS.sirena[2] },
-  { id:'sirena',      num:'03', year:'2025', hero: IMGS.sirena[1] },
-  { id:'resiste',     num:'04', year:'2023', hero: IMGS.sirena[0] },
-  { id:'etlamar',     num:'05', year:'2021', hero: IMGS.process[0] },
+  { id:'sujeto',      num:'01', year:'2026', hero: IMGS.process[1], cover: 'images/obras/sujeto/portada/portadasujeto01.jpg' },
+  { id:'infancias',   num:'02', year:'2026', hero: IMGS.sirena[2],  cover: 'images/obras/infancias/portada/portadainfa01.jpg' },
+  { id:'sirena',      num:'03', year:'2025', hero: IMGS.sirena[1],  cover: 'images/obras/sirena/portada/portadasirena01.jpg' },
+  { id:'resiste',     num:'04', year:'2023', hero: IMGS.sirena[0],  cover: 'images/obras/resiste/portada/portadaresiste01.jpeg' },
+  { id:'etlamar',     num:'05', year:'2021', hero: IMGS.process[0], cover: 'images/obras/et-la-mer/portada/portadaetlamer01.jpeg' },
 ];
 
 // ── Nav ──────────────────────────────────────────────────────────────────────
@@ -632,6 +651,72 @@ function Landing({ setPage, motion }) {
     const iv = setInterval(() => setCur(c => (c + 1) % slides.length), 7000);
     return () => clearInterval(iv);
   }, [motion]);
+
+  // Section-by-section scrolling: hero → each cover (centered below the nav) → footer.
+  // Done in JS because CSS mandatory snap swallows small wheel steps on long sections.
+  useEffect(() => {
+    const NAV_H = 64;
+    let locked = false;
+    let touchY = null;
+
+    const targets = () => {
+      const max = document.documentElement.scrollHeight - innerHeight;
+      const covers = [...document.querySelectorAll('.cover-item')].map(el => {
+        const r = el.getBoundingClientRect();
+        return scrollY + r.top + r.height / 2 - (NAV_H + (innerHeight - NAV_H) / 2);
+      });
+      return [0, ...covers, max].map(y => Math.round(Math.max(0, Math.min(max, y))));
+    };
+    const step = dir => {
+      if (locked) return;
+      const ts = targets();
+      const y = scrollY;
+      const next = dir > 0 ? ts.find(t => t > y + 2) : [...ts].reverse().find(t => t < y - 2);
+      if (next === undefined) return;
+      locked = true;
+      window.scrollTo({ top: next, behavior: 'smooth' });
+      // stay locked until the animation ends and trackpad inertia has stopped
+      const release = () => { if (Date.now() - lastWheel > 200) locked = false; else setTimeout(release, 100); };
+      setTimeout(release, 900);
+    };
+
+    let lastWheel = 0;
+    const onWheel = e => {
+      e.preventDefault();
+      lastWheel = Date.now();
+      if (Math.abs(e.deltaY) < 4) return;
+      step(Math.sign(e.deltaY));
+    };
+    const onKey = e => {
+      if (e.target.closest('input, textarea')) return;
+      const down = ['ArrowDown', 'PageDown', ' '].includes(e.key);
+      const up = ['ArrowUp', 'PageUp'].includes(e.key);
+      if (!down && !up) return;
+      e.preventDefault();
+      step(down ? 1 : -1);
+    };
+    const onTouchStart = e => { touchY = e.touches[0].clientY; };
+    const onTouchMove = e => { if (touchY !== null) e.preventDefault(); };
+    const onTouchEnd = e => {
+      if (touchY === null) return;
+      const dy = touchY - e.changedTouches[0].clientY;
+      touchY = null;
+      if (Math.abs(dy) > 30) step(Math.sign(dy));
+    };
+
+    window.addEventListener('wheel', onWheel, { passive: false });
+    window.addEventListener('keydown', onKey);
+    window.addEventListener('touchstart', onTouchStart, { passive: true });
+    window.addEventListener('touchmove', onTouchMove, { passive: false });
+    window.addEventListener('touchend', onTouchEnd);
+    return () => {
+      window.removeEventListener('wheel', onWheel);
+      window.removeEventListener('keydown', onKey);
+      window.removeEventListener('touchstart', onTouchStart);
+      window.removeEventListener('touchmove', onTouchMove);
+      window.removeEventListener('touchend', onTouchEnd);
+    };
+  }, []);
 
   const works_marquee = [...WORKS, ...WORKS].map((w, i) => (
     <span key={i} className="marquee-item">
@@ -693,24 +778,16 @@ function Landing({ setPage, motion }) {
       {/* Works index list below hero */}
       <div style={{ padding: '80px 48px 40px', borderBottom: '1px solid var(--line)' }}>
         <div className="eyebrow mute" style={{ marginBottom: 32 }}>{t.land_index_label}</div>
-        {WORKS.filter(w => w.id !== 'otros').map(w => (
-          <div key={w.id}
-            onClick={() => { setPage('portfolio'); window.scrollTo(0,0); }}
-            style={{
-              display: 'grid', gridTemplateColumns: '40px 1fr auto auto',
-              gap: 28, padding: '20px 0',
-              borderBottom: '1px solid var(--line)',
-              alignItems: 'baseline', cursor: 'pointer',
-            }}
-            onMouseEnter={e => e.currentTarget.style.opacity = '0.7'}
-            onMouseLeave={e => e.currentTarget.style.opacity = '1'}
-          >
-            <span className="mono" style={{ fontSize: 10, color: 'var(--ink-mute)', letterSpacing: '0.2em' }}>{w.num}</span>
-            <span style={{ fontSize: 22, letterSpacing: '-0.01em' }}>{t.titles[w.id]}</span>
-            <span className="mono" style={{ fontSize: 10, color: 'var(--ink-mute)', letterSpacing: '0.15em', textTransform: 'uppercase' }}>{t.work_kinds[w.id]}</span>
-            <span className="mono" style={{ fontSize: 11, color: 'var(--ink-dim)' }}>{w.year}</span>
-          </div>
-        ))}
+        <div className="cover-list">
+          {WORKS.map(w => (
+            <div key={w.id} className="cover-item"
+              style={{ backgroundImage: `url(${w.cover})` }}
+              onClick={() => { localStorage.setItem('pt.work', w.id); setPage('portfolio'); window.scrollTo(0,0); }}
+            >
+              <span className="cover-title">{t.titles[w.id]}</span>
+            </div>
+          ))}
+        </div>
       </div>
 
       <SiteFooter setPage={setPage} />
