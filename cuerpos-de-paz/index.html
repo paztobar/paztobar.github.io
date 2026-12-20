@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obras — Cuerpos de Paz</title>
+<meta name="description" content="Cuerpos de Paz: cerámica y escultura de Paz Tobar. Macetas escultóricas, Colección 2026.">
+<script>document.documentElement.classList.add('js');</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="./">Cuerpos de Paz</a>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="./" aria-current="page">Obras</a></li>
+        <li><a href="acerca.html">Acerca de</a></li>
+        <li><a href="contacto.html">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="obras-intro">
+      <h1 class="titulo-serif">Obras</h1>
+      <ol class="indice">
+        <li><a href="#macetas"><span>01</span>Macetas escultóricas</a></li>
+        <li><a href="#otros-proyectos"><span>02</span>Otros proyectos</a></li>
+        <li><a href="#archivo"><span>03</span>Archivo</a></li>
+      </ol>
+    </section>
+
+    <section class="seccion" id="macetas" aria-labelledby="t-macetas">
+      <div class="seccion-cabeza">
+        <h2 class="titulo-serif" id="t-macetas">Macetas escultóricas</h2>
+        <span class="etiqueta">01</span>
+      </div>
+      <div class="coleccion-cabeza">
+        <h3 class="titulo-serif">Colección 2026</h3>
+        <p>[Texto breve sobre la colección: cómo nacen estas macetas, qué materiales y esmaltes usa, y la idea de la planta como cuerpo que habita la pieza.]</p>
+      </div>
+      <div class="dispersas" id="coleccion"></div>
+      <noscript><p>Activa JavaScript para ver la colección, o escribe a ptobarmiranda@gmail.com.</p></noscript>
+    </section>
+
+    <section class="seccion" id="otros-proyectos" aria-labelledby="t-otros">
+      <div class="seccion-cabeza">
+        <h2 class="titulo-serif" id="t-otros">Otros proyectos</h2>
+        <span class="etiqueta">02</span>
+      </div>
+      <div class="proyectos" id="proyectos"></div>
+    </section>
+
+    <section class="seccion" id="archivo" aria-labelledby="t-archivo">
+      <div class="seccion-cabeza">
+        <h2 class="titulo-serif" id="t-archivo">Archivo</h2>
+        <span class="etiqueta">03</span>
+      </div>
+      <div class="archivo" id="archivo-lista"></div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <span>© Paz Tobar Miranda</span>
+    <nav aria-label="Otros sitios">
+      <a href="../">← Paz Tobar</a>
+      <a href="../diseno-escenico/">Diseño escénico</a>
+      <a href="../maquillaje/">Maquillaje</a>
+    </nav>
+  </footer>
+
+  <script src="datos.js"></script>
+  <script src="obras.js"></script>
+</body>
+</html>

@@ -20,22 +20,34 @@ Este es un sitio web estático y responsivo que funciona como galería digital d
 
 ## Estructura del Proyecto
 
+El sitio es una portada con tres subsitios:
+
 ```
 paztobar.github.io/
-├── index.html              # Página principal (HTML)
-├── hifi.css               # Estilos principales
-├── images/                # Activos visuales del sitio
-│   ├── obras/            # Galerías de obras de arte
-│   ├── biografia/        # Imágenes de la sección de biografía
-│   ├── inicio/           # Recursos para la página de inicio
-│   └── contacto/         # Elementos visuales de contacto
-├── raw_content/          # Fuente de contenido estructurado
-│   ├── OBRAS/            # Subcategorías de obras artísticas
-│   ├── BIOGRAFIA/        # Contenido de la biografía
-│   ├── INICIO/           # Contenido de inicio
-│   └── CONTACTO/         # Información de contacto
-└── .gitignore            # Archivos excluidos del versionamiento
+├── index.html              # Portada: 3 accesos (Cuerpos de Paz / Diseño escénico / Maquillaje)
+├── img/portada/            # Imágenes de la portada
+├── cuerpos-de-paz/         # 1. Cerámica y escultura
+│   ├── index.html          #    Obras: Macetas escultóricas (Colección 2026), Otros proyectos, Archivo
+│   ├── acerca.html         #    Acerca de
+│   ├── contacto.html       #    Contacto
+│   ├── datos.js            #    ← CONTENIDO EDITABLE: piezas, disponibilidad, proyectos, archivo
+│   ├── obras.js / estilos.css
+│   └── img/                #    Fotos (coleccion-2026/, proyectos/, archivo/)
+├── diseno-escenico/        # 2. Diseño escénico (teatro, cine, performance)
+│   ├── index.html
+│   └── hifi.css
+├── maquillaje/             # 3. Maquillaje (en construcción)
+├── images/                 # Imágenes del sitio de diseño escénico
+└── raw_content/            # Material fuente (no se publica)
 ```
+
+### Agregar una maceta a la Colección 2026
+
+1. Convertir la foto a WebP: `cwebp -q 80 -resize 0 1800 foto.jpg -o cuerpos-de-paz/img/coleccion-2026/nombre.webp`
+2. Agregar una entrada en `window.COLECCION_2026` de `cuerpos-de-paz/datos.js`
+   (`estado`: `'disponible'`, `'reservada'` o `'vendida'`).
+
+Nota: `images/obras/.gitignore` excluye `.jpg`/`.jpeg`; usar `.webp` para que las imágenes se publiquen.
 
 ### Carpetas Principales
 
