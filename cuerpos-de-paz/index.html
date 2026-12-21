@@ -5,41 +5,61 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Obras — Cuerpos de Paz</title>
 <meta name="description" content="Cuerpos de Paz: cerámica y escultura de Paz Tobar. Macetas escultóricas, Colección 2026.">
-<script>document.documentElement.classList.add('js');</script>
+<script>
+  (function () {
+    var r = document.documentElement, t;
+    r.classList.add('js');
+    try { t = localStorage.getItem('cdp.tema'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+    r.dataset.tema = t;
+  })();
+</script>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
   <header class="cabecera">
     <a class="marca" href="./">Cuerpos de Paz</a>
-    <nav aria-label="Principal">
-      <ul class="menu">
-        <li><a href="./" aria-current="page">Obras</a></li>
-        <li><a href="acerca.html">Acerca de</a></li>
-        <li><a href="contacto.html">Contacto</a></li>
-      </ul>
-    </nav>
+    <div class="cabecera-der">
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li class="con-sub">
+            <a href="./" aria-current="page">Obras</a><button class="sub-abrir" type="button" aria-expanded="false" aria-controls="sub-obras" aria-label="Secciones de Obras"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+            <ul class="submenu" id="sub-obras">
+              <li><a href="./#macetas">Macetas escultóricas</a></li>
+              <li><a href="./#otros-proyectos">Otros proyectos</a></li>
+              <li><a href="./#archivo">Archivo</a></li>
+            </ul>
+          </li>
+          <li><a href="acerca.html">Acerca de</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <button class="tema" type="button" title="Modo claro / oscuro" aria-label="Cambiar modo claro u oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+    </div>
   </header>
 
   <main>
     <section class="obras-intro">
-      <h1 class="titulo-serif">Obras</h1>
+      <h1 class="titulo">Obras</h1>
       <ol class="indice">
-        <li><a href="#macetas"><span>01</span>Macetas escultóricas</a></li>
-        <li><a href="#otros-proyectos"><span>02</span>Otros proyectos</a></li>
-        <li><a href="#archivo"><span>03</span>Archivo</a></li>
+        <li><a href="#macetas">Macetas escultóricas</a></li>
+        <li><a href="#otros-proyectos">Otros proyectos</a></li>
+        <li><a href="#archivo">Archivo</a></li>
       </ol>
     </section>
 
     <section class="seccion" id="macetas" aria-labelledby="t-macetas">
       <div class="seccion-cabeza">
-        <h2 class="titulo-serif" id="t-macetas">Macetas escultóricas</h2>
-        <span class="etiqueta">01</span>
+        <h2 class="titulo" id="t-macetas">Macetas escultóricas</h2>
       </div>
       <div class="coleccion-cabeza">
-        <h3 class="titulo-serif">Colección 2026</h3>
+        <h3 class="titulo">Colección 2026</h3>
         <p>[Texto breve sobre la colección: cómo nacen estas macetas, qué materiales y esmaltes usa, y la idea de la planta como cuerpo que habita la pieza.]</p>
       </div>
       <div class="dispersas" id="coleccion"></div>
@@ -48,16 +68,14 @@
 
     <section class="seccion" id="otros-proyectos" aria-labelledby="t-otros">
       <div class="seccion-cabeza">
-        <h2 class="titulo-serif" id="t-otros">Otros proyectos</h2>
-        <span class="etiqueta">02</span>
+        <h2 class="titulo" id="t-otros">Otros proyectos</h2>
       </div>
       <div class="proyectos" id="proyectos"></div>
     </section>
 
     <section class="seccion" id="archivo" aria-labelledby="t-archivo">
       <div class="seccion-cabeza">
-        <h2 class="titulo-serif" id="t-archivo">Archivo</h2>
-        <span class="etiqueta">03</span>
+        <h2 class="titulo" id="t-archivo">Archivo</h2>
       </div>
       <div class="archivo" id="archivo-lista"></div>
     </section>
@@ -74,5 +92,6 @@
 
   <script src="datos.js"></script>
   <script src="obras.js"></script>
+  <script src="sitio.js"></script>
 </body>
 </html>

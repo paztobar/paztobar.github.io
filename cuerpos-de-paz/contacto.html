@@ -4,25 +4,47 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Contacto — Cuerpos de Paz</title>
+<script>
+  (function () {
+    var r = document.documentElement, t;
+    r.classList.add('js');
+    try { t = localStorage.getItem('cdp.tema'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+    r.dataset.tema = t;
+  })();
+</script>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
   <header class="cabecera">
     <a class="marca" href="./">Cuerpos de Paz</a>
-    <nav aria-label="Principal">
-      <ul class="menu">
-        <li><a href="./">Obras</a></li>
-        <li><a href="acerca.html">Acerca de</a></li>
-        <li><a href="contacto.html" aria-current="page">Contacto</a></li>
-      </ul>
-    </nav>
+    <div class="cabecera-der">
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li class="con-sub">
+            <a href="./">Obras</a><button class="sub-abrir" type="button" aria-expanded="false" aria-controls="sub-obras" aria-label="Secciones de Obras"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
+            <ul class="submenu" id="sub-obras">
+              <li><a href="./#macetas">Macetas escultóricas</a></li>
+              <li><a href="./#otros-proyectos">Otros proyectos</a></li>
+              <li><a href="./#archivo">Archivo</a></li>
+            </ul>
+          </li>
+          <li><a href="acerca.html">Acerca de</a></li>
+          <li><a href="contacto.html" aria-current="page">Contacto</a></li>
+        </ul>
+      </nav>
+      <button class="tema" type="button" title="Modo claro / oscuro" aria-label="Cambiar modo claro u oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+    </div>
   </header>
 
   <main class="contacto">
-    <h1 class="titulo-serif">Contacto</h1>
+    <h1 class="titulo">Contacto</h1>
     <p class="lede">Para consultas sobre piezas disponibles, encargos o colaboraciones, escríbeme.</p>
     <dl>
       <div><dt>Correo</dt><dd><a href="mailto:ptobarmiranda@gmail.com?subject=Consulta%20—%20Cuerpos%20de%20Paz">ptobarmiranda@gmail.com</a></dd></div>
@@ -40,5 +62,6 @@
       <a href="../maquillaje/">Maquillaje</a>
     </nav>
   </footer>
+  <script src="sitio.js"></script>
 </body>
 </html>
