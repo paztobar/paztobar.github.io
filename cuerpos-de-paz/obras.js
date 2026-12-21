@@ -62,7 +62,7 @@
       : '<div class="sin-foto">Foto pendiente</div>';
     return `
       <article class="pieza aparece" style="--col:${pos.col};--row:${pos.row};--y:${pos.y || 0}">
-        <h4 class="pieza-nombre titulo-serif">${esc(p.nombre)}</h4>
+        <h4 class="pieza-nombre titulo">${esc(p.nombre)}</h4>
         <figure>${foto}</figure>
         <div class="pieza-pie">
           <p class="pieza-desc">${esc(p.descripcion)}</p>
@@ -83,7 +83,7 @@
     return `
       <article class="proyecto aparece">
         <figure><img src="${esc(p.imagen)}" alt="${esc(p.titulo)}" loading="lazy" decoding="async"></figure>
-        <div class="proyecto-pie"><h3 class="titulo-serif">${esc(p.titulo)}</h3><span class="etiqueta">${esc(p.anio)}</span></div>
+        <div class="proyecto-pie"><h3 class="titulo">${esc(p.titulo)}</h3><span class="etiqueta">${esc(p.anio)}</span></div>
         <p>${esc(p.descripcion)}</p>
       </article>`;
   }

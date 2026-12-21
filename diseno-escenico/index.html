@@ -2,8 +2,11 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"/>
-<meta name="viewport" content="width=1280"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
 <title>Paz Tobar — Diseño escénico</title>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -353,6 +356,113 @@ a.contact-link-val:hover { color:var(--accent); }
   transition:background 150ms, color 150ms;
 }
 .tog-btn.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+
+/* --- Clases de layout (antes estilos inline) --- */
+.nav-toggle { display:none; }
+.land-index { padding:80px 48px 40px; border-bottom:1px solid var(--line); }
+.case-body { display:grid; grid-template-columns:1fr 1fr; gap:56px; padding:72px 56px; border-bottom:1px solid var(--line); }
+.case-stmt { font-size:26px; line-height:1.35; margin:0; letter-spacing:-0.01em; }
+.case-process-img { height:500px; background-size:cover; background-position:center; filter:grayscale(0.1); }
+.case-pad { padding-left:56px; padding-right:56px; }
+.case-gallery { padding:56px 56px 0; border-bottom:1px solid var(--line); }
+.gallery-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+.case-next { padding:48px 56px; display:flex; justify-content:space-between; align-items:center; gap:24px; }
+.case-next-title { font-size:36px; font-weight:700; letter-spacing:-0.02em; }
+.about-lede { font-size:24px; line-height:1.4; margin:0; letter-spacing:-0.01em; max-width:30ch; }
+.about-img { height:580px; background-size:cover; background-position:center; filter:grayscale(0.2) contrast(1.05); }
+.about-resume { padding:0 48px 80px; border-top:1px solid var(--line); }
+.contact-img { min-height:600px; }
+.contact-img-text { position:absolute; left:48px; bottom:48px; right:24px; }
+.contact-lets { font-size:80px; line-height:0.9; }
+
+/* --- Tablet --- */
+@media (max-width: 1024px) {
+  .pf-grid { grid-template-columns:220px 1fr; }
+  .case-meta-grid { grid-template-columns:repeat(2,1fr); }
+  .case-meta-cell:nth-child(2) { border-right:none; }
+  .case-meta-cell:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+  .contact-lets { font-size:64px; }
+}
+
+/* --- Celular --- */
+@media (max-width: 760px) {
+  /* Nav: botón Menú + panel a pantalla completa */
+  .site-nav, .site-nav.scrolled { padding:16px 20px; }
+  .site-nav.scrolled, .site-nav.is-open { background:rgba(10,9,8,0.92); }
+  .nav-toggle {
+    display:block; position:relative; z-index:2;
+    background:none; border:1px solid var(--line-2); color:var(--ink);
+    padding:8px 12px; cursor:pointer;
+    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.22em; text-transform:uppercase;
+  }
+  .site-nav ul {
+    display:none; position:fixed; inset:0; z-index:1;
+    flex-direction:column; justify-content:center; gap:28px;
+    padding:96px 24px 40px; background:var(--bg);
+  }
+  .site-nav.is-open ul { display:flex; }
+  .site-nav.is-open { backdrop-filter:none; -webkit-backdrop-filter:none; }
+  .site-nav .brand { position:relative; z-index:2; }
+  .site-nav ul a { font-size:14px; }
+  .site-nav .nav-lang { margin-left:0 !important; margin-top:20px; }
+  .site-nav .nav-lang button { font-size:12px !important; }
+  body.nav-locked { overflow:hidden; }
+
+  /* Portada */
+  .hero-content { padding:0 20px 32px; }
+  .hero-meta-bar { gap:16px; }
+  .hero-meta-bar .btn { padding:12px 16px; font-size:10px; white-space:nowrap; }
+  .hero-meta-bar .btn span { display:none; }
+  .pill { font-size:9px; letter-spacing:0.14em; }
+  .land-index { padding:56px 20px 32px; }
+  .cover-item { width:100%; }
+
+  /* Obras: la barra lateral pasa a una fila deslizable */
+  .pf-grid { display:block; }
+  .pf-sidebar {
+    position:static; height:auto; border-right:none; border-bottom:1px solid var(--line);
+    display:flex; overflow-x:auto; overflow-y:hidden; padding-top:64px;
+    -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity;
+  }
+  .pf-sidebar-head, .pf-sidebar > div:last-child { display:none; }
+  .work-item { flex:0 0 auto; min-width:150px; padding:14px 18px; border-bottom:none; border-right:1px solid var(--line); scroll-snap-align:start; }
+  .work-item.is-active::before { top:auto; right:0; width:auto; height:2px; }
+  .work-title { font-size:15px; white-space:nowrap; }
+
+  .case-hero { height:68vh; }
+  .case-hero-text { padding:24px 20px 28px; }
+  .case-meta-cell { padding:16px 20px; }
+  .case-body { grid-template-columns:1fr; gap:36px; padding:44px 20px; }
+  .case-stmt { font-size:21px; }
+  .case-process-img { height:260px; }
+  .case-pad { padding-left:20px; padding-right:20px; }
+  .case-gallery { padding:40px 20px 0; }
+  .gallery-3 { grid-template-columns:1fr 1fr; }
+  .case-next { padding:36px 20px; flex-direction:column; align-items:flex-start; }
+  .case-next-title { font-size:28px; }
+
+  /* Biografía */
+  .about-statement { padding:110px 20px 48px; }
+  .about-body { grid-template-columns:1fr; gap:40px; padding:48px 20px; }
+  .about-lede { font-size:20px; }
+  .about-img { height:420px; }
+  .about-resume { padding:0 20px 56px; }
+  .resume-row { grid-template-columns:72px 1fr; gap:4px 12px; }
+  .resume-row > :last-child { grid-column:2; }
+
+  /* Contacto */
+  .contact-grid { grid-template-columns:1fr; min-height:0; }
+  .contact-img { min-height:380px; }
+  .contact-img-text { left:20px; bottom:24px; }
+  .contact-lets { font-size:48px; }
+  .contact-form { padding:44px 20px 56px; }
+  .contact-link-row { grid-template-columns:90px 1fr; }
+  .contact-link-val { font-size:16px; overflow-wrap:anywhere; }
+
+  /* Pie */
+  .footer { grid-template-columns:1fr; padding:44px 20px 32px; gap:28px; }
+  .footer-bottom { flex-direction:column; gap:8px; margin-top:16px; }
+}
 </style>
 </head>
 <body class="noise">
@@ -611,21 +721,26 @@ function Nav({ page, setPage, tweaks, setTweaks }) {
     window.addEventListener('scroll', h, { passive: true });
     return () => window.removeEventListener('scroll', h);
   }, []);
+  const [open, setOpen] = useState(false);
+  useEffect(() => { document.body.classList.toggle('nav-locked', open); }, [open]);
   const links = [['landing', t.nav_index],['portfolio', t.nav_works],['about', t.nav_about],['contact', t.nav_contact]];
   return (
-    <nav className={`site-nav ${scrolled ? 'scrolled' : ''}`}>
-      <div className="brand" onClick={() => { setPage('landing'); window.scrollTo(0,0); }}>PAZ TOBAR</div>
+    <nav className={`site-nav ${scrolled ? 'scrolled' : ''} ${open ? 'is-open' : ''}`}>
+      <div className="brand" onClick={() => { setOpen(false); setPage('landing'); window.scrollTo(0,0); }}>PAZ TOBAR</div>
+      <button className="nav-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
+        {open ? (lang === 'es' ? 'Cerrar' : 'Close') : (lang === 'es' ? 'Menú' : 'Menu')}
+      </button>
       <ul>
         {links.map(([id, label]) => (
           <li key={id}>
             <a href="#" className={page === id ? 'is-active' : ''}
-               onClick={e => { e.preventDefault(); setPage(id); window.scrollTo(0,0); }}>
+               onClick={e => { e.preventDefault(); setOpen(false); setPage(id); window.scrollTo(0,0); }}>
               {label}
             </a>
           </li>
         ))}
         <li><a href="../" title="paztobar.github.io">{t.nav_hub}</a></li>
-        <li style={{ marginLeft: 'auto', display: 'flex', gap: 12 }}>
+        <li className="nav-lang" style={{ marginLeft: 'auto', display: 'flex', gap: 12 }}>
           <button onClick={() => setTweaks({ ...tweaks, lang: 'es' })}
             style={{ background: 'none', border: 'none', color: lang === 'es' ? 'var(--ink)' : 'var(--ink-dim)', cursor: 'pointer', fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', fontFamily: "'JetBrains Mono', monospace", transition: 'color 200ms' }}>
             ES
@@ -656,6 +771,7 @@ function Landing({ setPage, motion }) {
   // Section-by-section scrolling: hero → each cover (centered below the nav) → footer.
   // Done in JS because CSS mandatory snap swallows small wheel steps on long sections.
   useEffect(() => {
+    if (window.matchMedia('(max-width: 760px), (pointer: coarse)').matches) return;
     const NAV_H = 64;
     let locked = false;
     let touchY = null;
@@ -746,7 +862,7 @@ function Landing({ setPage, motion }) {
               <span className="dot" />
               {t.land_badge}
             </div>
-            <h1 className="display" style={{ fontSize: 'clamp(96px, 16vw, 240px)', margin: 0, lineHeight: 0.87 }}>
+            <h1 className="display" style={{ fontSize: 'clamp(72px, 16vw, 240px)', margin: 0, lineHeight: 0.87 }}>
               PAZ<br/>TOBAR
             </h1>
             <p style={{ fontSize: 17, lineHeight: 1.5, color: 'var(--ink-dim)', margin: '28px 0 0', maxWidth: '44ch' }}>
@@ -777,7 +893,7 @@ function Landing({ setPage, motion }) {
       </div>
 
       {/* Works index list below hero */}
-      <div style={{ padding: '80px 48px 40px', borderBottom: '1px solid var(--line)' }}>
+      <div className="land-index">
         <div className="eyebrow mute" style={{ marginBottom: 32 }}>{t.land_index_label}</div>
         <div className="cover-list">
           {WORKS.map(w => (
@@ -854,7 +970,7 @@ function CaseStudy({ work, motion }) {
           <div className="eyebrow accent" style={{ marginBottom: 18 }}>
             {work.num} — {work.year} — {kind}
           </div>
-          <h1 className="display" style={{ fontSize: 'clamp(72px, 9vw, 152px)', margin: 0 }}>
+          <h1 className="display" style={{ fontSize: 'clamp(48px, 9vw, 152px)', margin: 0 }}>
             {title.includes(' ') ? (
               <>
                 {title.split(' ').slice(0, Math.ceil(title.split(' ').length / 2)).join(' ')}<br/>
@@ -881,10 +997,10 @@ function CaseStudy({ work, motion }) {
       </div>
 
       {/* Statement + body */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 56, padding: '72px 56px', borderBottom: '1px solid var(--line)' }}>
+      <div className="case-body">
         <div>
           <div className="eyebrow mute" style={{ marginBottom: 20 }}>{t.pf_statement}</div>
-          <p style={{ fontSize: 26, lineHeight: 1.35, margin: 0, letterSpacing: '-0.01em' }}>
+          <p className="case-stmt">
             {t.stmt[work.id] || t.stmt.otros}
           </p>
         </div>
@@ -904,15 +1020,15 @@ function CaseStudy({ work, motion }) {
       {/* Process image (wide) */}
       {(isSirena || work.id === 'bitacoras') && (
         <div style={{ padding: '0 0', borderBottom: '1px solid var(--line)' }}>
-          <div style={{ height: 500, backgroundImage: `url(${imgs[2]})`, backgroundSize: 'cover', backgroundPosition: 'center', filter: 'grayscale(0.1)' }} />
-          <div style={{ padding: '16px 56px' }}>
+          <div className="case-process-img" style={{ backgroundImage: `url(${imgs[2]})` }} />
+          <div className="case-pad" style={{ paddingTop: 16, paddingBottom: 16 }}>
             <div className="eyebrow mute">{t.pf_research}</div>
           </div>
         </div>
       )}
 
       {/* Gallery */}
-      <div style={{ padding: '56px 56px 0', borderBottom: '1px solid var(--line)' }}>
+      <div className="case-gallery">
         <div className="eyebrow mute" style={{ marginBottom: 24 }}>{t.pf_gallery}</div>
         {/* 
         <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 3, marginBottom: 3 }}>
@@ -920,16 +1036,16 @@ function CaseStudy({ work, motion }) {
           <div className="gallery-img" style={{ backgroundImage: `url(${imgs[1]})`, aspectRatio: '16/9' }} />
         </div> 
         */}
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3,1fr)', gap: 3 }}>
+        <div className="gallery-3">
           {imgs.map((src, i) => (
             <div key={i} className="gallery-img" style={{ backgroundImage: `url(${src})`, aspectRatio: '4/3' }} />
           ))}
         </div>
       </div>
 
-      <div style={{ padding: '48px 56px', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+      <div className="case-next">
         <div className="eyebrow mute">{t.pf_next}</div>
-        <div style={{ fontSize: 36, fontWeight: 700, letterSpacing: '-0.02em' }}>
+        <div className="case-next-title">
           {t.titles[WORKS[(WORKS.findIndex(w => w.id === work.id) + 1) % WORKS.length].id]}
         </div>
       </div>
@@ -945,7 +1061,7 @@ function About({ setPage }) {
       {/* Statement */}
       <div className="about-statement">
         <div className="eyebrow mute" style={{ marginBottom: 24 }}>{t.about_eyebrow}</div>
-        <h1 className="display" style={{ fontSize: 'clamp(64px, 10vw, 148px)', margin: 0, maxWidth: '18ch' }}>
+        <h1 className="display" style={{ fontSize: 'clamp(46px, 10vw, 148px)', margin: 0, maxWidth: '18ch' }}>
           {t.about_heading.split('\n').map((line, i, arr) => (
             <React.Fragment key={i}>{line}{i < arr.length - 1 && <br/>}</React.Fragment>
           ))}
@@ -955,7 +1071,7 @@ function About({ setPage }) {
       {/* Bio + portrait */}
       <div className="about-body">
         <div>
-          <p style={{ fontSize: 24, lineHeight: 1.4, margin: 0, letterSpacing: '-0.01em', maxWidth: '30ch' }}>
+          <p className="about-lede">
             {t.about_lede}
           </p>
           <p style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--ink-dim)', marginTop: 32, maxWidth: '55ch' }}>
@@ -969,7 +1085,7 @@ function About({ setPage }) {
           </p>
         </div>
         <div>
-          <div style={{ height: 580, backgroundImage: `url(${IMGS.sirena[1]})`, backgroundSize: 'cover', backgroundPosition: 'center', filter: 'grayscale(0.2) contrast(1.05)' }} />
+          <div className="about-img" style={{ backgroundImage: `url(${IMGS.sirena[1]})` }} />
           <div className="mono" style={{ fontSize: 10, color: 'var(--ink-mute)', letterSpacing: '0.18em', marginTop: 12 }}>
             {t.about_meta}
           </div>
@@ -977,7 +1093,7 @@ function About({ setPage }) {
       </div>
 
       {/* Resume */}
-      <div style={{ padding: '0 48px 80px', borderTop: '1px solid var(--line)' }}>
+      <div className="about-resume">
         <div className="eyebrow mute" style={{ padding: '40px 0 24px' }}>{t.about_selected}</div>
         {WORKS.filter(w => w.id !== 'otros').map(w => (
           <div key={w.id} className="resume-row">
@@ -1032,10 +1148,10 @@ function Contact() {
     <div style={{ paddingTop: 80 }}>
       <div className="contact-grid">
         <div className="contact-img"
-          style={{ backgroundImage: `url(${IMGS.sirena[2]})`, minHeight: 600 }}>
+          style={{ backgroundImage: `url(${IMGS.sirena[2]})` }}>
           <div className="contact-img-overlay" />
-          <div style={{ position: 'absolute', left: 48, bottom: 48 }}>
-            <div className="display" style={{ fontSize: 80, lineHeight: 0.9 }}>
+          <div className="contact-img-text">
+            <div className="display contact-lets">
               {t.contact_lets[0]}<br/>{t.contact_lets[1]}
             </div>
             <div className="mono" style={{ fontSize: 10, color: 'var(--ink-dim)', letterSpacing: '0.22em', textTransform: 'uppercase', marginTop: 20, whiteSpace: 'pre-line' }}>
@@ -1124,7 +1240,7 @@ function SiteFooter({ setPage }) {
         </div>
       </div>
       <div className="footer-bottom">
-        <span>© 2026 Paz Tobar Miranda — paztobar.com</span>
+        <span>© 2026 Paz Tobar Miranda — paztobar.cl</span>
         <span>{t.foot_desc_2}</span>
       </div>
     </footer>
