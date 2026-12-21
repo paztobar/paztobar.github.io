@@ -1,0 +1,86 @@
+/* Portada de Paz Tobar (index, acerca, contacto) */
+:root { --bg:#f3f0ea; --bg-2:#e3ddd2; --ink:#141210; --mute:#7a746b; --line:rgba(20,18,16,.2); --pad:clamp(18px, 2.2vw, 32px); }
+* { box-sizing:border-box; margin:0; padding:0; }
+body {
+  background:var(--bg); color:var(--ink);
+  font-family:'Epilogue', system-ui, sans-serif; line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+  display:flex; flex-direction:column; min-height:100vh;
+}
+a { color:inherit; }
+img { display:block; max-width:100%; }
+
+/* ── Cabecera ───────────────────────── */
+.cabecera {
+  display:flex; justify-content:space-between; align-items:center; gap:16px 32px; flex-wrap:wrap;
+  padding:18px var(--pad) 22px;
+}
+.nombre {
+  font-weight:500; text-transform:uppercase; text-decoration:none;
+  font-size:clamp(40px, 6.4vw, 104px); line-height:.9; letter-spacing:-.035em;
+}
+.enlaces { display:flex; align-items:center; gap:24px; font-size:14px; list-style:none; }
+.enlaces a { text-decoration:none; color:var(--mute); transition:color .2s; }
+.enlaces a:hover, .enlaces a[aria-current="page"] { color:var(--ink); }
+.enlaces svg { width:19px; height:19px; display:block; }
+
+/* ── Pie ────────────────────────────── */
+.pie {
+  display:flex; justify-content:space-between; flex-wrap:wrap; gap:8px 24px;
+  padding:22px var(--pad); font-size:13px; color:var(--mute);
+}
+.pie a { text-decoration:none; }
+.pie a:hover { color:var(--ink); }
+
+/* ── Accesos a los subsitios ────────── */
+.puertas {
+  flex:1; display:grid; grid-template-columns:repeat(3, 1fr); gap:14px;
+  padding:0 var(--pad); min-height:0;
+}
+.puerta { display:flex; flex-direction:column; color:inherit; text-decoration:none; min-height:0; }
+.puerta figure { position:relative; flex:1; overflow:hidden; background:var(--bg-2); min-height:46vh; }
+.puerta img {
+  position:absolute; inset:0; width:100%; height:100%; object-fit:cover;
+  transition:transform 1.2s cubic-bezier(.2,.7,.2,1), filter .6s;
+}
+.puerta h2 {
+  font-weight:500; text-transform:uppercase; letter-spacing:.02em;
+  font-size:clamp(17px, 1.7vw, 24px); line-height:1.1; padding-top:14px;
+}
+.puerta p { font-size:13px; color:var(--mute); padding-top:4px; }
+.puertas:hover .puerta img { filter:grayscale(.6) brightness(.95); }
+.puertas .puerta:hover img, .puertas .puerta:focus-visible img { filter:none; transform:scale(1.035); }
+.puerta:focus-visible { outline:1px solid var(--ink); outline-offset:6px; }
+
+/* ── Páginas de texto ───────────────── */
+.pagina { flex:1; padding:8vh var(--pad) 10vh; }
+.pagina h1 { font-weight:500; font-size:clamp(30px, 3.4vw, 52px); letter-spacing:-.03em; line-height:1; margin-bottom:32px; }
+.lede { font-size:clamp(19px, 1.7vw, 24px); line-height:1.3; letter-spacing:-.015em; margin-bottom:24px; max-width:34ch; }
+.acerca { display:grid; grid-template-columns:6fr 5fr; gap:clamp(32px, 6vw, 96px); align-items:start; }
+.acerca figure img { width:100%; height:auto; }
+.acerca .texto p + p { margin-top:1em; }
+.acerca .texto { max-width:58ch; }
+.practicas { list-style:none; margin-top:40px; border-top:1px solid var(--line); }
+.practicas a {
+  display:flex; justify-content:space-between; gap:16px; padding:14px 0;
+  border-bottom:1px solid var(--line); text-decoration:none;
+}
+.practicas b { font-weight:500; text-transform:uppercase; letter-spacing:.02em; }
+.practicas span { color:var(--mute); font-size:14px; }
+.practicas a:hover span { color:var(--ink); }
+
+.datos { margin-top:48px; border-top:1px solid var(--line); max-width:900px; }
+.datos div { display:grid; grid-template-columns:160px 1fr; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); }
+.datos dt { color:var(--mute); font-size:14px; }
+.datos dd { font-size:clamp(18px, 2vw, 24px); }
+.datos dd a { text-decoration:none; }
+.datos dd a:hover { text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
+
+@media (max-width: 820px) {
+  .puertas { grid-template-columns:1fr; gap:36px; flex:none; }
+  .puerta figure { min-height:0; aspect-ratio:4/3; flex:none; }
+  .puertas:hover .puerta img { filter:none; }
+  .acerca { grid-template-columns:1fr; }
+  .datos div { grid-template-columns:1fr; gap:2px; }
+}
+@media (prefers-reduced-motion: reduce) { .puerta img { transition:none; } }
