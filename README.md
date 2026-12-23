@@ -48,7 +48,7 @@ paztobar.github.io/
 1. Convertir las fotos a WebP en una carpeta por obra (la 01 es la portada):
    `cwebp -q 78 -resize 0 1600 foto.jpg -o cuerpos-de-paz/img/obra/<id>/01.webp`
 2. Agregar una entrada en `window.OBRAS` de `cuerpos-de-paz/datos.js` con `id`, `nombre`,
-   `tags` (uno o más de `'rostro'`, `'maceta'`, `'escultura'`, `'utilitario'`), `estado`
+   `tags` (uno o más de `'rostro'`, `'maceta'`, `'escultura'`, `'hogar'`), `estado`
    (`'disponible'`, `'reservada'`, `'vendida'` o `null`) y `fotos` (cuántas hay).
    Opcional: `descripcion`, `tecnica`, `medidas`, `anio`.
 

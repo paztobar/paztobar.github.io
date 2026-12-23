@@ -7,7 +7,7 @@
  * (WebP, ~1600 px de lado mayor). `fotos` es cuántas hay; la 01 es la portada.
  *   cwebp -q 78 -resize 0 1600 foto.jpg -o img/obra/<id>/03.webp
  *
- * tags:   lista con uno o más de 'rostro' | 'maceta' | 'escultura' | 'utilitario'
+ * tags:   lista con uno o más de 'rostro' | 'maceta' | 'escultura' | 'hogar'
  *         (ej.: los rostros son también macetas → ['rostro', 'maceta']).
  *         Por ahora solo se muestran como texto; el único filtro es "Disponible".
  * estado: 'disponible' | 'reservada' | 'vendida' | null (sin etiqueta)
@@ -23,7 +23,7 @@ window.TAGS = {
   rostro: { nombre: 'Rostro', plural: 'Rostros' },
   maceta: { nombre: 'Maceta', plural: 'Macetas' },
   escultura: { nombre: 'Escultura', plural: 'Esculturas' },
-  utilitario: { nombre: 'Utilitario', plural: 'Utilitarios' },
+  hogar: { nombre: 'Hogar', plural: 'Hogar' },
 };
 
 // Datos por completar en cada obra (se muestran en su ficha).
@@ -61,6 +61,6 @@ window.OBRAS = [
   { id: 'arcos', nombre: 'Arcos', tags: ['escultura'], estado: null, fotos: 5 },
   { id: 'molotov', nombre: 'Molotov', tags: ['escultura'], estado: null, fotos: 3 },
 
-  // ── Utilitarios ───────────────────────────────────────
-  { id: 'tetera', nombre: 'Tetera', tags: ['utilitario'], estado: null, fotos: 4 },
+  // ── Hogar ─────────────────────────────────────────────
+  { id: 'tetera', nombre: 'Tetera', tags: ['hogar'], estado: null, fotos: 4 },
 ].map((o) => ({ ...POR_COMPLETAR, ...o }));
