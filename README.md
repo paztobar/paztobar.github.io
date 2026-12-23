@@ -27,12 +27,14 @@ paztobar.github.io/
 ├── index.html              # Portada: 3 accesos (Cuerpos de Paz / Diseño escénico / Maquillaje)
 ├── img/portada/            # Imágenes de la portada
 ├── cuerpos-de-paz/         # 1. Cerámica y escultura
-│   ├── index.html          #    Obras: Macetas escultóricas (Colección 2026), Otros proyectos, Archivo
+│   ├── index.html          #    Obra: catálogo disperso, interruptor "Disponible" y ficha de cada obra (#obra/<id>)
+│   ├── encargo.html        #    Encarga tu obra (formulario → WhatsApp / correo)
+│   ├── taller.html         #    Taller
 │   ├── acerca.html         #    Acerca de
 │   ├── contacto.html       #    Contacto
-│   ├── datos.js            #    ← CONTENIDO EDITABLE: piezas, disponibilidad, proyectos, archivo
+│   ├── datos.js            #    ← CONTENIDO EDITABLE: obras, tipo, disponibilidad, detalles
 │   ├── obras.js / estilos.css
-│   └── img/                #    Fotos (coleccion-2026/, proyectos/, archivo/)
+│   └── img/                #    Fotos (obra/<id>/01.webp, 02.webp, …)
 ├── diseno-escenico/        # 2. Diseño escénico (teatro, cine, performance)
 │   ├── index.html
 │   └── hifi.css
@@ -41,11 +43,14 @@ paztobar.github.io/
 └── raw_content/            # Material fuente (no se publica)
 ```
 
-### Agregar una maceta a la Colección 2026
+### Agregar una obra a Cuerpos de Paz
 
-1. Convertir la foto a WebP: `cwebp -q 80 -resize 0 1800 foto.jpg -o cuerpos-de-paz/img/coleccion-2026/nombre.webp`
-2. Agregar una entrada en `window.COLECCION_2026` de `cuerpos-de-paz/datos.js`
-   (`estado`: `'disponible'`, `'reservada'` o `'vendida'`).
+1. Convertir las fotos a WebP en una carpeta por obra (la 01 es la portada):
+   `cwebp -q 78 -resize 0 1600 foto.jpg -o cuerpos-de-paz/img/obra/<id>/01.webp`
+2. Agregar una entrada en `window.OBRAS` de `cuerpos-de-paz/datos.js` con `id`, `nombre`,
+   `tags` (uno o más de `'rostro'`, `'maceta'`, `'escultura'`, `'hogar'`), `estado`
+   (`'disponible'`, `'reservada'`, `'vendida'` o `null`) y `fotos` (cuántas hay).
+   Opcional: `descripcion`, `tecnica`, `medidas`, `anio`.
 
 Nota: `images/obras/.gitignore` excluye `.jpg`/`.jpeg`; usar `.webp` para que las imágenes se publiquen.
 

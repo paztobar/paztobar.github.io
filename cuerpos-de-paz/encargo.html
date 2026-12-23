@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Encarga tu obra — Cuerpos de Paz</title>
+<script>
+  (function () {
+    var r = document.documentElement, t;
+    r.classList.add('js');
+    try { t = localStorage.getItem('cdp.tema'); } catch (e) {}
+    if (!t) t = 'claro'; // modo claro por defecto
+    r.dataset.tema = t;
+  })();
+</script>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="./">Cuerpos de Paz</a>
+    <div class="cabecera-der">
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="./">Obra</a></li>
+          <li><a href="taller.html">Taller</a></li>
+          <li><a href="acerca.html">Acerca de</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li class="menu-encargo"><a href="encargo.html" aria-current="page">Encarga tu obra</a></li>
+        </ul>
+      </nav>
+      <button class="tema" type="button" title="Modo claro / oscuro" aria-label="Cambiar modo claro u oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+    </div>
+  </header>
+
+  <main class="encargo-pagina">
+    <h1 class="titulo">Encarga tu obra</h1>
+    <p class="lede">Cuéntame qué imaginas: un rostro, una maceta para una planta especial, una escultura o una pieza de uso diario. Te respondo para conversar la idea, los tiempos y el valor.</p>
+
+    <form class="formulario" id="encargo" novalidate>
+      <label class="ancho">
+        <span>Tu nombre</span>
+        <input name="nombre" type="text" autocomplete="name" required>
+      </label>
+      <label class="ancho">
+        <span>Tu idea</span>
+        <textarea name="idea" rows="5" required placeholder="Colores, texturas, una obra que te gustó, para qué espacio o planta es…"></textarea>
+      </label>
+      <label class="ancho">
+        <span>Dimensiones aproximadas <i>(alto, ancho, profundidad, en cm)</i></span>
+        <input name="dimensiones" type="text" placeholder="Ej.: 20 × 15 × 15">
+      </label>
+      <p class="formulario-error ancho" id="encargo-error" role="alert" hidden>Escribe tu nombre y tu idea para enviar la solicitud.</p>
+      <div class="botones ancho">
+        <button class="boton" type="submit" value="whatsapp">Enviar por WhatsApp</button>
+        <button class="boton boton--claro" type="submit" value="correo">Enviar por correo</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="pie">
+    <span>© Paz Tobar</span>
+    <nav aria-label="Otros sitios">
+      <a href="../">← Paz Tobar</a>
+      <a href="../diseno-escenico/">Diseño escénico</a>
+      <a href="../maquillaje/">Maquillaje</a>
+    </nav>
+  </footer>
+  <script src="datos.js"></script>
+  <script>
+    (function () {
+      const C = window.CONTACTO;
+      const f = document.getElementById('encargo');
+      const error = document.getElementById('encargo-error');
+      f.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const d = Object.fromEntries(new FormData(f));
+        const falta = !d.nombre.trim() || !d.idea.trim();
+        error.hidden = !falta;
+        if (falta) { (d.nombre.trim() ? f.idea : f.nombre).focus(); return; }
+        const texto = [
+          `Hola Paz, soy ${d.nombre.trim()} y quiero encargar una obra.`,
+          `Idea: ${d.idea.trim()}`,
+          d.dimensiones.trim() && `Dimensiones aproximadas (alto × ancho × profundidad, cm): ${d.dimensiones.trim()}`,
+        ].filter(Boolean).join('\n');
+        if (e.submitter && e.submitter.value === 'correo') {
+          location.href = `mailto:${C.correo}?subject=${encodeURIComponent('Encargo — Cuerpos de Paz')}&body=${encodeURIComponent(texto + '\n\n')}`;
+        } else {
+          window.open(`https://wa.me/${C.whatsapp}?text=${encodeURIComponent(texto)}`, '_blank', 'noopener');
+        }
+      });
+    })();
+  </script>
+  <script src="sitio.js"></script>
+</body>
+</html>

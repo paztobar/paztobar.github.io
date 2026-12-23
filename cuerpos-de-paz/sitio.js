@@ -1,7 +1,16 @@
 /* Comportamiento común a todas las páginas de Cuerpos de Paz:
- * botón de modo claro/oscuro y submenú de Obras. */
+ * botón de modo claro/oscuro y alto de la cabecera. */
 (function () {
   const raiz = document.documentElement;
+
+  // ── Alto de la cabecera (para lo que queda fijo bajo ella) ──
+  const cabecera = document.querySelector('.cabecera');
+  if (cabecera) {
+    const medir = () => raiz.style.setProperty('--alto-cabecera', `${cabecera.offsetHeight}px`);
+    medir();
+    if ('ResizeObserver' in window) new ResizeObserver(medir).observe(cabecera);
+    else addEventListener('resize', medir);
+  }
 
   // ── Modo claro / oscuro ───────────────────────────────
   const boton = document.querySelector('.tema');
@@ -14,25 +23,4 @@
       boton.setAttribute('aria-label', etiqueta());
     });
   }
-
-  // ── Submenú de Obras ──────────────────────────────────
-  const sub = document.querySelector('.con-sub');
-  if (!sub) return;
-  const abrir = sub.querySelector('.sub-abrir');
-  const fijar = (abierto) => {
-    sub.classList.toggle('abierto', abierto);
-    abrir.setAttribute('aria-expanded', String(abierto));
-  };
-  abrir.addEventListener('click', (e) => {
-    e.stopPropagation();
-    fijar(!sub.classList.contains('abierto'));
-  });
-  document.addEventListener('click', (e) => { if (!sub.contains(e.target)) fijar(false); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && sub.classList.contains('abierto')) { fijar(false); abrir.focus(); }
-  });
-  sub.querySelectorAll('.submenu a').forEach((a) => a.addEventListener('click', () => {
-    fijar(false);
-    a.blur(); // que :focus-within no lo deje abierto
-  }));
 })();

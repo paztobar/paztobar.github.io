@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Obras — Cuerpos de Paz</title>
-<meta name="description" content="Cuerpos de Paz: cerámica y escultura de Paz Tobar. Macetas escultóricas, Colección 2026.">
+<title>Obra — Cuerpos de Paz</title>
+<meta name="description" content="Cuerpos de Paz: cerámica y escultura de Paz Tobar. Rostros, macetas, esculturas y piezas para el hogar.">
 <script>
   (function () {
     var r = document.documentElement, t;
     r.classList.add('js');
     try { t = localStorage.getItem('cdp.tema'); } catch (e) {}
-    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+    if (!t) t = 'claro'; // modo claro por defecto
     r.dataset.tema = t;
   })();
 </script>
@@ -28,16 +28,11 @@
     <div class="cabecera-der">
       <nav aria-label="Principal">
         <ul class="menu">
-          <li class="con-sub">
-            <a href="./" aria-current="page">Obras</a><button class="sub-abrir" type="button" aria-expanded="false" aria-controls="sub-obras" aria-label="Secciones de Obras"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
-            <ul class="submenu" id="sub-obras">
-              <li><a href="./#macetas">Macetas escultóricas</a></li>
-              <li><a href="./#otros-proyectos">Otros proyectos</a></li>
-              <li><a href="./#archivo">Archivo</a></li>
-            </ul>
-          </li>
+          <li><a href="./" aria-current="page">Obra</a></li>
+          <li><a href="taller.html">Taller</a></li>
           <li><a href="acerca.html">Acerca de</a></li>
           <li><a href="contacto.html">Contacto</a></li>
+          <li class="menu-encargo"><a href="encargo.html">Encarga tu obra</a></li>
         </ul>
       </nav>
       <button class="tema" type="button" title="Modo claro / oscuro" aria-label="Cambiar modo claro u oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
@@ -46,43 +41,33 @@
 
   <main>
     <section class="obras-intro">
-      <h1 class="titulo">Obras</h1>
-      <ol class="indice">
-        <li><a href="#macetas">Macetas escultóricas</a></li>
-        <li><a href="#otros-proyectos">Otros proyectos</a></li>
-        <li><a href="#archivo">Archivo</a></li>
-      </ol>
+      <h1 class="titulo">Obra</h1>
+      <div class="intro-texto">
+        <p>Mi trabajo cerámico se construye desde el gesto directo del cuerpo sobre el barro. Sin moldes ni bocetos, cada pieza surge de un diálogo entre la fuerza física y la respuesta de la materia: Su peso, su plasticidad y su textura. Respetando la voluntad y la memoria de origen de la arcilla, la forma aparece de manera orgánica, hasta que el fuego interviene para probar su resistencia y revelar la riqueza de los minerales.</p>
+        <p>En ésta página encontrarás principalmente los <strong>Cuerpos de paz</strong>: Macetas escultóricas que transitan entre la evocación del cuerpo humano y las formas orgánicas. Además, podrás recorrer piezas únicas nacidas de investigaciones escultóricas, como las series <em>El arco</em> y <em>Molotov</em>.</p>
+      </div>
     </section>
 
-    <section class="seccion" id="macetas" aria-labelledby="t-macetas">
-      <div class="seccion-cabeza">
-        <h2 class="titulo" id="t-macetas">Macetas escultóricas</h2>
+    <section class="seccion" id="catalogo-seccion" aria-label="Catálogo de obras">
+      <div class="filtros" id="filtros">
+        <button class="interruptor" id="solo-disponibles" type="button" aria-pressed="false">
+          <span class="interruptor-pista" aria-hidden="true"></span>Disponible
+        </button>
+        <p class="conteo etiqueta" id="conteo" aria-live="polite"></p>
       </div>
-      <div class="coleccion-cabeza">
-        <h3 class="titulo">Colección 2026</h3>
-        <p>[Texto breve sobre la colección: cómo nacen estas macetas, qué materiales y esmaltes usa, y la idea de la planta como cuerpo que habita la pieza.]</p>
-      </div>
-      <div class="dispersas" id="coleccion"></div>
-      <noscript><p>Activa JavaScript para ver la colección, o escribe a ptobarmiranda@gmail.com.</p></noscript>
-    </section>
-
-    <section class="seccion" id="otros-proyectos" aria-labelledby="t-otros">
-      <div class="seccion-cabeza">
-        <h2 class="titulo" id="t-otros">Otros proyectos</h2>
-      </div>
-      <div class="proyectos" id="proyectos"></div>
-    </section>
-
-    <section class="seccion" id="archivo" aria-labelledby="t-archivo">
-      <div class="seccion-cabeza">
-        <h2 class="titulo" id="t-archivo">Archivo</h2>
-      </div>
-      <div class="archivo" id="archivo-lista"></div>
+      <div class="catalogo" id="catalogo"></div>
+      <noscript><p>Activa JavaScript para ver las obras, o escribe a ptobarmiranda@gmail.com.</p></noscript>
     </section>
   </main>
 
+  <button class="arriba" id="arriba" type="button" aria-label="Volver arriba" title="Volver arriba">
+    <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M3.5 7.5 8 3l4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+  </button>
+
+  <dialog class="ficha" id="ficha" aria-labelledby="ficha-nombre"></dialog>
+
   <footer class="pie">
-    <span>© Paz Tobar Miranda</span>
+    <span>© Paz Tobar</span>
     <nav aria-label="Otros sitios">
       <a href="../">← Paz Tobar</a>
       <a href="../diseno-escenico/">Diseño escénico</a>
