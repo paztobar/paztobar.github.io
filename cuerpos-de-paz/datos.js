@@ -7,8 +7,9 @@
  * (WebP, ~1600 px de lado mayor). `fotos` es cuántas hay; la 01 es la portada.
  *   cwebp -q 78 -resize 0 1600 foto.jpg -o img/obra/<id>/03.webp
  *
- * tipo:   'rostro' | 'maceta' | 'escultura' | 'utilitario'
- *         (los rostros también aparecen al filtrar por Macetas)
+ * tags:   lista con uno o más de 'rostro' | 'maceta' | 'escultura' | 'utilitario'
+ *         (ej.: los rostros son también macetas → ['rostro', 'maceta']).
+ *         Por ahora solo se muestran como texto; el único filtro es "Disponible".
  * estado: 'disponible' | 'reservada' | 'vendida' | null (sin etiqueta)
  */
 
@@ -18,8 +19,8 @@ window.CONTACTO = {
   instagram: 'paztobarmiranda',
 };
 
-window.TIPOS = {
-  rostro: { nombre: 'Rostro', plural: 'Rostros', tambien: ['maceta'] },
+window.TAGS = {
+  rostro: { nombre: 'Rostro', plural: 'Rostros' },
   maceta: { nombre: 'Maceta', plural: 'Macetas' },
   escultura: { nombre: 'Escultura', plural: 'Esculturas' },
   utilitario: { nombre: 'Utilitario', plural: 'Utilitarios' },
@@ -35,31 +36,31 @@ const POR_COMPLETAR = {
 
 window.OBRAS = [
   // ── Rostros (cabezas-maceta) ──────────────────────────
-  { id: 'ancestro', nombre: 'Ancestro', tipo: 'rostro', estado: 'disponible', fotos: 5 },
-  { id: 'surcos', nombre: 'Surcos', tipo: 'rostro', estado: 'disponible', fotos: 3 },
-  { id: 'serena', nombre: 'Serena', tipo: 'rostro', estado: 'vendida', fotos: 3 },
-  { id: 'nacar', nombre: 'Nácar', tipo: 'rostro', estado: 'disponible', fotos: 3 },
-  { id: 'coraje', nombre: 'Coraje', tipo: 'rostro', estado: 'vendida', fotos: 4 },
-  { id: 'pecas', nombre: 'Pecas', tipo: 'rostro', estado: 'vendida', fotos: 4 },
-  { id: 'chopin', nombre: 'Chopin', tipo: 'rostro', estado: 'vendida', fotos: 7 },
-  { id: 'duda', nombre: 'Duda', tipo: 'rostro', estado: 'vendida', fotos: 5 },
-  { id: 'sueno', nombre: 'Sueño', tipo: 'rostro', estado: 'vendida', fotos: 3 },
+  { id: 'ancestro', nombre: 'Ancestro', tags: ['rostro', 'maceta'], estado: 'disponible', fotos: 5 },
+  { id: 'surcos', nombre: 'Surcos', tags: ['rostro', 'maceta'], estado: 'disponible', fotos: 3 },
+  { id: 'serena', nombre: 'Serena', tags: ['rostro', 'maceta'], estado: 'vendida', fotos: 3 },
+  { id: 'nacar', nombre: 'Nácar', tags: ['rostro', 'maceta'], estado: 'disponible', fotos: 3 },
+  { id: 'coraje', nombre: 'Coraje', tags: ['rostro', 'maceta'], estado: 'vendida', fotos: 4 },
+  { id: 'pecas', nombre: 'Pecas', tags: ['rostro', 'maceta'], estado: 'vendida', fotos: 4 },
+  { id: 'chopin', nombre: 'Chopin', tags: ['rostro', 'maceta'], estado: 'vendida', fotos: 7 },
+  { id: 'duda', nombre: 'Duda', tags: ['rostro', 'maceta'], estado: 'vendida', fotos: 5 },
+  { id: 'sueno', nombre: 'Sueño', tags: ['rostro', 'maceta'], estado: 'vendida', fotos: 3 },
 
   // ── Macetas ───────────────────────────────────────────
-  { id: 'maceta-del-mar', nombre: 'Maceta del mar', tipo: 'maceta', estado: 'vendida', fotos: 8 },
-  { id: 'oleaje', nombre: 'Oleaje', tipo: 'maceta', estado: 'disponible', fotos: 6 },
-  { id: 'esmeralda', nombre: 'Esmeralda', tipo: 'maceta', estado: 'disponible', fotos: 4 },
-  { id: 'cala-verde', nombre: 'Cala verde', tipo: 'maceta', estado: 'disponible', fotos: 3 },
-  { id: 'tierra', nombre: 'Tierra', tipo: 'maceta', estado: 'disponible', fotos: 3 },
-  { id: 'metalicos', nombre: 'Metálicos', tipo: 'maceta', estado: 'vendida', fotos: 4 },
-  { id: 'azar', nombre: 'Azar', tipo: 'maceta', estado: 'vendida', fotos: 2 },
-  { id: 'hielo', nombre: 'Hielo', tipo: 'maceta', estado: 'vendida', fotos: 2 },
-  { id: 'corrientes', nombre: 'Corrientes', tipo: 'maceta', estado: 'vendida', fotos: 2 },
+  { id: 'maceta-del-mar', nombre: 'Maceta del mar', tags: ['maceta'], estado: 'vendida', fotos: 8 },
+  { id: 'oleaje', nombre: 'Oleaje', tags: ['maceta'], estado: 'disponible', fotos: 6 },
+  { id: 'esmeralda', nombre: 'Esmeralda', tags: ['maceta'], estado: 'disponible', fotos: 4 },
+  { id: 'cala-verde', nombre: 'Cala verde', tags: ['maceta'], estado: 'disponible', fotos: 3 },
+  { id: 'tierra', nombre: 'Tierra', tags: ['maceta'], estado: 'disponible', fotos: 3 },
+  { id: 'metalicos', nombre: 'Metálicos', tags: ['maceta'], estado: 'vendida', fotos: 4 },
+  { id: 'azar', nombre: 'Azar', tags: ['maceta'], estado: 'vendida', fotos: 2 },
+  { id: 'hielo', nombre: 'Hielo', tags: ['maceta'], estado: 'vendida', fotos: 2 },
+  { id: 'corrientes', nombre: 'Corrientes', tags: ['maceta'], estado: 'vendida', fotos: 2 },
 
   // ── Esculturas ────────────────────────────────────────
-  { id: 'arcos', nombre: 'Arcos', tipo: 'escultura', estado: null, fotos: 5 },
-  { id: 'molotov', nombre: 'Molotov', tipo: 'escultura', estado: null, fotos: 3 },
+  { id: 'arcos', nombre: 'Arcos', tags: ['escultura'], estado: null, fotos: 5 },
+  { id: 'molotov', nombre: 'Molotov', tags: ['escultura'], estado: null, fotos: 3 },
 
   // ── Utilitarios ───────────────────────────────────────
-  { id: 'tetera', nombre: 'Tetera', tipo: 'utilitario', estado: null, fotos: 4 },
+  { id: 'tetera', nombre: 'Tetera', tags: ['utilitario'], estado: null, fotos: 4 },
 ].map((o) => ({ ...POR_COMPLETAR, ...o }));

@@ -46,24 +46,12 @@
 
     <section class="seccion" id="catalogo-seccion" aria-label="Catálogo de obras">
       <div class="filtros" id="filtros">
-        <div class="filtro-grupo" role="group" aria-label="Filtrar por tipo">
-          <span class="etiqueta">Tipo</span>
-          <button type="button" data-tipo="" aria-pressed="true">Todas</button>
-          <button type="button" data-tipo="rostro" aria-pressed="false">Rostros</button>
-          <button type="button" data-tipo="maceta" aria-pressed="false">Macetas</button>
-          <button type="button" data-tipo="escultura" aria-pressed="false">Esculturas</button>
-          <button type="button" data-tipo="utilitario" aria-pressed="false">Utilitarios</button>
-        </div>
-        <div class="filtro-grupo" role="group" aria-label="Filtrar por disponibilidad">
-          <span class="etiqueta">Estado</span>
-          <button type="button" data-estado="" aria-pressed="true">Todas</button>
-          <button type="button" data-estado="disponible" aria-pressed="false">Disponible</button>
-          <button type="button" data-estado="vendida" aria-pressed="false">Vendida</button>
-        </div>
+        <button class="interruptor" id="solo-disponibles" type="button" aria-pressed="false">
+          <span class="interruptor-pista" aria-hidden="true"></span>Disponible
+        </button>
         <p class="conteo etiqueta" id="conteo" aria-live="polite"></p>
       </div>
       <div class="catalogo" id="catalogo"></div>
-      <p class="sin-resultados" id="sin-resultados" hidden>No hay obras con esos filtros.</p>
       <noscript><p>Activa JavaScript para ver las obras, o escribe a ptobarmiranda@gmail.com.</p></noscript>
     </section>
   </main>

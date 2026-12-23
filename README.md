@@ -27,7 +27,8 @@ paztobar.github.io/
 ├── index.html              # Portada: 3 accesos (Cuerpos de Paz / Diseño escénico / Maquillaje)
 ├── img/portada/            # Imágenes de la portada
 ├── cuerpos-de-paz/         # 1. Cerámica y escultura
-│   ├── index.html          #    Obra: catálogo con filtros (tipo / estado) y ficha de cada obra (#obra/<id>)
+│   ├── index.html          #    Obra: catálogo disperso, interruptor "Disponible" y ficha de cada obra (#obra/<id>)
+│   ├── encargo.html        #    Encarga tu obra (formulario → WhatsApp / correo)
 │   ├── taller.html         #    Taller
 │   ├── acerca.html         #    Acerca de
 │   ├── contacto.html       #    Contacto
@@ -47,7 +48,7 @@ paztobar.github.io/
 1. Convertir las fotos a WebP en una carpeta por obra (la 01 es la portada):
    `cwebp -q 78 -resize 0 1600 foto.jpg -o cuerpos-de-paz/img/obra/<id>/01.webp`
 2. Agregar una entrada en `window.OBRAS` de `cuerpos-de-paz/datos.js` con `id`, `nombre`,
-   `tipo` (`'rostro'`, `'maceta'`, `'escultura'`, `'utilitario'`), `estado`
+   `tags` (uno o más de `'rostro'`, `'maceta'`, `'escultura'`, `'utilitario'`), `estado`
    (`'disponible'`, `'reservada'`, `'vendida'` o `null`) y `fotos` (cuántas hay).
    Opcional: `descripcion`, `tecnica`, `medidas`, `anio`.
 

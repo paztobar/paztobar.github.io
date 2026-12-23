@@ -1,8 +1,8 @@
-/* Obra: catálogo con filtros, fotos que rotan en cada tarjeta
- * y ficha de cada obra (galería + detalles) en #obra/<id>. */
+/* Obra: catálogo disperso con fotos que rotan en cada tarjeta,
+ * interruptor "Disponible" y ficha de cada obra (galería + detalles) en #obra/<id>. */
 (function () {
   const C = window.CONTACTO;
-  const TIPOS = window.TIPOS;
+  const TAGS = window.TAGS || {};
   const OBRAS = window.OBRAS || [];
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => (
@@ -17,10 +17,12 @@
   const FLECHA_ANT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
   const FLECHA_SIG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 
+  // Después de cuántas obras aparece la tarjeta "Encarga tu obra"
+  const POSICION_ENCARGO = 5;
+
   // ── Datos derivados ───────────────────────────────────
   const foto = (o, i) => `img/obra/${o.id}/${String(i + 1).padStart(2, '0')}.webp`;
-  const etiquetasTipo = (o) => [o.tipo, ...((TIPOS[o.tipo] && TIPOS[o.tipo].tambien) || [])];
-  const nombreTipos = (o) => etiquetasTipo(o).map((t) => (TIPOS[t] ? TIPOS[t].nombre : t)).join(' · ');
+  const nombreTags = (o) => (o.tags || []).map((t) => (TAGS[t] ? TAGS[t].nombre : t)).join(' · ');
   const estadoDe = (o) => (ESTADOS[o.estado] ? o.estado : null);
 
   function mensaje(o) {
@@ -55,15 +57,40 @@
           <h2 class="obra-nombre titulo"><a href="#obra/${esc(o.id)}">${esc(o.nombre)}</a></h2>
           ${etiquetaEstado(o)}
         </div>
-        <p class="obra-tipo">${esc(nombreTipos(o))}</p>
+        <p class="obra-tipo">${esc(nombreTags(o))}</p>
       </article>`;
   }
 
+  const ENCARGO = `
+      <article class="obra obra--encargo aparece">
+        <a class="encargo" href="encargo.html">
+          <span class="etiqueta">A pedido</span>
+          <span class="encargo-titulo titulo">Encarga tu obra</span>
+          <span class="encargo-texto">Un rostro, una maceta o una pieza pensada para ti y tu espacio.</span>
+          <span class="encargo-ir">Solicitar →</span>
+        </a>
+      </article>`;
+
   const catalogo = $('catalogo');
-  catalogo.innerHTML = OBRAS.map(tarjeta).join('');
-  const tarjetas = [...catalogo.querySelectorAll('.obra')];
+  const html = OBRAS.map(tarjeta);
+  html.splice(Math.min(POSICION_ENCARGO, html.length), 0, ENCARGO);
+  catalogo.innerHTML = html.join('');
+  const items = [...catalogo.querySelectorAll('.obra')];
+  const tarjetas = items.filter((el) => el.dataset.id);
   const indiceFoto = new Map(OBRAS.map((o) => [o.id, 0]));
   const obraPorId = new Map(OBRAS.map((o) => [o.id, o]));
+
+  // Fotos completas, sin recorte: el marco toma la proporción de la portada
+  // y las demás fotos se ajustan dentro de él.
+  tarjetas.forEach((art) => {
+    const img = art.querySelector('.obra-abrir img');
+    const fijar = () => {
+      if (art.dataset.proporcion || !img.naturalWidth) return;
+      art.dataset.proporcion = '1';
+      art.querySelector('.obra-foto').style.aspectRatio = `${img.naturalWidth} / ${img.naturalHeight}`;
+    };
+    if (img.complete) fijar(); else img.addEventListener('load', fijar, { once: true });
+  });
 
   function mostrarFotoTarjeta(art, i) {
     const o = obraPorId.get(art.dataset.id);
@@ -76,7 +103,9 @@
     // Precargar la siguiente para que el cambio sea inmediato
     new Image().src = foto(o, (n + 1) % o.fotos);
   }
-  tarjetas.forEach((art) => { if (art.querySelector('.puntos')) mostrarFotoTarjeta(art, 0); });
+  tarjetas.forEach((art) => {
+    if (art.querySelector('.puntos')) art.querySelector('.puntos i').classList.add('activo');
+  });
 
   catalogo.addEventListener('click', (e) => {
     const b = e.target.closest('.rotar');
@@ -85,34 +114,72 @@
     mostrarFotoTarjeta(art, indiceFoto.get(art.dataset.id) + Number(b.dataset.paso));
   });
 
-  // ── Filtros ───────────────────────────────────────────
-  const filtro = { tipo: '', estado: '' };
-  const filtros = $('filtros');
+  // ── Disposición dispersa ──────────────────────────────
+  /*
+   * Posiciones en una grilla de 12 columnas (solo en pantallas anchas).
+   * Cada fila tiene 1 o 2 piezas; `y` desplaza la pieza hacia abajo dentro de su fila.
+   * El patrón se repite y se recalcula al filtrar.
+   */
+  const PATRON = [
+    [{ col: '2 / span 4' }, { col: '8 / span 4', y: '22vh' }],
+    [{ col: '4 / span 5' }],
+    [{ col: '1 / span 4', y: '12vh' }, { col: '7 / span 4' }],
+    [{ col: '3 / span 4' }, { col: '9 / span 4', y: '28vh' }],
+    [{ col: '6 / span 5' }],
+    [{ col: '1 / span 4' }, { col: '8 / span 4', y: '16vh' }],
+  ];
 
-  function aplicarFiltros(revelar) {
-    let visibles = 0;
-    tarjetas.forEach((art) => {
-      const o = obraPorId.get(art.dataset.id);
-      const ok = (!filtro.tipo || etiquetasTipo(o).includes(filtro.tipo))
-        && (!filtro.estado || o.estado === filtro.estado);
-      art.hidden = !ok;
-      if (ok) visibles++;
-      // Al filtrar, mostrar sin esperar la animación de scroll
-      if (ok && revelar) art.classList.add('visible');
-    });
-    $('conteo').textContent = `${visibles} ${visibles === 1 ? 'obra' : 'obras'}`;
-    $('sin-resultados').hidden = visibles > 0;
+  function disponer(lista) {
+    let k = 0;
+    for (let fila = 1, i = 0; k < lista.length; fila++, i++) {
+      for (const slot of PATRON[i % PATRON.length]) {
+        if (k >= lista.length) break;
+        const s = lista[k++].style;
+        s.setProperty('--col', slot.col);
+        s.setProperty('--row', fila);
+        s.setProperty('--y', slot.y || '0px');
+      }
+    }
   }
 
-  filtros.addEventListener('click', (e) => {
-    const b = e.target.closest('button');
-    if (!b) return;
-    const clave = 'tipo' in b.dataset ? 'tipo' : 'estado';
-    filtro[clave] = b.dataset[clave];
-    b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    aplicarFiltros(true);
+  // ── Aparición al hacer scroll ─────────────────────────
+  const io = 'IntersectionObserver' in window
+    ? new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          io.unobserve(e.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -10% 0px', threshold: 0.05 })
+    : null;
+  const observar = (el) => (io ? io.observe(el) : el.classList.add('visible'));
+
+  // ── Interruptor "Disponible" ──────────────────────────
+  const interruptor = $('solo-disponibles');
+
+  function aplicarFiltro(animar) {
+    const solo = interruptor.getAttribute('aria-pressed') === 'true';
+    const visibles = [];
+    items.forEach((el) => {
+      const o = el.dataset.id && obraPorId.get(el.dataset.id);
+      const ok = !o || !solo || o.estado === 'disponible';
+      el.hidden = !ok;
+      if (ok) visibles.push(el);
+    });
+    disponer(visibles);
+    const n = visibles.filter((el) => el.dataset.id).length;
+    $('conteo').textContent = `${n} ${n === 1 ? 'obra' : 'obras'}`;
+    // Que las piezas vuelvan a aparecer a medida que se hace scroll
+    if (animar) visibles.forEach((el) => { el.classList.remove('visible'); observar(el); });
+  }
+
+  interruptor.addEventListener('click', () => {
+    interruptor.setAttribute('aria-pressed', String(interruptor.getAttribute('aria-pressed') !== 'true'));
+    aplicarFiltro(true);
   });
-  aplicarFiltros(false);
+  aplicarFiltro(false);
+  items.forEach(observar);
 
   // ── Ficha de la obra ──────────────────────────────────
   const ficha = $('ficha');
@@ -144,7 +211,7 @@
           ${miniaturas}
         </div>
         <div class="ficha-info">
-          <p class="etiqueta">${esc(nombreTipos(o))}</p>
+          <p class="etiqueta">${esc(nombreTags(o))}</p>
           <h2 class="titulo" id="ficha-nombre">${esc(o.nombre)}</h2>
           ${etiquetaEstado(o)}
           <p class="ficha-desc">${esc(o.descripcion)}</p>
@@ -233,20 +300,4 @@
   });
 
   segunHash(); // enlace directo a una obra
-
-  // ── Aparición al hacer scroll ─────────────────────────
-  const items = document.querySelectorAll('.aparece:not(.visible)');
-  if (!('IntersectionObserver' in window)) {
-    items.forEach((el) => el.classList.add('visible'));
-    return;
-  }
-  const io = new IntersectionObserver((entradas) => {
-    entradas.forEach((e) => {
-      if (e.isIntersecting) {
-        e.target.classList.add('visible');
-        io.unobserve(e.target);
-      }
-    });
-  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
-  items.forEach((el) => io.observe(el));
 })();

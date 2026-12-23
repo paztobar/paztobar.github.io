@@ -104,41 +104,69 @@ a { color: inherit; }
 .boton--claro { background: transparent; color: var(--ink); }
 .boton--claro:hover, .boton--claro:focus-visible { background: var(--ink); color: var(--bg); }
 
-/* ── Obra: filtros ──────────────────────────────────────── */
+/* ── Obra: interruptor "Disponible" ─────────────────────── */
 .filtros {
-  display: flex; flex-wrap: wrap; align-items: baseline; gap: 14px 40px;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 14px 40px;
   margin-top: 10vh; padding-bottom: 16px; border-bottom: 1px solid var(--line);
 }
-.filtro-grupo { min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; }
-.filtro-grupo .etiqueta { margin-right: 4px; }
-.filtro-grupo button {
+.interruptor {
+  display: inline-flex; align-items: center; gap: 10px;
   background: none; border: 0; padding: 2px 0; cursor: pointer;
-  font: inherit; font-size: 14px; color: var(--mute);
-  border-bottom: 1px solid transparent; transition: color .2s, border-color .2s;
+  font: inherit; font-size: 14px; color: var(--mute); transition: color .2s;
 }
-.filtro-grupo button:hover { color: var(--ink); }
-.filtro-grupo button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+.interruptor:hover, .interruptor[aria-pressed="true"] { color: var(--ink); }
+.interruptor-pista {
+  position: relative; width: 30px; height: 16px; border-radius: 8px;
+  border: 1px solid currentColor; transition: background-color .25s, border-color .25s;
+}
+.interruptor-pista::after {
+  content: ''; position: absolute; top: 2px; left: 2px;
+  width: 10px; height: 10px; border-radius: 50%; background: currentColor;
+  transition: transform .25s cubic-bezier(.2,.7,.2,1), background-color .25s;
+}
+.interruptor[aria-pressed="true"] .interruptor-pista { background: var(--accent); border-color: var(--accent); }
+.interruptor[aria-pressed="true"] .interruptor-pista::after { transform: translateX(14px); background: var(--bg); }
 .conteo { margin-left: auto; }
-.sin-resultados { margin-top: 8vh; color: var(--mute); }
 
-/* ── Obra: catálogo ─────────────────────────────────────── */
+/* ── Obra: catálogo disperso ────────────────────────────── */
 .catalogo {
-  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 8vh clamp(16px, 2vw, 32px); margin-top: 6vh;
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px); row-gap: 16vh;
+  align-items: start; margin-top: 12vh;
+}
+.obra {
+  grid-column: var(--col, 3 / span 6);
+  grid-row: var(--row, auto);
+  margin-top: var(--y, 0);
 }
 .obra[hidden] { display: none; }
-.obra-foto { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--bg-2); }
+/* Foto completa: el marco toma la proporción de la portada (ver obras.js) */
+.obra-foto { position: relative; overflow: hidden; background: var(--bg-2); }
 .obra-abrir { display: block; height: 100%; }
 .obra-abrir img {
-  width: 100%; height: 100%; object-fit: cover;
+  width: 100%; height: 100%; object-fit: contain;
   transition: transform 1.2s cubic-bezier(.2,.7,.2,1);
 }
-.obra-foto:hover .obra-abrir img { transform: scale(1.03); }
+.obra-foto:hover .obra-abrir img { transform: scale(1.02); }
 .obra-pie { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 12px; }
-.obra-nombre { font-size: 22px; }
+.obra-nombre { font-size: clamp(20px, 1.9vw, 27px); }
 .obra-nombre a { text-decoration: none; }
 .obra-tipo { font-size: 13px; color: var(--mute); margin-top: 4px; }
 .obra .estado { padding: 4px 9px; font-size: 11px; }
+
+/* Tarjeta "Encarga tu obra" */
+.encargo {
+  display: flex; flex-direction: column; justify-content: space-between; gap: 18px;
+  aspect-ratio: 4 / 5; padding: clamp(20px, 2.4vw, 36px);
+  border: 1px solid var(--ink); text-decoration: none;
+  transition: background-color .35s, color .35s;
+}
+.encargo-titulo { font-size: clamp(34px, 3.6vw, 56px); margin-top: auto; }
+.encargo-texto { color: var(--mute); max-width: 26ch; transition: color .35s; }
+.encargo-ir { font-size: 14px; }
+.encargo:hover, .encargo:focus-visible { background: var(--ink); color: var(--bg); }
+.encargo:hover .encargo-texto, .encargo:hover .etiqueta,
+.encargo:focus-visible .encargo-texto, .encargo:focus-visible .etiqueta { color: var(--bg); }
 
 /* Botones sutiles para rotar fotos */
 .rotar {
@@ -238,6 +266,31 @@ a { color: inherit; }
 .taller dd { font-size: clamp(16px, 1.6vw, 20px); }
 .taller .botones { margin-top: 40px; max-width: 340px; }
 
+/* ── Encarga tu obra ────────────────────────────────────── */
+.encargo-pagina { padding: 12vh var(--pad) 0; max-width: 1100px; }
+.encargo-pagina h1 { font-size: clamp(44px, 7vw, 108px); margin-bottom: 40px; }
+.encargo-pagina .lede { font-size: clamp(19px, 1.9vw, 26px); line-height: 1.3; letter-spacing: -0.015em; max-width: 38ch; }
+.formulario {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 28px 32px;
+  margin-top: 64px; padding-top: 32px; border-top: 1px solid var(--line);
+}
+.formulario .ancho { grid-column: 1 / -1; }
+.formulario label { display: flex; flex-direction: column; gap: 8px; }
+.formulario label span { font-size: 14px; color: var(--mute); }
+.formulario label i { font-style: normal; opacity: .7; }
+.formulario input, .formulario select, .formulario textarea {
+  width: 100%; padding: 10px 0; font: inherit; font-size: 17px; color: var(--ink);
+  background: transparent; border: 0; border-bottom: 1px solid var(--line); border-radius: 0;
+  transition: border-color .2s;
+}
+.formulario textarea { resize: vertical; }
+.formulario select option { color: #141210; }
+.formulario input:focus, .formulario select:focus, .formulario textarea:focus { outline: none; border-bottom-color: var(--ink); }
+.formulario input::placeholder, .formulario textarea::placeholder { color: var(--mute); opacity: .6; }
+.formulario-error { color: var(--accent); font-size: 14px; }
+.formulario .botones { max-width: 420px; }
+.formulario .boton { cursor: pointer; font-family: inherit; padding: 11px 16px; }
+
 /* ── Acerca de ──────────────────────────────────────────── */
 .acerca {
   display: grid; grid-template-columns: 5fr 6fr; gap: clamp(32px, 6vw, 96px);
@@ -271,7 +324,10 @@ a { color: inherit; }
 
 /* ── Responsive ─────────────────────────────────────────── */
 @media (max-width: 960px) {
-  .catalogo { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .catalogo { display: flex; flex-direction: column; gap: 12vh; }
+  .obra { width: 74%; margin-top: 0; }
+  .obra:nth-child(even) { align-self: flex-end; }
+  .obra:nth-child(3n) { width: 62%; margin-left: 8%; }
   .ficha-cuerpo { grid-template-columns: minmax(0, 1fr); }
   .ficha-principal { height: min(70vh, 720px); }
   .ficha-info { position: static; }
@@ -281,11 +337,12 @@ a { color: inherit; }
 @media (max-width: 600px) {
   .cabecera { flex-wrap: wrap; gap: 10px 16px; }
   .cabecera-der { width: 100%; justify-content: space-between; }
-  .filtros { flex-direction: column; align-items: flex-start; }
   .conteo { margin-left: 0; }
-  .catalogo { grid-template-columns: minmax(0, 1fr); }
+  .obra { width: 86%; }
+  .obra:nth-child(3n) { width: 72%; margin-left: 6%; }
   .ficha-cuerpo { padding-top: 68px; }
   .ficha-principal { height: auto; aspect-ratio: 4 / 5; }
+  .formulario { grid-template-columns: 1fr; }
   .contacto dl div, .taller dl div, .formacion li { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
