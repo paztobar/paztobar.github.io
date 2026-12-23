@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Obras — Cuerpos de Paz</title>
-<meta name="description" content="Cuerpos de Paz: cerámica y escultura de Paz Tobar. Macetas escultóricas, Colección 2026.">
+<title>Obra — Cuerpos de Paz</title>
+<meta name="description" content="Cuerpos de Paz: cerámica y escultura de Paz Tobar. Rostros, macetas, esculturas y utilitarios.">
 <script>
   (function () {
     var r = document.documentElement, t;
@@ -28,14 +28,8 @@
     <div class="cabecera-der">
       <nav aria-label="Principal">
         <ul class="menu">
-          <li class="con-sub">
-            <a href="./" aria-current="page">Obras</a><button class="sub-abrir" type="button" aria-expanded="false" aria-controls="sub-obras" aria-label="Secciones de Obras"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 3.5 5 7l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.4"/></svg></button>
-            <ul class="submenu" id="sub-obras">
-              <li><a href="./#macetas">Macetas escultóricas</a></li>
-              <li><a href="./#otros-proyectos">Otros proyectos</a></li>
-              <li><a href="./#archivo">Archivo</a></li>
-            </ul>
-          </li>
+          <li><a href="./" aria-current="page">Obra</a></li>
+          <li><a href="taller.html">Taller</a></li>
           <li><a href="acerca.html">Acerca de</a></li>
           <li><a href="contacto.html">Contacto</a></li>
         </ul>
@@ -46,40 +40,35 @@
 
   <main>
     <section class="obras-intro">
-      <h1 class="titulo">Obras</h1>
-      <ol class="indice">
-        <li><a href="#macetas">Macetas escultóricas</a></li>
-        <li><a href="#otros-proyectos">Otros proyectos</a></li>
-        <li><a href="#archivo">Archivo</a></li>
-      </ol>
+      <h1 class="titulo">Obra</h1>
+      <p class="intro-texto">[Texto breve sobre la obra: rostros que son macetas, piezas que nacen del barro y del gesto, esculturas y objetos de uso.]</p>
     </section>
 
-    <section class="seccion" id="macetas" aria-labelledby="t-macetas">
-      <div class="seccion-cabeza">
-        <h2 class="titulo" id="t-macetas">Macetas escultóricas</h2>
+    <section class="seccion" id="catalogo-seccion" aria-label="Catálogo de obras">
+      <div class="filtros" id="filtros">
+        <div class="filtro-grupo" role="group" aria-label="Filtrar por tipo">
+          <span class="etiqueta">Tipo</span>
+          <button type="button" data-tipo="" aria-pressed="true">Todas</button>
+          <button type="button" data-tipo="rostro" aria-pressed="false">Rostros</button>
+          <button type="button" data-tipo="maceta" aria-pressed="false">Macetas</button>
+          <button type="button" data-tipo="escultura" aria-pressed="false">Esculturas</button>
+          <button type="button" data-tipo="utilitario" aria-pressed="false">Utilitarios</button>
+        </div>
+        <div class="filtro-grupo" role="group" aria-label="Filtrar por disponibilidad">
+          <span class="etiqueta">Estado</span>
+          <button type="button" data-estado="" aria-pressed="true">Todas</button>
+          <button type="button" data-estado="disponible" aria-pressed="false">Disponible</button>
+          <button type="button" data-estado="vendida" aria-pressed="false">Vendida</button>
+        </div>
+        <p class="conteo etiqueta" id="conteo" aria-live="polite"></p>
       </div>
-      <div class="coleccion-cabeza">
-        <h3 class="titulo">Colección 2026</h3>
-        <p>[Texto breve sobre la colección: cómo nacen estas macetas, qué materiales y esmaltes usa, y la idea de la planta como cuerpo que habita la pieza.]</p>
-      </div>
-      <div class="dispersas" id="coleccion"></div>
-      <noscript><p>Activa JavaScript para ver la colección, o escribe a ptobarmiranda@gmail.com.</p></noscript>
-    </section>
-
-    <section class="seccion" id="otros-proyectos" aria-labelledby="t-otros">
-      <div class="seccion-cabeza">
-        <h2 class="titulo" id="t-otros">Otros proyectos</h2>
-      </div>
-      <div class="proyectos" id="proyectos"></div>
-    </section>
-
-    <section class="seccion" id="archivo" aria-labelledby="t-archivo">
-      <div class="seccion-cabeza">
-        <h2 class="titulo" id="t-archivo">Archivo</h2>
-      </div>
-      <div class="archivo" id="archivo-lista"></div>
+      <div class="catalogo" id="catalogo"></div>
+      <p class="sin-resultados" id="sin-resultados" hidden>No hay obras con esos filtros.</p>
+      <noscript><p>Activa JavaScript para ver las obras, o escribe a ptobarmiranda@gmail.com.</p></noscript>
     </section>
   </main>
+
+  <dialog class="ficha" id="ficha" aria-labelledby="ficha-nombre"></dialog>
 
   <footer class="pie">
     <span>© Paz Tobar Miranda</span>

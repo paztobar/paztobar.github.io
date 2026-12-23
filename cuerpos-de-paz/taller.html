@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Taller — Cuerpos de Paz</title>
+<script>
+  (function () {
+    var r = document.documentElement, t;
+    r.classList.add('js');
+    try { t = localStorage.getItem('cdp.tema'); } catch (e) {}
+    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+    r.dataset.tema = t;
+  })();
+</script>
+<link rel="icon" href="../favicon.ico" sizes="32x32">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <a class="marca" href="./">Cuerpos de Paz</a>
+    <div class="cabecera-der">
+      <nav aria-label="Principal">
+        <ul class="menu">
+          <li><a href="./">Obra</a></li>
+          <li><a href="taller.html" aria-current="page">Taller</a></li>
+          <li><a href="acerca.html">Acerca de</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+      </nav>
+      <button class="tema" type="button" title="Modo claro / oscuro" aria-label="Cambiar modo claro u oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
+    </div>
+  </header>
+
+  <main class="taller">
+    <h1 class="titulo">Taller</h1>
+    <p class="lede">[Texto breve sobre el taller: qué se trabaja, para quién es y cómo es la experiencia de modelar en barro.]</p>
+    <dl>
+      <div><dt>Modalidad</dt><dd>[Clases regulares / talleres puntuales]</dd></div>
+      <div><dt>Horarios</dt><dd>[Día y hora]</dd></div>
+      <div><dt>Lugar</dt><dd>[Comuna, Santiago]</dd></div>
+      <div><dt>Valor</dt><dd>[$ — incluye materiales y quemas]</dd></div>
+    </dl>
+    <div class="botones">
+      <a class="boton" href="https://wa.me/56983256340?text=Hola%20Paz%2C%20vi%20tu%20sitio%20y%20me%20interesa%20el%20taller%20de%20cer%C3%A1mica.%20%C2%BFMe%20cuentas%20m%C3%A1s%3F" target="_blank" rel="noopener">Consultar por WhatsApp</a>
+      <a class="boton boton--claro" href="mailto:ptobarmiranda@gmail.com?subject=Taller%20%E2%80%94%20Cuerpos%20de%20Paz">Correo</a>
+    </div>
+  </main>
+
+  <footer class="pie">
+    <span>© Paz Tobar Miranda</span>
+    <nav aria-label="Otros sitios">
+      <a href="../">← Paz Tobar</a>
+      <a href="../diseno-escenico/">Diseño escénico</a>
+      <a href="../maquillaje/">Maquillaje</a>
+    </nav>
+  </footer>
+  <script src="sitio.js"></script>
+</body>
+</html>

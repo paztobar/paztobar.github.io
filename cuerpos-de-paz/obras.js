@@ -1,110 +1,241 @@
+/* Obra: catálogo con filtros, fotos que rotan en cada tarjeta
+ * y ficha de cada obra (galería + detalles) en #obra/<id>. */
 (function () {
   const C = window.CONTACTO;
+  const TIPOS = window.TIPOS;
+  const OBRAS = window.OBRAS || [];
 
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => (
     { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
   ));
+  const $ = (id) => document.getElementById(id);
 
-  const ESTADOS = {
-    disponible: 'Disponible',
-    reservada: 'Reservada',
-    vendida: 'Vendida',
-  };
+  const ESTADOS = { disponible: 'Disponible', reservada: 'Reservada', vendida: 'Vendida' };
 
   const ICONO_WA = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></svg>';
   const ICONO_MAIL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm1 2.4V17h16V7.4l-8 5.3-8-5.3ZM5.6 7 12 11.3 18.4 7H5.6Z"/></svg>';
+  const FLECHA_ANT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
+  const FLECHA_SIG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 
-  function mensaje(p) {
-    if (p.estado === 'vendida') {
-      return `Hola Paz, vi la maceta «${p.nombre}» de la Colección 2026 en tu sitio. Sé que ya no está disponible, pero ¿haces piezas similares por encargo?`;
+  // ── Datos derivados ───────────────────────────────────
+  const foto = (o, i) => `img/obra/${o.id}/${String(i + 1).padStart(2, '0')}.webp`;
+  const etiquetasTipo = (o) => [o.tipo, ...((TIPOS[o.tipo] && TIPOS[o.tipo].tambien) || [])];
+  const nombreTipos = (o) => etiquetasTipo(o).map((t) => (TIPOS[t] ? TIPOS[t].nombre : t)).join(' · ');
+  const estadoDe = (o) => (ESTADOS[o.estado] ? o.estado : null);
+
+  function mensaje(o) {
+    if (o.estado === 'vendida') {
+      return `Hola Paz, vi la obra «${o.nombre}» en tu sitio. Sé que ya no está disponible, pero ¿haces piezas similares por encargo?`;
     }
-    return `Hola Paz, me interesa la maceta «${p.nombre}» de la Colección 2026 que vi en tu sitio. ¿Está disponible?`;
+    return `Hola Paz, me interesa la obra «${o.nombre}» que vi en tu sitio. ¿Está disponible?`;
   }
+  const enlaceWhatsapp = (o) => `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(mensaje(o))}`;
+  const enlaceCorreo = (o) => `mailto:${C.correo}?subject=${encodeURIComponent(`Cuerpos de Paz — ${o.nombre}`)}&body=${encodeURIComponent(mensaje(o) + '\n\n')}`;
 
-  function enlaceWhatsapp(p) {
-    return `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(mensaje(p))}`;
-  }
+  const etiquetaEstado = (o) => {
+    const e = estadoDe(o);
+    return e ? `<span class="estado estado--${e}">${ESTADOS[e]}</span>` : '';
+  };
 
-  function enlaceCorreo(p) {
-    const asunto = `Colección 2026 — ${p.nombre}`;
-    return `mailto:${C.correo}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(mensaje(p) + '\n\n')}`;
-  }
-
-  /*
-   * Posiciones "dispersas" en una grilla de 12 columnas (solo en pantallas anchas).
-   * Cada fila tiene 1 o 2 piezas; `y` desplaza la pieza hacia abajo dentro de su fila.
-   * El patrón se repite si hay más piezas.
-   */
-  const PATRON = [
-    [{ col: '2 / span 5' }, { col: '8 / span 4', y: '24vh' }],
-    [{ col: '5 / span 5' }],
-    [{ col: '1 / span 4', y: '14vh' }, { col: '7 / span 5' }],
-    [{ col: '3 / span 4' }, { col: '9 / span 4', y: '30vh' }],
-    [{ col: '6 / span 6' }],
-    [{ col: '1 / span 5' }, { col: '8 / span 4', y: '18vh' }],
-  ];
-
-  function posiciones(n) {
-    const out = [];
-    let fila = 1;
-    for (let i = 0; out.length < n; i++, fila++) {
-      for (const slot of PATRON[i % PATRON.length]) {
-        if (out.length < n) out.push({ ...slot, row: fila });
-      }
-    }
-    return out;
-  }
-
-  function pieza(p, pos) {
-    const estado = ESTADOS[p.estado] ? p.estado : 'disponible';
-    const foto = p.imagen
-      ? `<img src="${esc(p.imagen)}" alt="${esc(p.alt || p.nombre)}" loading="lazy" decoding="async">`
-      : '<div class="sin-foto">Foto pendiente</div>';
+  // ── Tarjetas ──────────────────────────────────────────
+  function tarjeta(o) {
+    const varias = o.fotos > 1;
     return `
-      <article class="pieza aparece" style="--col:${pos.col};--row:${pos.row};--y:${pos.y || 0}">
-        <h4 class="pieza-nombre titulo">${esc(p.nombre)}</h4>
-        <figure>${foto}</figure>
-        <div class="pieza-pie">
-          <p class="pieza-desc">${esc(p.descripcion)}</p>
-          <div class="pieza-acciones">
-            <span class="estado estado--${estado}">${ESTADOS[estado]}</span>
-            <div class="botones">
-              <a class="boton" href="${enlaceWhatsapp(p)}" target="_blank" rel="noopener"
-                 aria-label="Escribir por WhatsApp sobre ${esc(p.nombre)}">${ICONO_WA}WhatsApp</a>
-              <a class="boton boton--claro" href="${enlaceCorreo(p)}"
-                 aria-label="Escribir un correo sobre ${esc(p.nombre)}">${ICONO_MAIL}Correo</a>
-            </div>
+      <article class="obra aparece" data-id="${esc(o.id)}">
+        <div class="obra-foto">
+          <a class="obra-abrir" href="#obra/${esc(o.id)}" aria-label="Ver ${esc(o.nombre)}: galería y detalles">
+            <img src="${foto(o, 0)}" alt="${esc(o.nombre)}" loading="lazy" decoding="async">
+          </a>
+          ${varias ? `
+          <button class="rotar rotar--ant" type="button" data-paso="-1" aria-label="Foto anterior de ${esc(o.nombre)}">${FLECHA_ANT}</button>
+          <button class="rotar rotar--sig" type="button" data-paso="1" aria-label="Foto siguiente de ${esc(o.nombre)}">${FLECHA_SIG}</button>
+          <span class="puntos" aria-hidden="true">${'<i></i>'.repeat(o.fotos)}</span>` : ''}
+        </div>
+        <div class="obra-pie">
+          <h2 class="obra-nombre titulo"><a href="#obra/${esc(o.id)}">${esc(o.nombre)}</a></h2>
+          ${etiquetaEstado(o)}
+        </div>
+        <p class="obra-tipo">${esc(nombreTipos(o))}</p>
+      </article>`;
+  }
+
+  const catalogo = $('catalogo');
+  catalogo.innerHTML = OBRAS.map(tarjeta).join('');
+  const tarjetas = [...catalogo.querySelectorAll('.obra')];
+  const indiceFoto = new Map(OBRAS.map((o) => [o.id, 0]));
+  const obraPorId = new Map(OBRAS.map((o) => [o.id, o]));
+
+  function mostrarFotoTarjeta(art, i) {
+    const o = obraPorId.get(art.dataset.id);
+    const n = (i + o.fotos) % o.fotos;
+    indiceFoto.set(o.id, n);
+    const img = art.querySelector('.obra-abrir img');
+    img.src = foto(o, n);
+    img.alt = `${o.nombre} (foto ${n + 1} de ${o.fotos})`;
+    art.querySelectorAll('.puntos i').forEach((p, k) => p.classList.toggle('activo', k === n));
+    // Precargar la siguiente para que el cambio sea inmediato
+    new Image().src = foto(o, (n + 1) % o.fotos);
+  }
+  tarjetas.forEach((art) => { if (art.querySelector('.puntos')) mostrarFotoTarjeta(art, 0); });
+
+  catalogo.addEventListener('click', (e) => {
+    const b = e.target.closest('.rotar');
+    if (!b) return;
+    const art = b.closest('.obra');
+    mostrarFotoTarjeta(art, indiceFoto.get(art.dataset.id) + Number(b.dataset.paso));
+  });
+
+  // ── Filtros ───────────────────────────────────────────
+  const filtro = { tipo: '', estado: '' };
+  const filtros = $('filtros');
+
+  function aplicarFiltros(revelar) {
+    let visibles = 0;
+    tarjetas.forEach((art) => {
+      const o = obraPorId.get(art.dataset.id);
+      const ok = (!filtro.tipo || etiquetasTipo(o).includes(filtro.tipo))
+        && (!filtro.estado || o.estado === filtro.estado);
+      art.hidden = !ok;
+      if (ok) visibles++;
+      // Al filtrar, mostrar sin esperar la animación de scroll
+      if (ok && revelar) art.classList.add('visible');
+    });
+    $('conteo').textContent = `${visibles} ${visibles === 1 ? 'obra' : 'obras'}`;
+    $('sin-resultados').hidden = visibles > 0;
+  }
+
+  filtros.addEventListener('click', (e) => {
+    const b = e.target.closest('button');
+    if (!b) return;
+    const clave = 'tipo' in b.dataset ? 'tipo' : 'estado';
+    filtro[clave] = b.dataset[clave];
+    b.parentElement.querySelectorAll('button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    aplicarFiltros(true);
+  });
+  aplicarFiltros(false);
+
+  // ── Ficha de la obra ──────────────────────────────────
+  const ficha = $('ficha');
+  let actual = null;   // obra abierta
+  let fotoFicha = 0;
+  let abiertaDesdeAqui = false; // si se abrió desde el catálogo, cerrar = volver atrás
+
+  function htmlFicha(o) {
+    const varias = o.fotos > 1;
+    const miniaturas = varias
+      ? `<div class="ficha-miniaturas">${Array.from({ length: o.fotos }, (_, i) => `
+          <button type="button" data-i="${i}" aria-label="Ver foto ${i + 1} de ${o.fotos}"><img src="${foto(o, i)}" alt="" loading="lazy" decoding="async"></button>`).join('')}
+        </div>`
+      : '';
+    const dato = (t, v) => (v ? `<div><dt>${t}</dt><dd>${esc(v)}</dd></div>` : '');
+    return `
+      <div class="ficha-cuerpo">
+        <button class="ficha-cerrar" type="button" aria-label="Cerrar">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m3 3 10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
+        </button>
+        <div class="ficha-galeria">
+          <figure class="ficha-principal">
+            <img id="ficha-img" src="${foto(o, 0)}" alt="${esc(o.nombre)}">
+            ${varias ? `
+            <button class="rotar rotar--ant" type="button" data-paso="-1" aria-label="Foto anterior">${FLECHA_ANT}</button>
+            <button class="rotar rotar--sig" type="button" data-paso="1" aria-label="Foto siguiente">${FLECHA_SIG}</button>
+            <figcaption class="ficha-contador etiqueta" aria-live="polite"></figcaption>` : ''}
+          </figure>
+          ${miniaturas}
+        </div>
+        <div class="ficha-info">
+          <p class="etiqueta">${esc(nombreTipos(o))}</p>
+          <h2 class="titulo" id="ficha-nombre">${esc(o.nombre)}</h2>
+          ${etiquetaEstado(o)}
+          <p class="ficha-desc">${esc(o.descripcion)}</p>
+          <dl class="ficha-datos">
+            ${dato('Técnica', o.tecnica)}${dato('Medidas', o.medidas)}${dato('Año', o.anio)}
+          </dl>
+          <div class="botones">
+            <a class="boton" href="${enlaceWhatsapp(o)}" target="_blank" rel="noopener">${ICONO_WA}WhatsApp</a>
+            <a class="boton boton--claro" href="${enlaceCorreo(o)}">${ICONO_MAIL}Correo</a>
           </div>
         </div>
-      </article>`;
+      </div>`;
   }
 
-  function proyecto(p) {
-    return `
-      <article class="proyecto aparece">
-        <figure><img src="${esc(p.imagen)}" alt="${esc(p.titulo)}" loading="lazy" decoding="async"></figure>
-        <div class="proyecto-pie"><h3 class="titulo">${esc(p.titulo)}</h3><span class="etiqueta">${esc(p.anio)}</span></div>
-        <p>${esc(p.descripcion)}</p>
-      </article>`;
+  function mostrarFotoFicha(i) {
+    const o = actual;
+    fotoFicha = (i + o.fotos) % o.fotos;
+    const img = $('ficha-img');
+    img.src = foto(o, fotoFicha);
+    img.alt = `${o.nombre} (foto ${fotoFicha + 1} de ${o.fotos})`;
+    const cont = ficha.querySelector('.ficha-contador');
+    if (cont) cont.textContent = `${fotoFicha + 1} / ${o.fotos}`;
+    ficha.querySelectorAll('.ficha-miniaturas button').forEach((b, k) => {
+      b.setAttribute('aria-current', String(k === fotoFicha));
+    });
   }
 
-  function archivo(a) {
-    return `
-      <figure class="aparece">
-        <img src="${esc(a.imagen)}" alt="${esc(a.titulo)}" loading="lazy" decoding="async">
-        <figcaption><b>${esc(a.titulo)}</b>, ${esc(a.anio)}<br>${esc(a.tecnica)}</figcaption>
-      </figure>`;
+  function abrir(o) {
+    actual = o;
+    ficha.innerHTML = htmlFicha(o);
+    // Empieza en la misma foto que se estaba viendo en la tarjeta
+    if (o.fotos > 1) mostrarFotoFicha(indiceFoto.get(o.id) || 0);
+    document.title = `${o.nombre} — Cuerpos de Paz`;
+    document.documentElement.classList.add('ficha-abierta');
+    if (!ficha.open) ficha.showModal();
+    ficha.scrollTop = 0;
   }
 
-  const $ = (id) => document.getElementById(id);
-  const piezas = window.COLECCION_2026 || [];
-  const pos = posiciones(piezas.length);
-  $('coleccion').innerHTML = piezas.map((p, i) => pieza(p, pos[i])).join('');
-  $('proyectos').innerHTML = (window.OTROS_PROYECTOS || []).map(proyecto).join('');
-  $('archivo-lista').innerHTML = (window.ARCHIVO || []).map(archivo).join('');
+  function cerrarVista() {
+    actual = null;
+    document.title = 'Obra — Cuerpos de Paz';
+    document.documentElement.classList.remove('ficha-abierta');
+    if (ficha.open) ficha.close();
+  }
 
-  // Aparición al hacer scroll
-  const items = document.querySelectorAll('.aparece');
+  // El usuario pide cerrar (botón, Esc, clic fuera)
+  function cerrar() {
+    const id = actual && actual.id;
+    if (abiertaDesdeAqui) {
+      abiertaDesdeAqui = false;
+      history.back(); // hashchange → cerrarVista()
+    } else {
+      history.replaceState(null, '', location.pathname + location.search);
+      cerrarVista();
+    }
+    // Devolver el foco a la tarjeta de la obra
+    const enlace = id && catalogo.querySelector(`.obra[data-id="${CSS.escape(id)}"] .obra-abrir`);
+    if (enlace) enlace.focus({ preventScroll: true });
+  }
+
+  function segunHash() {
+    const m = location.hash.match(/^#obra\/(.+)$/);
+    const o = m && obraPorId.get(decodeURIComponent(m[1]));
+    if (o) abrir(o);
+    else if (actual) cerrarVista();
+  }
+
+  catalogo.addEventListener('click', (e) => {
+    if (e.target.closest('a[href^="#obra/"]')) abiertaDesdeAqui = true;
+  });
+  window.addEventListener('hashchange', segunHash);
+
+  ficha.addEventListener('click', (e) => {
+    if (e.target === ficha) return cerrar(); // clic en el fondo
+    if (e.target.closest('.ficha-cerrar')) return cerrar();
+    const r = e.target.closest('.rotar');
+    if (r) return mostrarFotoFicha(fotoFicha + Number(r.dataset.paso));
+    const m = e.target.closest('.ficha-miniaturas button');
+    if (m) mostrarFotoFicha(Number(m.dataset.i));
+  });
+  ficha.addEventListener('cancel', (e) => { e.preventDefault(); cerrar(); });
+  ficha.addEventListener('keydown', (e) => {
+    if (!actual || actual.fotos < 2) return;
+    if (e.key === 'ArrowLeft') mostrarFotoFicha(fotoFicha - 1);
+    if (e.key === 'ArrowRight') mostrarFotoFicha(fotoFicha + 1);
+  });
+
+  segunHash(); // enlace directo a una obra
+
+  // ── Aparición al hacer scroll ─────────────────────────
+  const items = document.querySelectorAll('.aparece:not(.visible)');
   if (!('IntersectionObserver' in window)) {
     items.forEach((el) => el.classList.add('visible'));
     return;
@@ -116,6 +247,6 @@
         io.unobserve(e.target);
       }
     });
-  }, { rootMargin: '0px 0px -12% 0px', threshold: 0.05 });
+  }, { rootMargin: '0px 0px -8% 0px', threshold: 0.05 });
   items.forEach((el) => io.observe(el));
 })();
