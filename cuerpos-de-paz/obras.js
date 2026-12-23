@@ -170,9 +170,28 @@
     if (animar) visibles.forEach((el) => { el.classList.remove('visible'); observar(el); });
   }
 
+  const filtros = $('filtros');
+  const fijo = () => filtros.getBoundingClientRect().top <= parseFloat(getComputedStyle(filtros).top) + 1;
+
   interruptor.addEventListener('click', () => {
+    const estabaFijo = fijo();
     interruptor.setAttribute('aria-pressed', String(interruptor.getAttribute('aria-pressed') !== 'true'));
     aplicarFiltro(true);
+    // Si ya se había bajado, volver al inicio del catálogo para ver el resultado
+    if (estabaFijo) {
+      const y = $('catalogo').getBoundingClientRect().top + scrollY - filtros.offsetHeight - parseFloat(getComputedStyle(filtros).top) - 24;
+      scrollTo({ top: y, behavior: 'smooth' });
+    }
+  });
+
+  // ── Botón "volver arriba" ─────────────────────────────
+  const arriba = $('arriba');
+  const actualizarArriba = () => arriba.classList.toggle('visible', scrollY > innerHeight * 0.8);
+  addEventListener('scroll', actualizarArriba, { passive: true });
+  actualizarArriba();
+  arriba.addEventListener('click', () => {
+    scrollTo({ top: 0, behavior: 'smooth' });
+    document.querySelector('.marca').focus({ preventScroll: true });
   });
   aplicarFiltro(false);
   items.forEach(observar);
