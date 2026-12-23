@@ -9,7 +9,7 @@
     var r = document.documentElement, t;
     r.classList.add('js');
     try { t = localStorage.getItem('cdp.tema'); } catch (e) {}
-    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+    if (!t) t = 'claro'; // modo claro por defecto
     r.dataset.tema = t;
   })();
 </script>
@@ -31,6 +31,7 @@
           <li><a href="taller.html">Taller</a></li>
           <li><a href="acerca.html">Acerca de</a></li>
           <li><a href="contacto.html">Contacto</a></li>
+          <li class="menu-encargo"><a href="encargo.html" aria-current="page">Encarga tu obra</a></li>
         </ul>
       </nav>
       <button class="tema" type="button" title="Modo claro / oscuro" aria-label="Cambiar modo claro u oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
@@ -42,31 +43,17 @@
     <p class="lede">Cuéntame qué imaginas: un rostro, una maceta para una planta especial, una escultura o una pieza de uso diario. Te respondo para conversar la idea, los tiempos y el valor.</p>
 
     <form class="formulario" id="encargo" novalidate>
-      <label>
+      <label class="ancho">
         <span>Tu nombre</span>
         <input name="nombre" type="text" autocomplete="name" required>
-      </label>
-      <label>
-        <span>Tipo de pieza</span>
-        <select name="tipo">
-          <option>Rostro (maceta)</option>
-          <option>Maceta</option>
-          <option>Escultura</option>
-          <option>Utilitario</option>
-          <option>Otra / no estoy seguro</option>
-        </select>
       </label>
       <label class="ancho">
         <span>Tu idea</span>
         <textarea name="idea" rows="5" required placeholder="Colores, texturas, una obra que te gustó, para qué espacio o planta es…"></textarea>
       </label>
-      <label>
-        <span>Tamaño aproximado <i>(opcional)</i></span>
-        <input name="tamano" type="text" placeholder="Ej.: 15 cm de alto">
-      </label>
-      <label>
-        <span>¿Para cuándo? <i>(opcional)</i></span>
-        <input name="fecha" type="text" placeholder="Ej.: fines de marzo">
+      <label class="ancho">
+        <span>Dimensiones aproximadas <i>(alto, ancho, profundidad, en cm)</i></span>
+        <input name="dimensiones" type="text" placeholder="Ej.: 20 × 15 × 15">
       </label>
       <p class="formulario-error ancho" id="encargo-error" role="alert" hidden>Escribe tu nombre y tu idea para enviar la solicitud.</p>
       <div class="botones ancho">
@@ -77,7 +64,7 @@
   </main>
 
   <footer class="pie">
-    <span>© Paz Tobar Miranda</span>
+    <span>© Paz Tobar</span>
     <nav aria-label="Otros sitios">
       <a href="../">← Paz Tobar</a>
       <a href="../diseno-escenico/">Diseño escénico</a>
@@ -98,10 +85,8 @@
         if (falta) { (d.nombre.trim() ? f.idea : f.nombre).focus(); return; }
         const texto = [
           `Hola Paz, soy ${d.nombre.trim()} y quiero encargar una obra.`,
-          `Tipo de pieza: ${d.tipo}`,
           `Idea: ${d.idea.trim()}`,
-          d.tamano.trim() && `Tamaño aproximado: ${d.tamano.trim()}`,
-          d.fecha.trim() && `Para cuándo: ${d.fecha.trim()}`,
+          d.dimensiones.trim() && `Dimensiones aproximadas (alto × ancho × profundidad, cm): ${d.dimensiones.trim()}`,
         ].filter(Boolean).join('\n');
         if (e.submitter && e.submitter.value === 'correo') {
           location.href = `mailto:${C.correo}?subject=${encodeURIComponent('Encargo — Cuerpos de Paz')}&body=${encodeURIComponent(texto + '\n\n')}`;

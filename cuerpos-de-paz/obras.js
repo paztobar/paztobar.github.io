@@ -17,9 +17,6 @@
   const FLECHA_ANT = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
   const FLECHA_SIG = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>';
 
-  // Después de cuántas obras aparece la tarjeta "Encarga tu obra"
-  const POSICION_ENCARGO = 5;
-
   // ── Datos derivados ───────────────────────────────────
   const foto = (o, i) => `img/obra/${o.id}/${String(i + 1).padStart(2, '0')}.webp`;
   const nombreTags = (o) => (o.tags || []).map((t) => (TAGS[t] ? TAGS[t].nombre : t)).join(' · ');
@@ -72,9 +69,8 @@
       </article>`;
 
   const catalogo = $('catalogo');
-  const html = OBRAS.map(tarjeta);
-  html.splice(Math.min(POSICION_ENCARGO, html.length), 0, ENCARGO);
-  catalogo.innerHTML = html.join('');
+  // La tarjeta "Encarga tu obra" va al final de todas las obras
+  catalogo.innerHTML = OBRAS.map(tarjeta).join('') + ENCARGO;
   const items = [...catalogo.querySelectorAll('.obra')];
   const tarjetas = items.filter((el) => el.dataset.id);
   const indiceFoto = new Map(OBRAS.map((o) => [o.id, 0]));

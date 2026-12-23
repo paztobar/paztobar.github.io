@@ -43,10 +43,19 @@ a { color: inherit; }
   background: var(--cabecera);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
-.marca { font-size: 19px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; text-decoration: none; }
+.marca { font-size: 23px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; text-decoration: none; }
 .cabecera-der { display: flex; align-items: center; gap: 22px; }
 .menu { display: flex; gap: 0.5em; font-size: 14px; list-style: none; }
-.menu > li + li::before { content: '/'; color: var(--mute); margin-right: 0.5em; }
+.menu { align-items: center; flex-wrap: wrap; row-gap: 8px; }
+.menu > li + li:not(.menu-encargo)::before { content: '/'; color: var(--mute); margin-right: 0.5em; }
+.menu-encargo { margin-left: 0.9em; }
+.menu .menu-encargo a {
+  display: inline-block; padding: 6px 13px;
+  background: var(--accent); color: #141210; border: 1px solid var(--accent);
+  transition: background-color .2s, color .2s;
+}
+.menu .menu-encargo a:hover, .menu .menu-encargo a:focus-visible,
+.menu .menu-encargo a[aria-current="page"] { background: transparent; color: var(--ink); }
 .menu a { text-decoration: none; color: var(--mute); transition: color .2s; }
 .menu a:hover, .menu a[aria-current="page"] { color: var(--ink); }
 
@@ -76,7 +85,7 @@ a { color: inherit; }
 .titulo { font-family: var(--sans); font-weight: 500; letter-spacing: -0.035em; line-height: 0.98; }
 
 .obras-intro { padding: 12vh var(--pad) 0; }
-.obras-intro h1 { font-size: clamp(48px, 9vw, 140px); }
+.obras-intro h1 { font-size: clamp(40px, 6.5vw, 100px); }
 .intro-texto { margin-top: 28px; max-width: 46ch; color: var(--mute); }
 
 .seccion { padding: 0 var(--pad); scroll-margin-top: 80px; }
@@ -337,6 +346,7 @@ a { color: inherit; }
 @media (max-width: 600px) {
   .cabecera { flex-wrap: wrap; gap: 10px 16px; }
   .cabecera-der { width: 100%; justify-content: space-between; }
+  .menu-encargo { margin-left: 0; }
   .conteo { margin-left: 0; }
   .obra { width: 86%; }
   .obra:nth-child(3n) { width: 72%; margin-left: 6%; }

@@ -10,7 +10,7 @@
     var r = document.documentElement, t;
     r.classList.add('js');
     try { t = localStorage.getItem('cdp.tema'); } catch (e) {}
-    if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro';
+    if (!t) t = 'claro'; // modo claro por defecto
     r.dataset.tema = t;
   })();
 </script>
@@ -32,6 +32,7 @@
           <li><a href="taller.html">Taller</a></li>
           <li><a href="acerca.html">Acerca de</a></li>
           <li><a href="contacto.html">Contacto</a></li>
+          <li class="menu-encargo"><a href="encargo.html">Encarga tu obra</a></li>
         </ul>
       </nav>
       <button class="tema" type="button" title="Modo claro / oscuro" aria-label="Cambiar modo claro u oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
@@ -59,7 +60,7 @@
   <dialog class="ficha" id="ficha" aria-labelledby="ficha-nombre"></dialog>
 
   <footer class="pie">
-    <span>© Paz Tobar Miranda</span>
+    <span>© Paz Tobar</span>
     <nav aria-label="Otros sitios">
       <a href="../">← Paz Tobar</a>
       <a href="../diseno-escenico/">Diseño escénico</a>
