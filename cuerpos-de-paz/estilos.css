@@ -11,24 +11,11 @@
   color-scheme: light;
 }
 
-/* Modo oscuro: gris cálido, no negro */
-:root[data-tema="oscuro"] {
-  --bg: #3e3d3a;
-  --bg-2: #4a4945;
-  --ink: #f0ede7;
-  --mute: #b5afa5;
-  --line: rgba(240, 237, 231, 0.22);
-  --accent: #f09a3e;
-  --cabecera: rgba(62, 61, 58, 0.9);
-  color-scheme: dark;
-}
-
 * { box-sizing: border-box; margin: 0; padding: 0; }
 html { scroll-behavior: smooth; }
 body {
   background: var(--bg); color: var(--ink);
   font-family: var(--sans); font-size: 15px; line-height: 1.5;
-  transition: background-color .35s, color .35s;
   -webkit-font-smoothing: antialiased;
 }
 img { display: block; max-width: 100%; height: auto; }
@@ -61,16 +48,6 @@ a { color: inherit; }
 .menu .menu-encargo a[aria-current="page"] { background: transparent; color: var(--ink); }
 .menu a { text-decoration: none; color: var(--mute); transition: color .2s; }
 .menu a:hover, .menu a[aria-current="page"] { color: var(--ink); }
-
-/* Botón modo claro/oscuro */
-.tema {
-  display: grid; place-items: center; width: 26px; height: 26px;
-  background: none; border: 0; border-radius: 50%; cursor: pointer;
-  color: var(--mute); transition: color .2s, transform .4s;
-}
-.tema:hover { color: var(--ink); }
-.tema svg { width: 16px; height: 16px; }
-:root[data-tema="oscuro"] .tema { transform: rotate(180deg); }
 
 /* ── Pie ────────────────────────────────────────────────── */
 .pie {
