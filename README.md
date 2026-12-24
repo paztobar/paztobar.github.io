@@ -50,7 +50,7 @@ paztobar.github.io/
 2. Agregar una entrada en `window.OBRAS` de `cuerpos-de-paz/datos.js` con `id`, `nombre`,
    `tags` (uno o más de `'rostro'`, `'maceta'`, `'escultura'`, `'hogar'`), `estado`
    (`'disponible'`, `'reservada'`, `'vendida'` o `null`) y `fotos` (cuántas hay).
-   Opcional: `descripcion`, `tecnica`, `medidas`, `anio`.
+   Ficha: `descripcion`, `tecnica`, `diametro` (opcional), `altura`, `anio`.
 
 Nota: `images/obras/.gitignore` excluye `.jpg`/`.jpeg`; usar `.webp` para que las imágenes se publiquen.
 

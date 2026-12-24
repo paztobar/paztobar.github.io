@@ -101,8 +101,11 @@ body { overflow-x: hidden; }
   font-family:'JetBrains Mono',monospace;
   font-weight:700; font-size:12px;
   letter-spacing:0.32em; text-transform:uppercase;
-  color:var(--ink); cursor:pointer;
+  color:var(--ink);
 }
+.site-nav .brand a { font:inherit; letter-spacing:inherit; color:inherit; }
+.site-nav .brand a:hover { color:var(--accent); }
+.site-nav .brand-sep { margin:0 0.6em; color:var(--ink-dim); }
 .site-nav ul { list-style:none; margin:0; padding:0; display:flex; gap:36px; }
 .site-nav a {
   font-family:'JetBrains Mono',monospace;
@@ -403,7 +406,8 @@ a.contact-link-val:hover { color:var(--accent); }
   }
   .site-nav.is-open ul { display:flex; }
   .site-nav.is-open { backdrop-filter:none; -webkit-backdrop-filter:none; }
-  .site-nav .brand { position:relative; z-index:2; }
+  .site-nav .brand { position:relative; z-index:2; font-size:11px; letter-spacing:0.16em; }
+  .site-nav .brand-sep { margin:0 0.4em; }
   .site-nav ul a { font-size:14px; }
   .site-nav .nav-lang { margin-left:0 !important; margin-top:20px; }
   .site-nav .nav-lang button { font-size:12px !important; }
@@ -727,7 +731,11 @@ function Nav({ page, setPage, tweaks, setTweaks }) {
   const links = [['landing', t.nav_index],['portfolio', t.nav_works],['about', t.nav_about],['contact', t.nav_contact]];
   return (
     <nav className={`site-nav ${scrolled ? 'scrolled' : ''} ${open ? 'is-open' : ''}`}>
-      <div className="brand" onClick={() => { setOpen(false); setPage('landing'); window.scrollTo(0,0); }}>PAZ TOBAR</div>
+      <div className="brand">
+        <a href="../">Paz Tobar</a>
+        <span className="brand-sep" aria-hidden="true">&gt;</span>
+        <a href="./" onClick={e => { e.preventDefault(); setOpen(false); setPage('landing'); window.scrollTo(0,0); }}>Diseño escénico</a>
+      </div>
       <button className="nav-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
         {open ? (lang === 'es' ? 'Cerrar' : 'Close') : (lang === 'es' ? 'Menú' : 'Menu')}
       </button>
