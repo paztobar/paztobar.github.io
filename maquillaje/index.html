@@ -26,6 +26,9 @@
   a { color:inherit; }
   nav { display:flex; flex-wrap:wrap; gap:8px 24px; font-size:14px; color:var(--mute); }
   nav a { text-decoration:none; } nav a:hover { color:var(--ink); }
+  .marca { margin:0; max-width:none; font-size:14px; color:var(--ink); }
+  .marca a { text-decoration:none; } .marca a:hover { color:var(--mute); }
+  .marca-sep { color:var(--mute); }
   @media (max-width: 760px) {
     body { grid-template-columns:1fr; }
     figure { min-height:70vh; }
@@ -36,7 +39,7 @@
 <body>
   <figure><img src="../img/portada/maquillaje.webp" alt="Retrato editorial con maquillaje de Paz Tobar"></figure>
   <main>
-    <nav><a href="../">← Paz Tobar</a></nav>
+    <p class="marca"><a href="../">Paz Tobar</a> <span class="marca-sep" aria-hidden="true">&gt;</span> <a href="./">Maquillaje</a></p>
     <div>
       <h1>Maquillaje</h1>
       <p>Proyectos y servicios de maquillaje y arte cosmético. Sitio en construcción.</p>

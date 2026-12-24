@@ -191,7 +191,7 @@
   actualizarArriba();
   arriba.addEventListener('click', () => {
     scrollTo({ top: 0, behavior: 'smooth' });
-    document.querySelector('.marca').focus({ preventScroll: true });
+    document.querySelector('.marca a').focus({ preventScroll: true });
   });
   aplicarFiltro(false);
   items.forEach(observar);
