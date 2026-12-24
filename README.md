@@ -35,10 +35,10 @@ paztobar.github.io/
 │   ├── datos.js            #    ← CONTENIDO EDITABLE: obras, tipo, disponibilidad, detalles
 │   ├── obras.js / estilos.css
 │   └── img/                #    Fotos (obra/<id>/01.webp, 02.webp, …)
-├── diseno-escenico/        # 2. Diseño escénico (teatro, cine, performance)
+├── diseno-escenico/        # 2. Diseño escénico — oculto: «En construcción» en la portada, sin enlaces, noindex
 │   ├── index.html
 │   └── hifi.css
-├── maquillaje/             # 3. Maquillaje (en construcción)
+├── maquillaje/             # 3. Maquillaje — oculto: «En construcción» en la portada, sin enlaces, noindex
 ├── images/                 # Imágenes del sitio de diseño escénico
 └── raw_content/            # Material fuente (no se publica)
 ```

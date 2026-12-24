@@ -4,15 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Encarga tu obra — Cuerpos de Paz</title>
-<script>
-  (function () {
-    var r = document.documentElement, t;
-    r.classList.add('js');
-    try { t = localStorage.getItem('cdp.tema'); } catch (e) {}
-    if (!t) t = 'claro'; // modo claro por defecto
-    r.dataset.tema = t;
-  })();
-</script>
+<script>document.documentElement.classList.add('js');</script>
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -35,7 +27,6 @@
           <li class="menu-encargo"><a href="encargo.html" aria-current="page">Encarga tu obra</a></li>
         </ul>
       </nav>
-      <button class="tema" type="button" title="Modo claro / oscuro" aria-label="Cambiar modo claro u oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg></button>
     </div>
   </header>
 
@@ -68,8 +59,6 @@
     <span>© Paz Tobar</span>
     <nav aria-label="Otros sitios">
       <a href="../">← Paz Tobar</a>
-      <a href="../diseno-escenico/">Diseño escénico</a>
-      <a href="../maquillaje/">Maquillaje</a>
     </nav>
   </footer>
   <script src="datos.js"></script>
