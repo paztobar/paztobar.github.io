@@ -47,7 +47,10 @@ a { color: inherit; }
 .cabecera-der { display: flex; align-items: center; gap: 22px; }
 .menu { display: flex; gap: 0.5em; font-size: 14px; list-style: none; }
 .menu { align-items: center; flex-wrap: wrap; row-gap: 8px; }
-.menu > li + li:not(.menu-encargo)::before { content: '/'; color: var(--mute); margin-right: 0.5em; }
+.menu > li + li:not(.menu-encargo):not(.menu-ig)::before { content: '/'; color: var(--mute); margin-right: 0.5em; }
+.menu-ig { margin-left: 0.4em; }
+.menu-ig a { display: block; }
+.menu-ig svg { width: 17px; height: 17px; display: block; }
 .menu-encargo { margin-left: 0.9em; }
 .menu .menu-encargo a {
   display: inline-block; padding: 6px 13px;

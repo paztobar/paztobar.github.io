@@ -16,7 +16,7 @@
 window.CONTACTO = {
   whatsapp: '56983256340',
   correo: 'ptobarmiranda@gmail.com',
-  instagram: 'paztobarmiranda',
+  instagram: 'cuerpos_de_paz',
 };
 
 window.TAGS = {
