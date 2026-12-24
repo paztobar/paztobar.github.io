@@ -67,6 +67,7 @@ img { display:block; max-width:100%; }
 .lede { font-size:clamp(19px, 1.7vw, 24px); line-height:1.3; letter-spacing:-.015em; margin-bottom:24px; max-width:34ch; }
 .acerca { display:grid; grid-template-columns:6fr 5fr; gap:clamp(32px, 6vw, 96px); align-items:start; }
 .acerca figure img { width:100%; height:auto; }
+.acerca figcaption { margin-top:6px; font-size:11px; color:var(--mute); }
 .acerca .texto p + p { margin-top:1em; }
 .acerca .texto { max-width:58ch; }
 .practicas { list-style:none; margin-top:40px; border-top:1px solid var(--line); }
