@@ -333,6 +333,7 @@ a { color: inherit; }
 .acerca .lede { font-size: clamp(19px, 1.7vw, 24px); line-height: 1.3; letter-spacing: -0.015em; margin-bottom: 28px; }
 .acerca p + p { margin-top: 1em; }
 .acerca .texto { max-width: 58ch; }
+.acerca strong { font-weight: 500; }
 .formacion { margin-top: 56px; list-style: none; border-top: 1px solid var(--line); }
 .formacion li {
   display: grid; grid-template-columns: 90px 1fr auto; gap: 16px;
