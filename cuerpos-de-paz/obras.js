@@ -231,7 +231,7 @@
           ${etiquetaEstado(o)}
           <p class="ficha-desc">${esc(o.descripcion)}</p>
           <dl class="ficha-datos">
-            ${dato('Técnica', o.tecnica)}${dato('Medidas', o.medidas)}${dato('Año', o.anio)}
+            ${dato('Técnica', o.tecnica)}${dato('Diámetro', o.diametro)}${dato('Altura', o.altura)}${dato('Año', o.anio)}
           </dl>
           <div class="botones">
             <a class="boton" href="${enlaceWhatsapp(o)}" target="_blank" rel="noopener">${ICONO_WA}WhatsApp</a>
