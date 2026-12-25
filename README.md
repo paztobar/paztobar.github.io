@@ -52,6 +52,14 @@ paztobar.github.io/
    (`'disponible'`, `'reservada'`, `'vendida'` o `null`) y `fotos` (cuántas hay).
    Ficha: `descripcion`, `tecnica`, `diametro` (opcional), `altura`, `anio`.
 
+### Galería de una obra de Diseño escénico
+
+Las fotos van en `images/obras/<carpeta>/<tipo>/01.webp, 02.webp, …` (tipos: `galeria`, `vestuario`,
+`proceso`, `bitacora`, `festivales`; cada tipo es una pestaña, con su nombre en `gal_tabs`)
+(portada en `images/obras/<carpeta>/portada/`) y se declaran en `GALERIAS` de
+`diseno-escenico/index.html` con el `[ancho, alto]` de cada foto. Conversión usada
+(sRGB, alta calidad; `-Z` solo si la foto es más grande, para no ampliarla): `sips -m "/System/Library/ColorSync/Profiles/sRGB Profile.icc" -Z 2400 -s format png foto.tif --out tmp.png && cwebp -q 88 -m 6 -sharp_yuv tmp.png -o 01.webp`
+
 Nota: `images/obras/.gitignore` excluye `.jpg`/`.jpeg`; usar `.webp` para que las imágenes se publiquen.
 
 ### Carpetas Principales
