@@ -5,47 +5,161 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Maquillaje — Paz Tobar</title>
+<meta name="description" content="Maquillaje de Paz Tobar para cine y publicidad, fotografía editorial y artes escénicas.">
+<script>document.documentElement.classList.add('js');</script>
 <link rel="icon" href="../favicon.ico" sizes="32x32">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<style>
-  :root { --bg:#f3f0ea; --ink:#141210; --mute:#776f65; }
-  * { box-sizing:border-box; margin:0; padding:0; }
-  body {
-    min-height:100vh; display:grid; grid-template-columns:1fr 1fr;
-    background:var(--bg); color:var(--ink); font-family:'Epilogue', system-ui, sans-serif;
-  }
-  figure { position:relative; min-height:100vh; }
-  img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
-  main { display:flex; flex-direction:column; justify-content:space-between; padding:28px clamp(20px, 4vw, 56px); }
-  h1 { font-family:'Instrument Serif', serif; font-weight:400; font-size:clamp(56px, 8vw, 128px); line-height:.95; }
-  p { color:var(--mute); max-width:36ch; margin-top:20px; }
-  a { color:inherit; }
-  nav { display:flex; flex-wrap:wrap; gap:8px 24px; font-size:14px; color:var(--mute); }
-  nav a { text-decoration:none; } nav a:hover { color:var(--ink); }
-  .marca { margin:0; max-width:none; font-size:14px; color:var(--ink); }
-  .marca a { text-decoration:none; } .marca a:hover { color:var(--mute); }
-  .marca-sep { color:var(--mute); }
-  @media (max-width: 760px) {
-    body { grid-template-columns:1fr; }
-    figure { min-height:70vh; }
-    main { gap:64px; }
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css">
 </head>
 <body>
-  <figure><img src="../img/portada/maquillaje.webp" alt="Retrato editorial con maquillaje de Paz Tobar"></figure>
-  <main>
+  <header class="cabecera">
     <p class="marca"><a href="../">Paz Tobar</a> <span class="marca-sep" aria-hidden="true">&gt;</span> <a href="./">Maquillaje</a></p>
-    <div>
-      <h1>Maquillaje</h1>
-      <p>Proyectos y servicios de maquillaje y arte cosmético. Sitio en construcción.</p>
-      <p>Para reservas o consultas: <a href="mailto:ptobarmiranda@gmail.com?subject=Consulta%20—%20Maquillaje">ptobarmiranda@gmail.com</a> · <a href="https://wa.me/56983256340?text=Hola%20Paz%2C%20quiero%20consultar%20por%20un%20servicio%20de%20maquillaje." target="_blank" rel="noopener">WhatsApp</a></p>
-    </div>
-    <nav><a href="../cuerpos-de-paz/">Cuerpos de Paz</a><a href="../diseno-escenico/">Diseño escénico</a></nav>
+    <nav aria-label="Principal">
+      <ul class="menu">
+        <li><a href="#audiovisual" data-seccion="audiovisual">Audiovisual</a></li>
+        <li><a href="#editorial" data-seccion="editorial">Editorial</a></li>
+        <li><a href="#escenico" data-seccion="escenico">Escénico</a></li>
+        <li class="menu-ig"><a href="https://instagram.com/paztobarm" target="_blank" rel="noopener" aria-label="Instagram de Paz Tobar (@paztobarm)" title="@paztobarm"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a></li>
+        <li class="menu-reserva"><a href="#contacto">Reservas</a></li>
+      </ul>
+    </nav>
+  </header>
+  <div class="paleta" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+
+  <main>
+    <section class="intro">
+      <h1 class="titulo">Maquillaje</h1>
+      <div class="intro-texto">
+        <p class="lede">Maquillaje para cine, publicidad, moda y artes escénicas.</p>
+        <p>Mi nombre es Paz Tobar, artista plástica y maquilladora profesional con más de 20 años de trayectoria en proyectos cinematográficos, de artes escénicas, editoriales y publicitarios. Esta es una selección de mis más recientes y queridos trabajos dentro del Teatro Municipal de Santiago, largometrajes, moda, efectos especiales y videoclips.</p>
+      </div>
+    </section>
+
+    <figure class="portada">
+      <img src="img/portada.webp" alt="Retrato editorial: trazo de maquillaje rosa sobre el ojo y un lirio blanco" width="1920" height="800" fetchpriority="high">
+    </figure>
+
+    <section class="trabajo" id="trabajo" aria-labelledby="trabajo-titulo">
+      <div class="trabajo-cabeza">
+        <h2 class="titulo" id="trabajo-titulo">Trabajos</h2>
+        <div class="pestanas" role="tablist" aria-label="Tipo de trabajo">
+          <button class="pestana pestana--audiovisual" type="button" role="tab" id="pestana-audiovisual" aria-controls="panel-audiovisual" aria-selected="true" data-seccion="audiovisual">Audiovisual <sup>15</sup></button>
+          <button class="pestana pestana--editorial" type="button" role="tab" id="pestana-editorial" aria-controls="panel-editorial" aria-selected="false" tabindex="-1" data-seccion="editorial">Editorial <sup>17</sup></button>
+          <button class="pestana pestana--escenico" type="button" role="tab" id="pestana-escenico" aria-controls="panel-escenico" aria-selected="false" tabindex="-1" data-seccion="escenico">Escénico <sup>19</sup></button>
+        </div>
+      </div>
+
+      <div class="panel activo" role="tabpanel" id="panel-audiovisual" aria-labelledby="pestana-audiovisual" data-seccion="audiovisual" data-nombre="Audiovisual">
+        <h3 class="panel-titulo">Audiovisual</h3>
+        <p class="panel-desc"><strong>Cine, publicidad y video.</strong> Caracterización, heridas y efectos, y maquillaje de cámara en rodaje.</p>
+        <div class="galeria">
+        <button class="foto" type="button"><img src="img/audiovisual/01.webp" alt="Maquillaje a un artista con tocado de plumas y pedrería" width="2000" height="1333" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/audiovisual/02.webp" alt="Maquillaje en set frente a pantalla azul" width="750" height="639" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/audiovisual/03.webp" alt="Caracterización: rostro con heridas y moretones" width="1500" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/audiovisual/04.webp" alt="Monitor de cámara en rodaje: actor maquillado" width="750" height="979" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/audiovisual/05.webp" alt="Retoque a una actriz en un set con lámpara" width="2000" height="1333" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/audiovisual/06.webp" alt="Caracterización: heridas en el rostro de un actor" width="1125" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/audiovisual/07.webp" alt="Retoque de maquillaje en exteriores" width="2000" height="1125" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/audiovisual/08.webp" alt="Monitor de cámara: primer plano de un actor" width="750" height="1002" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/audiovisual/09.webp" alt="Retrato con maquillaje natural en exteriores" width="1500" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/audiovisual/10.webp" alt="Fotograma en blanco y negro de un elenco de época" width="750" height="553" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/audiovisual/11.webp" alt="Delineado durante una producción" width="750" height="1334" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/audiovisual/12.webp" alt="Maquillaje en exteriores bajo los árboles" width="1000" height="667" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/audiovisual/13.webp" alt="Fotograma: actor en una calle" width="1178" height="596" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/audiovisual/14.webp" alt="Retrato con maquillaje natural" width="1500" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/audiovisual/15.webp" alt="Maquillaje masculino antes de grabar" width="750" height="1334" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-editorial" aria-labelledby="pestana-editorial" data-seccion="editorial" data-nombre="Editorial">
+        <h3 class="panel-titulo">Editorial</h3>
+        <p class="panel-desc"><strong>Moda, retrato y campañas.</strong> Color y textura pensados para la fotografía.</p>
+        <div class="galeria">
+        <button class="foto" type="button"><img src="img/editorial/01.webp" alt="Modelo con trazo rojo sobre la ceja y vestuario azul" width="1068" height="1600" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/02.webp" alt="Sonrisa con sombra violeta metalizada" width="1537" height="1025" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/03.webp" alt="Modelo con chaqueta naranja y peinado rubio recogido" width="1335" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/04.webp" alt="Dos modelos abrazadas, una con sombra turquesa" width="1335" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/05.webp" alt="Delineado gráfico negro y labios nude" width="1500" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/06.webp" alt="Modelo con abrigo violeta sobre fondo morado" width="1335" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/07.webp" alt="Retoque a una modelo con abrigo violeta" width="1335" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/08.webp" alt="Retrato con sombra verde y abrigo a rayas" width="1335" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/09.webp" alt="Sombra azul y labios rojos en sesión" width="1333" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/10.webp" alt="Perfil con peinado rubio y top azul" width="1335" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/11.webp" alt="Retrato con labios corales y pelo corto" width="1568" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/12.webp" alt="Perfil con sombra turquesa y pelo rizado" width="2000" height="1335" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/13.webp" alt="Ojos ahumados y top de látex negro" width="1333" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/14.webp" alt="Modelo riendo con enterito arcoíris" width="1000" height="1500" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/15.webp" alt="Ojos ahumados en negro con luz cálida" width="902" height="1350" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/16.webp" alt="Trazo rosa sobre el ojo y un lirio blanco" width="2000" height="1335" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/editorial/17.webp" alt="Ojos en tonos tierra sobre piel con pecas" width="1500" height="2000" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+
+      <div class="panel" role="tabpanel" id="panel-escenico" aria-labelledby="pestana-escenico" data-seccion="escenico" data-nombre="Escénico">
+        <h3 class="panel-titulo">Escénico</h3>
+        <p class="panel-desc"><strong>Ópera, ballet, teatro y pasarela.</strong> Maquillaje y caracterización que se leen desde la última fila.</p>
+        <div class="galeria">
+        <button class="foto" type="button"><img src="img/escenico/01.webp" alt="Fila de cisnes en escena" width="1333" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/02.webp" alt="Coro con sombrillas en una ópera" width="1500" height="1000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/03.webp" alt="Bailarina con vestuario de cisne" width="1882" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/04.webp" alt="Elenco de un ballet con personajes de cuento" width="750" height="725" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/05.webp" alt="Caracterización de época con peluca empolvada" width="1500" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/06.webp" alt="Escena de ópera con escenografía japonesa" width="1500" height="1000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/07.webp" alt="Actor con maquillaje de escena y chaleco a rayas" width="668" height="483" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/08.webp" alt="Caracterización con herida y ojos blancos" width="621" height="931" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/09.webp" alt="Paz Tobar maquillando en camarín" width="810" height="540" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/10.webp" alt="Dos modelos con maquillaje de pasarela" width="1333" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/11.webp" alt="Caracterización de envejecimiento" width="1389" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/12.webp" alt="Modelo en pasarela con top rosa plisado" width="750" height="925" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/13.webp" alt="Efecto de herida en una pierna" width="732" height="1100" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/14.webp" alt="Maquillaje de noche frente a un muro de palmeras" width="1500" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/15.webp" alt="Maquillaje a un actor antes de la función" width="750" height="932" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/16.webp" alt="Labios burdeos y delineado" width="1456" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/17.webp" alt="Modelo con vestido rosa pálido y maquillaje luminoso" width="1333" height="2000" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/18.webp" alt="Maquillaje en camarín antes de un show" width="828" height="1204" loading="lazy" decoding="async"></button>
+        <button class="foto" type="button"><img src="img/escenico/19.webp" alt="Ojos ahumados y labios rosados" width="1500" height="2000" loading="lazy" decoding="async"></button>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+      <div>
+        <h2 class="titulo" id="contacto-titulo">Reservas y consultas</h2>
+        <p class="lede">Cuéntame del proyecto, la fecha y el lugar, y te respondo con una propuesta.</p>
+      </div>
+      <dl>
+        <div><dt>Correo</dt><dd><a href="mailto:ptobarmiranda@gmail.com?subject=Consulta%20—%20Maquillaje">ptobarmiranda@gmail.com</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a href="https://wa.me/56983256340?text=Hola%20Paz%2C%20quiero%20consultar%20por%20un%20servicio%20de%20maquillaje." target="_blank" rel="noopener">+56 9 8325 6340</a></dd></div>
+        <div><dt>Instagram</dt><dd><a href="https://instagram.com/paztobarm" target="_blank" rel="noopener">@paztobarm</a></dd></div>
+      </dl>
+    </section>
   </main>
+
+  <dialog class="visor" id="visor" aria-label="Foto ampliada">
+    <div class="visor-foto"><img src="" alt="" draggable="false"></div>
+    <div class="visor-pie"><span class="visor-seccion"></span><span class="visor-contador"></span><span class="visor-ayuda visor-ayuda--raton">Rueda o doble clic para acercar</span><span class="visor-ayuda visor-ayuda--tactil">Pellizca para acercar</span></div>
+    <div class="visor-herramientas">
+      <button class="redondo visor-menos" type="button" aria-label="Alejar" title="Alejar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button class="redondo visor-mas" type="button" aria-label="Acercar" title="Acercar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M8 3v10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button class="redondo visor-pantalla" type="button" aria-label="Pantalla completa" title="Pantalla completa" aria-pressed="false"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 6V2.5H6M10 2.5h3.5V6M13.5 10v3.5H10M6 13.5H2.5V10" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+      <button class="redondo visor-cerrar" type="button" aria-label="Cerrar" title="Cerrar"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l10 10M13 3 3 13" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    </div>
+    <button class="redondo visor-ant" type="button" aria-label="Foto anterior"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10.5 3 5.5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+    <button class="redondo visor-sig" type="button" aria-label="Foto siguiente"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="m5.5 3 5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+  </dialog>
+
+  <footer class="pie">
+    <span>© Paz Tobar</span>
+    <nav aria-label="Otros sitios">
+      <a href="../cuerpos-de-paz/">Cuerpos de Paz</a>
+      <a href="../">← Paz Tobar</a>
+    </nav>
+  </footer>
+
+  <script src="sitio.js"></script>
 </body>
 </html>

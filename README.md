@@ -39,6 +39,10 @@ paztobar.github.io/
 │   ├── index.html
 │   └── hifi.css
 ├── maquillaje/             # 3. Maquillaje — oculto: «En construcción» en la portada, sin enlaces, noindex
+│   ├── index.html          #    Presentación, pestañas Audiovisual / Editorial / Escénico, visor y contacto
+│   ├── estilos.css         #    Paleta coolors.co/ff99c8-fcf6bd-d0f4de-a9def9-e4c1f9
+│   ├── sitio.js            #    Pestañas (#audiovisual, #editorial, #escenico) y visor de fotos
+│   └── img/                #    portada.webp y <seccion>/01.webp, 02.webp, …
 ├── images/                 # Imágenes del sitio de diseño escénico
 └── raw_content/            # Material fuente (no se publica)
 ```
@@ -61,6 +65,14 @@ Las fotos van en `images/obras/<carpeta>/<tipo>/01.webp, 02.webp, …` (tipos: `
 (sRGB, alta calidad; `-Z` solo si la foto es más grande, para no ampliarla): `sips -m "/System/Library/ColorSync/Profiles/sRGB Profile.icc" -Z 2400 -s format png foto.tif --out tmp.png && cwebp -q 88 -m 6 -sharp_yuv tmp.png -o 01.webp`
 
 Nota: `images/obras/.gitignore` excluye `.jpg`/`.jpeg`; usar `.webp` para que las imágenes se publiquen.
+
+### Fotos de Maquillaje
+
+Van en `maquillaje/img/<seccion>/01.webp, 02.webp, …` (secciones: `audiovisual`, `editorial`, `escenico`)
+y se agregan en `maquillaje/index.html` como un `<button class="foto">` dentro de la `.galeria` de su panel,
+con `alt`, `width` y `height`; actualizar también el número de la pestaña. Conversión usada:
+`sips -m "/System/Library/ColorSync/Profiles/sRGB Profile.icc" -s format png foto.jpg --out tmp.png`
+(+ `sips -Z 2000 tmp.png` si es más grande) `&& cwebp -q 84 -m 6 -sharp_yuv -metadata none tmp.png -o 01.webp`
 
 ### Carpetas Principales
 
