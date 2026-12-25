@@ -51,15 +51,6 @@ img { display:block; max-width:100%; }
 .puertas:hover .puerta img { filter:grayscale(.6) brightness(.95); }
 .puertas .puerta:hover img, .puertas .puerta:focus-visible img { filter:none; transform:scale(1.035); }
 .puerta:focus-visible { outline:1px solid var(--ink); outline-offset:6px; }
-/* Subsitios aún no publicados: sin enlace */
-.puerta--pronto { cursor:default; }
-.puertas .puerta.puerta--pronto img, .puertas:hover .puerta.puerta--pronto img { filter:blur(8px); transform:scale(1.08); }
-.puerta--pronto h2 { color:var(--mute); }
-.pronto {
-  position:absolute; left:50%; top:50%; z-index:1; transform:translate(-50%,-50%);
-  padding:8px 14px; background:var(--bg); color:var(--ink);
-  font-size:12px; letter-spacing:.14em; text-transform:uppercase; white-space:nowrap;
-}
 
 /* ── Páginas de texto ───────────────── */
 .pagina { flex:1; padding:8vh var(--pad) 10vh; }
@@ -78,7 +69,6 @@ img { display:block; max-width:100%; }
 .practicas b { font-weight:500; text-transform:uppercase; letter-spacing:.02em; }
 .practicas span { color:var(--mute); font-size:14px; }
 .practicas a:hover span { color:var(--ink); }
-.practicas .pronto-item { display:flex; justify-content:space-between; gap:16px; padding:16px 0; border-bottom:1px solid var(--line); color:var(--mute); }
 
 .datos { margin-top:48px; border-top:1px solid var(--line); max-width:900px; }
 .datos div { display:grid; grid-template-columns:160px 1fr; gap:16px; padding:18px 0; border-bottom:1px solid var(--line); }

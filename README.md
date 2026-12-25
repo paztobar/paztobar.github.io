@@ -35,10 +35,10 @@ paztobar.github.io/
 │   ├── datos.js            #    ← CONTENIDO EDITABLE: obras, tipo, disponibilidad, detalles
 │   ├── obras.js / estilos.css
 │   └── img/                #    Fotos (obra/<id>/01.webp, 02.webp, …)
-├── diseno-escenico/        # 2. Diseño escénico — oculto: «En construcción» en la portada, sin enlaces, noindex
+├── diseno-escenico/        # 2. Diseño escénico
 │   ├── index.html
 │   └── hifi.css
-├── maquillaje/             # 3. Maquillaje — oculto: «En construcción» en la portada, sin enlaces, noindex
+├── maquillaje/             # 3. Maquillaje
 │   ├── index.html          #    Presentación, pestañas Audiovisual / Editorial / Escénico, visor y contacto
 │   ├── estilos.css         #    Paleta coolors.co/ff99c8-fcf6bd-d0f4de-a9def9-e4c1f9
 │   ├── sitio.js            #    Pestañas (#audiovisual, #editorial, #escenico) y visor de fotos
