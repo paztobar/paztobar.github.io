@@ -270,16 +270,16 @@ a { color: inherit; }
 
 /* ── Taller ─────────────────────────────────────────────── */
 .taller { padding: 12vh var(--pad) 0; max-width: 1100px; }
-.taller h1 { font-size: clamp(48px, 9vw, 140px); margin-bottom: 40px; }
-.taller .lede { font-size: clamp(19px, 1.9vw, 26px); line-height: 1.3; letter-spacing: -0.015em; max-width: 36ch; }
-.taller dl { margin-top: 64px; border-top: 1px solid var(--line); }
-.taller dl div {
-  display: grid; grid-template-columns: 180px 1fr; gap: 16px;
-  padding: 18px 0; border-bottom: 1px solid var(--line);
+.taller h1 { font-size: clamp(48px, 9vw, 140px); }
+
+/* Galería del taller: fotos completas, dispuestas como el catálogo de Obra */
+.galeria {
+  display: grid; grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: clamp(16px, 2vw, 32px); row-gap: 12vh;
+  align-items: start; margin-top: 4vh; padding: 0 var(--pad);
 }
-.taller dt { color: var(--mute); font-size: 14px; }
-.taller dd { font-size: clamp(16px, 1.6vw, 20px); }
-.taller .botones { margin-top: 40px; max-width: 340px; }
+.galeria-foto { grid-column: var(--col, 3 / span 6); grid-row: var(--row, auto); margin-top: var(--y, 0); }
+.galeria-foto img { width: 100%; height: auto; background: var(--bg-2); }
 
 /* ── Encarga tu obra ────────────────────────────────────── */
 .encargo-pagina { padding: 12vh var(--pad) 0; max-width: 1100px; }
@@ -345,6 +345,11 @@ a { color: inherit; }
   .obra { width: 74%; margin-top: 0; }
   .obra:nth-child(even) { align-self: flex-end; }
   .obra:nth-child(3n) { width: 62%; margin-left: 8%; }
+  .galeria { display: flex; flex-direction: column; gap: 10vh; }
+  .galeria-foto { width: 74%; margin-top: 0; }
+  .galeria-foto:nth-child(even) { align-self: flex-end; }
+  .galeria-foto:nth-child(3n) { width: 62%; margin-left: 8%; }
+  .galeria-foto--h, .galeria-foto--h:nth-child(3n) { width: 92%; }
   .ficha-cuerpo { grid-template-columns: minmax(0, 1fr); }
   .ficha-principal { height: min(70vh, 720px); }
   .ficha-info { position: static; }
@@ -358,10 +363,13 @@ a { color: inherit; }
   .conteo { margin-left: 0; }
   .obra { width: 86%; }
   .obra:nth-child(3n) { width: 72%; margin-left: 6%; }
+  .galeria-foto { width: 86%; }
+  .galeria-foto:nth-child(3n) { width: 72%; margin-left: 6%; }
+  .galeria-foto--h, .galeria-foto--h:nth-child(3n) { width: 100%; margin-left: 0; }
   .ficha-cuerpo { padding-top: 68px; }
   .ficha-principal { height: auto; aspect-ratio: 4 / 5; }
   .formulario { grid-template-columns: 1fr; }
-  .contacto dl div, .taller dl div, .formacion li { grid-template-columns: 1fr; gap: 2px; }
+  .contacto dl div, .formacion li { grid-template-columns: 1fr; gap: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

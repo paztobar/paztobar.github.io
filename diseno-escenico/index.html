@@ -187,7 +187,7 @@ body { overflow-x: hidden; }
   padding:56px 56px 48px;
 }
 .case-meta-grid {
-  display:grid; grid-template-columns:repeat(4,1fr);
+  display:grid; grid-template-columns:repeat(var(--cols, 4),1fr);
   gap:0;
   border-top:1px solid var(--line);
   border-bottom:1px solid var(--line);
@@ -365,7 +365,11 @@ a.contact-link-val:hover { color:var(--accent); }
 .nav-toggle { display:none; }
 .land-index { padding:80px 48px 40px; border-bottom:1px solid var(--line); }
 .case-body { display:grid; grid-template-columns:1fr 1fr; gap:56px; padding:72px 56px; border-bottom:1px solid var(--line); }
-.case-stmt { font-size:26px; line-height:1.35; margin:0; letter-spacing:-0.01em; }
+.case-credits { margin:0; }
+.case-credits div { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:20px; padding:12px 0; border-top:1px solid var(--line); }
+.case-credits div:last-child { border-bottom:1px solid var(--line); }
+.case-credits dt { font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--ink-mute); letter-spacing:0.18em; text-transform:uppercase; line-height:1.9; }
+.case-credits dd { margin:0; font-size:14px; line-height:1.5; color:var(--ink); }
 .case-process-img { height:500px; background-size:cover; background-position:center; filter:grayscale(0.1); }
 .case-pad { padding-left:56px; padding-right:56px; }
 .case-gallery { padding:56px 56px 0; border-bottom:1px solid var(--line); }
@@ -385,6 +389,7 @@ a.contact-link-val:hover { color:var(--accent); }
   .case-meta-grid { grid-template-columns:repeat(2,1fr); }
   .case-meta-cell:nth-child(2) { border-right:none; }
   .case-meta-cell:nth-child(-n+2) { border-bottom:1px solid var(--line); }
+  .case-meta-cell:nth-child(-n+2):nth-last-child(-n+2) { border-bottom:none; }
   .contact-lets { font-size:64px; }
 }
 
@@ -438,7 +443,7 @@ a.contact-link-val:hover { color:var(--accent); }
   .case-hero-text { padding:24px 20px 28px; }
   .case-meta-cell { padding:16px 20px; }
   .case-body { grid-template-columns:1fr; gap:36px; padding:44px 20px; }
-  .case-stmt { font-size:21px; }
+  .case-credits div { grid-template-columns:1fr; gap:4px; }
   .case-process-img { height:260px; }
   .case-pad { padding-left:20px; padding-right:20px; }
   .case-gallery { padding:40px 20px 0; }
@@ -501,12 +506,11 @@ const I18N = {
     land_index_label: 'Obras seleccionadas — índice',
     // Portfolio
     pf_works: 'Obras',
-    pf_statement: 'Declaración',
     pf_about_work: 'Sobre la obra',
     pf_research: 'Material de investigación / proceso',
     pf_gallery: 'Galería',
     pf_next: 'Siguiente obra →',
-    pf_year: 'Año', pf_discipline: 'Disciplina', pf_direction: 'Dirección', pf_venue: 'Lugar',
+    pf_year: 'Año', pf_format: 'Formato', pf_credits: 'Créditos',
     // About
     about_eyebrow: 'Sobre mí — Paz Tobar Miranda',
     about_heading: 'Construyo\necosistemas\ndonde dialogan\nmateria y\natmósfera.',
@@ -530,50 +534,20 @@ const I18N = {
     // Footer
     foot_nav: 'Navegación', foot_socials: 'Redes',
     foot_desc_1: 'Artista visual · Artes escénicas', foot_desc_2: 'Santiago, Chile',
-    // Works
-    work_kinds: {
-      sujeto: 'En producción',
-      infancias: 'Performance / instalación',
-      sirena: 'Teatro — diseño escénico',
-      etlamar: 'Teatro — diseño escénico',
-      resiste: 'Pieza de movimiento',
-      bitacoras: 'Performance devisada',
-      maquillaje: 'Maquillaje teatral',
-      dibujos: 'Dibujo',
-      ceramica: 'Escultura en cerámica',
-      fotografias: 'Fotografía',
-      otros: 'Colaboraciones',
-    },
-    // Statements / body per work
-    stmt: {
-      sirena: 'Un escenario suspendido entre la costa y el sueño — niebla, cuerda, y luz lejana.',
-      infancias: 'Los cuerpos cargan la memoria del lugar. Una performance que pregunta qué cargan los niños cuando les arrebatan el hogar.',
-      etlamar: 'Entre el sonido de la advertencia y el horizonte que se desvanece.',
-      resiste: 'La resistencia como forma. El movimiento como negación a la quietud.',
-      bitacoras: 'Un cuaderno vivo. Devisada en la frontera entre performance e instalación, Bitácoras es una bitácora escénica en movimiento.',
-      maquillaje: 'La cara como materia de transformación y tiempo.',
-      dibujos: 'Línea y gesto, el pensamiento en papel.',
-      ceramica: 'La arcilla como memoria del cuerpo y el territorio.',
-      fotografias: 'El instante capturado como huella.',
-      otros: 'Colaboraciones y trabajos en proceso.',
-    },
-    body: {
-      sirena: 'Sirena de niebla explora el objeto escenográfico como material vivo — la sirena re-imaginada no como figura del deseo sino como arquitectura de resistencia. Niebla, plástico y cuerda constituyen un entorno escénico donde la frontera entre el cuerpo humano y su entorno se disuelve. La obra se desarrolló en colaboración con el director M. Rivera y se estrenó en el Teatro NAVE, Santiago.',
-      sirena_2: 'La investigación visual — reunida en una bitácora hecha a mano — rastrea la historia de las bocinas de niebla, los fareros y la acústica de la advertencia costera. Material, sonido y cuerpo convergen en un solo gesto escénico.',
-      placeholder: '[Descripción de la obra: aproximadamente 150 palabras sobre el marco conceptual, el proceso de creación, los colaboradores clave y la relación entre los elementos visuales y performativos de esta pieza.]',
+    // Obras: formato, ficha técnica (además del año), descripción y créditos
+    obras: {
+      lona: {"formato": "Proyecto interdisciplinar", "ficha": [], "desc": ["Lona azul (2026) es un proyecto interdisciplinar cuyo eje central es la investigación de un artefacto textil particular: la lona plástica azul.", "Este punto de color sugiere y delimita espacios comunes y privados dentro de un territorio específico: la zona centro-sur de Chile. Como un elemento visual recurrente en la cotidianidad del paisaje, la lona funciona como una membrana que resguarda los cuerpos y objetos de la intemperie, ya sea en una feria, una bodega, un auto o un bote.", "En su pliegue habita una paradoja: es una arquitectura portátil del cuidado inmediato, pero también la huella plástica de un descuido global. El proyecto abstrae este material de su lógica utilitaria para convertirlo en vestuario y dispositivo escénico, explorando cómo su sonido, su peso y su color articulan una nueva relación física y política entre cuerpo, cuidado y paisaje."], "creditos": [["Diseño escénico, realización y dirección", "Paz Tobar"], ["Performance", "Camila Villanueva"], ["Registro fotográfico / audiovisual", "Marisa Niño / Nicolas Calderón"], ["Diseño sonoro", "Sandra Ulloa"], ["Jefa de taller de vestuario", "Maite Tobar"]]},
+      infancias: {"formato": "Performance / instalación", "ficha": [["Duración", "15 min en bucle"], ["Estreno", "DETUCH, Santiago de Chile"]], "desc": ["Infancias Desplazadas (2026) es una performance que indaga en el exilio infantil desde el cuerpo, la memoria y los objetos. Frente a un relato habitualmente contado por adultos, la obra expone el desarraigo y la nostalgia heredada de quienes crecen en tránsito, marcados por una identidad fragmentada y un sentido persistente de no pertenencia.", "A través de tres espacios transitables —una carpa roja, un pasillo de aeropuerto y una carpa celeste—, el dispositivo invita al público a recorrer y activar los objetos en escena. Al final del trayecto, una performer de 9 años convoca a los espectadores a evocar, mediante el dibujo, aquel territorio que se ha dejado atrás."], "creditos": [["Diseño escénico, realización y dirección", "Paz Tobar"], ["Performance", "Celina Jadue"], ["Registro fotográfico", "Marisa Niño"]]},
+      sirena: {"formato": "Video / performance", "ficha": [["Duración", "1 minuto"]], "desc": ["Sirena de niebla (2025) es una video performance nacida del diseño escénico e inspirada en un territorio específico: Playa Ancha, Valparaíso. La obra explora la sincronía entre el paisaje sonoro y la densa niebla característica de la ciudad, rescatando la señal acústica que alerta a las embarcaciones ante la poca visibilidad.", "Para materializar este imaginario sonoro como una presencia, el vestuario utiliza malla raschel —material usado como atrapanieblas y residuo marino común—, otorgando una silueta y cuerpo “monstruoso” a esa oscuridad invisible.", "Durante la performance, el vestuario fue microfoneado para generar su propia voz a través del movimiento y la gestualidad, utilizando las texturas del material. Este registro fue la base para un diseño sonoro que establece una conversación entre la criatura y la atmósfera de la niebla."], "creditos": [["Diseño escénico, realización y dirección", "Paz Tobar"], ["Performance", "Paz Tobar"], ["Registro fotográfico / audiovisual", "Marisa Niño"], ["Diseño sonoro", "Paz Tobar"]]},
+      resiste: {"formato": "Cortometraje de videodanza", "ficha": [["Duración", "5 min"], ["Locación", "Valparaíso y Santiago, Chile"]], "desc": ["En los pasajes estrechos y los muros erosionados de Valparaíso permanecen los vestigios de una revolución detenida y el silencio posterior a la pandemia. En colaboración con el director argentino Emiliano Romero, este cortometraje de videodanza se adentra en la paradoja de habitar un lugar donde la belleza y la soledad duelen al mismo tiempo.", "Como performer, el cuerpo traduce la memoria inscrita en la geografía: en el gesto cotidiano de subir y bajar el cerro, en la pausa frente al mar. Esta obra —primera etapa de un camino compartido con Et la mer Et l'amour— consolida el cruce entre movimiento, cámara y territorio. Apoyada por el Goethe-Institut Chile, fue seleccionada en festivales internacionales y reconocida como Mejor Videodanza."], "creditos": [["Dirección, cámara y edición", "Emiliano Romero"], ["Producción", "Emiliano Romero / Paz Tobar / Mario Barrios"], ["Danza", "Paz Tobar"], ["Música y piano", "Mario Barrios"], ["Con el apoyo de", "Goethe-Institut Chile"], ["Camarógrafos", "Alvaro Muñoz / Fabián Valenzuela Huenchuan"], ["Vestuario", "Daniela Gallardo Palacios"], ["Grabación de sonido de piano", "Yenifer Yovanolo"], ["Asistencia en rodaje", "Javiera Walker y Vera Montero Tobar"], ["Agradecimientos", "Rodrigo Jarque / Alvaro Muñoz / Germán Estrada / Gerhard Strate / Jürgen Carstensen / Christian Pérez / Lorena Callejas / Cota Rodriguez Baquedano"]]},
+      etlamar: {"formato": "Cortometraje de videodanza en 16 mm", "ficha": [["Locación", "Playa Ancha, Valparaíso, Chile"]], "desc": ["Cortometraje de videodanza en colaboración con el director porteño Gabriel Estay, filmado al amanecer en los roqueríos de Playa Ancha, Valparaíso. Creada en plena pandemia en diálogo con un poema francés, la pieza muestra un cuerpo en movimiento frente al mar —símbolo de amor y muerte— recordando la fragilidad de la libertad en tiempos de confinamiento.", "Rodada en 16 mm, la obra apuesta por la materialidad del cine análogo: fue revelada y digitalizada artesanalmente en el laboratorio independiente porteño Vanaver, consolidando el vínculo entre paisaje costero, cuerpo y oficio material."], "creditos": [["Dirección / cinematografía", "Gabriel Estay"], ["Performance", "Paz Tobar"], ["Voz en off", "Inés Atallah (Francia)"], ["Laboratorio (revelado y digitalización)", "Vanaver, Valparaíso"]]},
     },
     titles: {
-      sujeto: 'Sujeto',
+      lona: 'Lona azul',
       infancias: 'Infancias desplazadas',
       sirena: 'Sirena de niebla',
-      etlamar: 'Et la Mer',
       resiste: 'Resiste',
-      bitacoras: 'Bitácoras',
-      maquillaje: 'Maquillaje',
-      dibujos: 'Dibujos',
-      ceramica: 'Cerámica',
-      fotografias: 'Fotografía',
-      otros: 'Colaboraciones',
+      etlamar: 'Et la mer',
     },
     res_rows: [
       ['2025–26', 'Diplomado Diseño Escénico', 'Universidad de Chile'],
@@ -589,12 +563,11 @@ const I18N = {
     land_cta: 'View works', land_cta_sub: '— 05 selected',
     land_index_label: 'Selected works — index',
     pf_works: 'Works',
-    pf_statement: 'Statement',
     pf_about_work: 'About the work',
     pf_research: 'Research material / process',
     pf_gallery: 'Gallery',
     pf_next: 'Next work →',
-    pf_year: 'Year', pf_discipline: 'Discipline', pf_direction: 'Direction', pf_venue: 'Venue',
+    pf_year: 'Year', pf_format: 'Format', pf_credits: 'Credits',
     about_eyebrow: 'About — Paz Tobar Miranda',
     about_heading: 'I build\necosystems\nwhere matter\nand atmosphere\nconverse.',
     about_lede: 'My practice is a constant exploration of territory as an identity experience.',
@@ -615,48 +588,20 @@ const I18N = {
     contact_sent: 'Message received — thank you.',
     foot_nav: 'Navigation', foot_socials: 'Socials',
     foot_desc_1: 'Visual artist · Performing arts', foot_desc_2: 'Santiago, Chile',
-    work_kinds: {
-      sujeto: 'In production',
-      infancias: 'Performance / installation',
-      sirena: 'Theatre — set design',
-      etlamar: 'Theatre — set design',
-      resiste: 'Movement piece',
-      bitacoras: 'Devised performance',
-      maquillaje: 'Theatrical makeup',
-      dibujos: 'Drawing',
-      ceramica: 'Ceramic sculpture',
-      fotografias: 'Photography',
-      otros: 'Collaborations',
-    },
-    stmt: {
-      sirena: 'A stage suspended between the coast and the dream — fog, rope, and distant light.',
-      infancias: 'Bodies carry the memory of place. A performance that asks what children carry when home is taken away.',
-      etlamar: 'Between the sound of warning and a horizon that dissolves.',
-      resiste: 'Resistance as form. Movement as the refusal to be still.',
-      bitacoras: 'A living notebook. Devised at the border of performance and installation, Bitácoras is a stage-journal in motion.',
-      maquillaje: 'The face as matter of transformation and time.',
-      dibujos: 'Line and gesture, thought on paper.',
-      ceramica: 'Clay as memory of body and territory.',
-      fotografias: 'The captured moment as trace.',
-      otros: 'Collaborations and work in progress.',
-    },
-    body: {
-      sirena: 'Sirena de niebla explores the scenographic object as a living material — the mermaid re-imagined not as a figure of desire but as an architecture of resistance. Fog, plastic sheeting, and rope constitute a stage environment where the boundary between the human body and its surroundings dissolves. The work was developed in collaboration with director M. Rivera and premiered at Teatro NAVE, Santiago.',
-      sirena_2: 'The visual research — gathered in a hand-made bitácora — traces the history of foghorns, lighthouse keepers, and the acoustics of coastal warning. Material, sound, and body converge in a single stage gesture.',
-      placeholder: '[Work description: approximately 150 words on the conceptual framework, process of creation, key collaborators, and the relationship between the visual and performative elements of this piece.]',
+    // Works
+    obras: {
+      lona: {"formato": "Interdisciplinary project", "ficha": [], "desc": ["Lona azul (2026) is an interdisciplinary project centred on the study of one particular textile artefact: the blue plastic tarp.", "This spot of colour suggests and marks out shared and private spaces within a specific territory: south-central Chile. A recurring visual element in the everyday landscape, the tarp works as a membrane that shields bodies and objects from the weather, whether at a street market, in a storehouse, over a car or a boat.", "A paradox lives in its folds: it is a portable architecture of immediate care, but also the plastic trace of a global neglect. The project lifts this material out of its utilitarian logic and turns it into costume and stage device, exploring how its sound, its weight and its colour articulate a new physical and political relationship between body, care and landscape."], "creditos": [["Set design, production and direction", "Paz Tobar"], ["Performance", "Camila Villanueva"], ["Photography / video", "Marisa Niño / Nicolas Calderón"], ["Sound design", "Sandra Ulloa"], ["Head of costume workshop", "Maite Tobar"]]},
+      infancias: {"formato": "Performance / installation", "ficha": [["Duration", "15 min loop"], ["Premiere", "DETUCH, Santiago, Chile"]], "desc": ["Infancias Desplazadas (2026) is a performance that explores childhood exile through the body, memory and objects. Against a story usually told by adults, the work lays bare the uprooting and inherited nostalgia of those who grow up in transit, marked by a fragmented identity and a lingering sense of not belonging.", "Through three walk-through spaces — a red tent, an airport corridor and a light-blue tent — the installation invites the audience to move through and activate the objects on stage. At the end of the route, a 9-year-old performer invites the spectators to call up, through drawing, the territory they have left behind."], "creditos": [["Set design, production and direction", "Paz Tobar"], ["Performance", "Celina Jadue"], ["Photography", "Marisa Niño"]]},
+      sirena: {"formato": "Video / performance", "ficha": [["Duration", "1 minute"]], "desc": ["Sirena de niebla (2025) is a video performance born from set design and inspired by a specific territory: Playa Ancha, Valparaíso. The work explores the synchrony between the soundscape and the dense fog the city is known for, recovering the acoustic signal that warns ships when visibility is poor.", "To give this sonic imaginary a presence, the costume uses raschel mesh — a material used in fog catchers and a common marine waste — lending a “monstrous” silhouette and body to that invisible darkness.", "During the performance the costume was miked so that it would find its own voice through movement and gesture, using the textures of the material. This recording became the basis of a sound design that sets up a conversation between the creature and the atmosphere of the fog."], "creditos": [["Set design, production and direction", "Paz Tobar"], ["Performance", "Paz Tobar"], ["Photography / video", "Marisa Niño"], ["Sound design", "Paz Tobar"]]},
+      resiste: {"formato": "Videodance short film", "ficha": [["Duration", "5 min"], ["Location", "Valparaíso and Santiago, Chile"]], "desc": ["In the narrow passageways and eroded walls of Valparaíso linger the traces of a halted revolution and the silence that followed the pandemic. In collaboration with Argentine director Emiliano Romero, this videodance short delves into the paradox of inhabiting a place where beauty and loneliness hurt at the same time.", "As a performer, the body translates the memory inscribed in the geography: in the everyday gesture of climbing up and down the hill, in the pause before the sea. This work — the first stage of a path shared with Et la mer Et l'amour — consolidates the crossing of movement, camera and territory. Supported by the Goethe-Institut Chile, it was selected at international festivals and recognised as Best Videodance."], "creditos": [["Direction, camera and editing", "Emiliano Romero"], ["Production", "Emiliano Romero / Paz Tobar / Mario Barrios"], ["Dance", "Paz Tobar"], ["Music and piano", "Mario Barrios"], ["Supported by", "Goethe-Institut Chile"], ["Camera operators", "Alvaro Muñoz / Fabián Valenzuela Huenchuan"], ["Costume", "Daniela Gallardo Palacios"], ["Piano sound recording", "Yenifer Yovanolo"], ["Shooting assistants", "Javiera Walker and Vera Montero Tobar"], ["Thanks", "Rodrigo Jarque / Alvaro Muñoz / Germán Estrada / Gerhard Strate / Jürgen Carstensen / Christian Pérez / Lorena Callejas / Cota Rodriguez Baquedano"]]},
+      etlamar: {"formato": "Videodance short film on 16 mm", "ficha": [["Location", "Playa Ancha, Valparaíso, Chile"]], "desc": ["A videodance short made in collaboration with Valparaíso director Gabriel Estay, shot at dawn on the rocky shore of Playa Ancha, Valparaíso. Created at the height of the pandemic in dialogue with a French poem, the piece shows a body in motion before the sea — a symbol of love and death — recalling the fragility of freedom in times of lockdown.", "Shot on 16 mm, the work commits to the materiality of analogue film: it was developed and digitised by hand at Vanaver, an independent lab in Valparaíso, binding together coastal landscape, body and material craft."], "creditos": [["Direction / cinematography", "Gabriel Estay"], ["Performance", "Paz Tobar"], ["Voice-over", "Inés Atallah (France)"], ["Lab (development and digitisation)", "Vanaver, Valparaíso"]]},
     },
     titles: {
-      sujeto: 'Sujeto',
+      lona: 'Lona azul',
       infancias: 'Infancias desplazadas',
       sirena: 'Sirena de niebla',
-      etlamar: 'Et la Mer',
       resiste: 'Resiste',
-      bitacoras: 'Bitácoras',
-      maquillaje: 'Maquillaje',
-      dibujos: 'Dibujos',
-      ceramica: 'Cerámica',
-      fotografias: 'Fotografía',
-      otros: 'Colaboraciones',
+      etlamar: 'Et la mer',
     },
     res_rows: [
       ['2025–26', 'Diploma in Set Design', 'Universidad de Chile'],
@@ -710,11 +655,11 @@ const IMGS = {
 };
 
 const WORKS = [
-  { id:'sujeto',      num:'01', year:'2026', hero: IMGS.process[1], cover: '../images/obras/sujeto/portada/portadasujeto01.webp' },
-  { id:'infancias',   num:'02', year:'2026', hero: IMGS.sirena[2],  cover: '../images/obras/infancias/portada/portadainfa01.webp' },
-  { id:'sirena',      num:'03', year:'2025', hero: IMGS.sirena[1],  cover: '../images/obras/sirena/portada/portadasirena01.webp' },
-  { id:'resiste',     num:'04', year:'2023', hero: IMGS.sirena[0],  cover: '../images/obras/resiste/portada/portadaresiste01.webp' },
-  { id:'etlamar',     num:'05', year:'2021', hero: IMGS.process[0], cover: '../images/obras/et-la-mer/portada/portadaetlamer01.webp' },
+  { id:'lona',        num:'01', year:'2026', cover: '../images/obras/sujeto/portada/portadasujeto01.webp' },
+  { id:'infancias',   num:'02', year:'2026', cover: '../images/obras/infancias/portada/portadainfa01.webp' },
+  { id:'sirena',      num:'03', year:'2025', cover: '../images/obras/sirena/portada/portadasirena01.webp' },
+  { id:'resiste',     num:'04', year:'2023', cover: '../images/obras/resiste/portada/portadaresiste01.webp' },
+  { id:'etlamar',     num:'05', year:'2021', cover: '../images/obras/et-la-mer/portada/portadaetlamer01.webp' },
 ];
 
 // ── Nav ──────────────────────────────────────────────────────────────────────
@@ -877,7 +822,7 @@ function Portfolio({ motion }) {
             >
               <div className="work-num">{w.num} — {w.year}</div>
               <div className="work-title">{t.titles[w.id]}</div>
-              <div className="work-year">{t.work_kinds[w.id]}</div>
+              <div className="work-year">{t.obras[w.id].formato}</div>
             </div>
           ))}
           <div style={{ padding: '24px 28px', marginTop: 'auto', borderTop: '1px solid var(--line)' }}>
@@ -897,16 +842,17 @@ function Portfolio({ motion }) {
 
 function CaseStudy({ work, motion }) {
   const { t } = useLang();
-  const isSirena = work.id === 'sirena';
-  const imgs = IMGS[work.id] ?? (isSirena ? IMGS.sirena : IMGS.process);
+  const obra = t.obras[work.id];
+  const imgs = IMGS[work.id]; // galería solo para obras con fotos propias
   const title = t.titles[work.id];
-  const kind = t.work_kinds[work.id];
+  const kind = obra.formato;
+  const meta = [[t.pf_year, work.year], [t.pf_format, kind], ...obra.ficha];
 
   return (
     <div className="case-study">
       {/* Hero */}
       <div className="case-hero">
-        <div className="case-hero-img" style={{ backgroundImage: `url(${work.hero})` }} />
+        <div className="case-hero-img" style={{ backgroundImage: `url(${work.cover})` }} />
         <div className="case-hero-overlay" />
         <div className="case-hero-text">
           <div className="eyebrow accent" style={{ marginBottom: 18 }}>
@@ -923,14 +869,9 @@ function CaseStudy({ work, motion }) {
         </div>
       </div>
 
-      {/* Meta */}
-      <div className="case-meta-grid">
-        {[
-          [t.pf_year, work.year],
-          [t.pf_discipline, kind],
-          [t.pf_direction, work.id === 'sirena' ? 'M. Rivera' : '—'],
-          [t.pf_venue, work.id === 'sirena' ? 'Teatro NAVE' : work.id === 'bitacoras' ? 'Matucana 100' : work.id === 'resiste' ? 'Teatro del Puente' : '—'],
-        ].map(([k, v]) => (
+      {/* Ficha técnica */}
+      <div className="case-meta-grid" style={{ '--cols': meta.length }}>
+        {meta.map(([k, v]) => (
           <div key={k} className="case-meta-cell">
             <div className="case-meta-label">{k}</div>
             <div className="case-meta-value">{v}</div>
@@ -938,29 +879,26 @@ function CaseStudy({ work, motion }) {
         ))}
       </div>
 
-      {/* Statement + body */}
+      {/* Descripción + créditos */}
       <div className="case-body">
         <div>
-          <div className="eyebrow mute" style={{ marginBottom: 20 }}>{t.pf_statement}</div>
-          <p className="case-stmt">
-            {t.stmt[work.id] || t.stmt.otros}
-          </p>
+          <div className="eyebrow mute" style={{ marginBottom: 20 }}>{t.pf_about_work}</div>
+          {obra.desc.map((p, i) => (
+            <p key={i} style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--ink-dim)', margin: i ? '20px 0 0' : 0 }}>{p}</p>
+          ))}
         </div>
         <div>
-          <div className="eyebrow mute" style={{ marginBottom: 20 }}>{t.pf_about_work}</div>
-          <p style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--ink-dim)', margin: 0 }}>
-            {t.body[work.id] || t.body.placeholder}
-          </p>
-          {work.id === 'sirena' && (
-            <p style={{ fontSize: 15, lineHeight: 1.75, color: 'var(--ink-dim)', marginTop: 20 }}>
-              {t.body.sirena_2}
-            </p>
-          )}
+          <div className="eyebrow mute" style={{ marginBottom: 20 }}>{t.pf_credits}</div>
+          <dl className="case-credits">
+            {obra.creditos.map(([rol, nombre]) => (
+              <div key={rol}><dt>{rol}</dt><dd>{nombre}</dd></div>
+            ))}
+          </dl>
         </div>
       </div>
 
       {/* Process image (wide) */}
-      {(isSirena || work.id === 'bitacoras') && (
+      {work.id === 'sirena' && (
         <div style={{ padding: '0 0', borderBottom: '1px solid var(--line)' }}>
           <div className="case-process-img" style={{ backgroundImage: `url(${imgs[2]})` }} />
           <div className="case-pad" style={{ paddingTop: 16, paddingBottom: 16 }}>
@@ -970,7 +908,7 @@ function CaseStudy({ work, motion }) {
       )}
 
       {/* Gallery */}
-      <div className="case-gallery">
+      {imgs && <div className="case-gallery">
         <div className="eyebrow mute" style={{ marginBottom: 24 }}>{t.pf_gallery}</div>
         {/* 
         <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 3, marginBottom: 3 }}>
@@ -983,7 +921,7 @@ function CaseStudy({ work, motion }) {
             <div key={i} className="gallery-img" style={{ backgroundImage: `url(${src})`, aspectRatio: '4/3' }} />
           ))}
         </div>
-      </div>
+      </div>}
 
       <div className="case-next">
         <div className="eyebrow mute">{t.pf_next}</div>
@@ -1041,7 +979,7 @@ function About({ setPage }) {
           <div key={w.id} className="resume-row">
             <span className="mono" style={{ fontSize: 11, color: 'var(--ink-dim)' }}>{w.year}</span>
             <span style={{ fontSize: 18, letterSpacing: '-0.01em' }}>{t.titles[w.id]}</span>
-            <span className="mono" style={{ fontSize: 11, color: 'var(--ink-mute)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{t.work_kinds[w.id]}</span>
+            <span className="mono" style={{ fontSize: 11, color: 'var(--ink-mute)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{t.obras[w.id].formato}</span>
           </div>
         ))}
 
