@@ -374,6 +374,21 @@ a.contact-link-val:hover { color:var(--accent); }
 .case-pad { padding-left:56px; padding-right:56px; }
 .case-gallery { padding:56px 56px 0; border-bottom:1px solid var(--line); }
 .gallery-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:3px; }
+.gal-tabs { display:flex; gap:4px; margin-bottom:24px; }
+.gal-tab {
+  padding:9px 16px; background:transparent; border:1px solid var(--line-2);
+  color:var(--ink-mute); font-family:'JetBrains Mono',monospace;
+  font-size:10px; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer;
+  transition:background 150ms, color 150ms, border-color 150ms;
+}
+.gal-tab:hover { color:var(--ink); border-color:var(--ink-mute); }
+.gal-tab.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.gal-masonry { columns:3; column-gap:3px; padding-bottom:56px; }
+.gal-masonry img {
+  display:block; width:100%; height:auto; margin-bottom:3px; break-inside:avoid;
+  filter:grayscale(0.1); transition:filter 400ms;
+}
+.gal-masonry img:hover { filter:none; }
 .case-next { padding:48px 56px; display:flex; justify-content:space-between; align-items:center; gap:24px; }
 .case-next-title { font-size:36px; font-weight:700; letter-spacing:-0.02em; }
 .about-lede { font-size:24px; line-height:1.4; margin:0; letter-spacing:-0.01em; max-width:30ch; }
@@ -448,6 +463,8 @@ a.contact-link-val:hover { color:var(--accent); }
   .case-pad { padding-left:20px; padding-right:20px; }
   .case-gallery { padding:40px 20px 0; }
   .gallery-3 { grid-template-columns:1fr 1fr; }
+  .gal-masonry { columns:2; padding-bottom:40px; }
+  .gal-tab { flex:1; padding:10px 8px; letter-spacing:0.14em; }
   .case-next { padding:36px 20px; flex-direction:column; align-items:flex-start; }
   .case-next-title { font-size:28px; }
 
@@ -509,6 +526,7 @@ const I18N = {
     pf_about_work: 'Sobre la obra',
     pf_research: 'Material de investigación / proceso',
     pf_gallery: 'Galería',
+    gal_tabs: { galeria: 'Galería', vestuario: 'Vestuario', proceso: 'Proceso', bitacora: 'Bitácora', festivales: 'Festivales' },
     pf_next: 'Siguiente obra →',
     pf_year: 'Año', pf_format: 'Formato', pf_credits: 'Créditos',
     // About
@@ -566,6 +584,7 @@ const I18N = {
     pf_about_work: 'About the work',
     pf_research: 'Research material / process',
     pf_gallery: 'Gallery',
+    gal_tabs: { galeria: 'Gallery', vestuario: 'Costume', proceso: 'Process', bitacora: 'Logbook', festivales: 'Festivals' },
     pf_next: 'Next work →',
     pf_year: 'Year', pf_format: 'Format', pf_credits: 'Credits',
     about_eyebrow: 'About — Paz Tobar Miranda',
@@ -654,10 +673,40 @@ const IMGS = {
   ],
 };
 
+// Galerías con pestañas: por obra, { tipo: [[ancho, alto], …] } en orden (la 1ª pestaña es la inicial).
+// Archivos en images/obras/<carpeta>/<tipo>/01.webp, 02.webp, …
+const H = [2400, 1615], V = [1615, 2400]; // Lona azul: horizontal / vertical
+const galerias = (carpeta, tipos) => Object.fromEntries(Object.entries(tipos).map(([tipo, dims]) =>
+  [tipo, dims.map(([w, h], i) => ({ src: `../images/obras/${carpeta}/${tipo}/${String(i + 1).padStart(2, '0')}.webp`, w, h }))]));
+const GALERIAS = {
+  lona: galerias('lona', {
+    galeria: [H, V, H, V, V, H, H, H, V, V, V, V],
+    proceso: [[1129,2000],[1130,2000],[1125,2000],[1125,2000],[2000,1125],[1125,2000],[1125,2000],[1136,2000],[1208,2000],[1197,2000],[1338,2000]],
+    bitacora: [[1125,2000],[1125,2000],[1106,1450],[1602,2000]],
+  }),
+  infancias: galerias('infancias', {
+    galeria: [[1800,2400],[2400,1600],[2400,1600],[2400,1600],[2400,1600],[1000,1350],[1640,900],[1080,1400],[1080,1400],[2400,1600],[2400,1600],[2400,1600],[2400,1600],[1000,1350],[2400,1800],[1800,2400]],
+    proceso: [[1000,1350],[1500,2000],[2000,1333],[1080,1350]],
+    bitacora: [[1640,700],[1640,700],[1640,700],[2000,871],[2000,833],[2000,847],[2000,1437],[1457,2000],[2000,1310],[1372,2000]],
+  }),
+  sirena: galerias('sirena', {
+    vestuario: [[1602,2400],[2400,1602],[2400,1602],[1602,2400],[1602,2400],[2400,1602],[1602,2400],[1602,2400],[1602,2400],[1602,2400],[2400,1462]],
+    proceso: [[1125,2000],[1136,2000],[1206,648],[1700,800],[1700,800],[1700,800],[1700,800],[1700,800]],
+    bitacora: [[1640,700],[1640,700],[1640,700],[1640,700],[1640,700],[1640,700],[1640,700],[1640,700],[2000,1125]],
+  }),
+  resiste: galerias('resiste', {
+    galeria: Array(10).fill([2400,1350]),
+    festivales: [[1000,1350],[1000,1350]],
+  }),
+  etlamar: galerias('et-la-mer', {
+    galeria: [[2400,1770],[2400,1766],[2400,1770]],
+  }),
+};
+
 const WORKS = [
-  { id:'lona',        num:'01', year:'2026', cover: '../images/obras/sujeto/portada/portadasujeto01.webp' },
-  { id:'infancias',   num:'02', year:'2026', cover: '../images/obras/infancias/portada/portadainfa01.webp' },
-  { id:'sirena',      num:'03', year:'2025', cover: '../images/obras/sirena/portada/portadasirena01.webp' },
+  { id:'lona',        num:'01', year:'2026', cover: '../images/obras/lona/portada/portada.webp' },
+  { id:'infancias',   num:'02', year:'2026', cover: '../images/obras/infancias/portada/portada.webp' },
+  { id:'sirena',      num:'03', year:'2025', cover: '../images/obras/sirena/portada/portada.webp' },
   { id:'resiste',     num:'04', year:'2023', cover: '../images/obras/resiste/portada/portadaresiste01.webp' },
   { id:'etlamar',     num:'05', year:'2021', cover: '../images/obras/et-la-mer/portada/portadaetlamer01.webp' },
 ];
@@ -843,7 +892,6 @@ function Portfolio({ motion }) {
 function CaseStudy({ work, motion }) {
   const { t } = useLang();
   const obra = t.obras[work.id];
-  const imgs = IMGS[work.id]; // galería solo para obras con fotos propias
   const title = t.titles[work.id];
   const kind = obra.formato;
   const meta = [[t.pf_year, work.year], [t.pf_format, kind], ...obra.ficha];
@@ -897,37 +945,37 @@ function CaseStudy({ work, motion }) {
         </div>
       </div>
 
-      {/* Process image (wide) */}
-      {work.id === 'sirena' && (
-        <div style={{ padding: '0 0', borderBottom: '1px solid var(--line)' }}>
-          <div className="case-process-img" style={{ backgroundImage: `url(${imgs[2]})` }} />
-          <div className="case-pad" style={{ paddingTop: 16, paddingBottom: 16 }}>
-            <div className="eyebrow mute">{t.pf_research}</div>
-          </div>
-        </div>
-      )}
-
-      {/* Gallery */}
-      {imgs && <div className="case-gallery">
-        <div className="eyebrow mute" style={{ marginBottom: 24 }}>{t.pf_gallery}</div>
-        {/* 
-        <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 3, marginBottom: 3 }}>
-          <div className="gallery-img" style={{ backgroundImage: `url(${imgs[0]})`, aspectRatio: '16/9' }} />
-          <div className="gallery-img" style={{ backgroundImage: `url(${imgs[1]})`, aspectRatio: '16/9' }} />
-        </div> 
-        */}
-        <div className="gallery-3">
-          {imgs.map((src, i) => (
-            <div key={i} className="gallery-img" style={{ backgroundImage: `url(${src})`, aspectRatio: '4/3' }} />
-          ))}
-        </div>
-      </div>}
+      {/* Galería con pestañas (galería / proceso / bitácora / …) */}
+      {GALERIAS[work.id] && <TabbedGallery key={work.id} sets={GALERIAS[work.id]} />}
 
       <div className="case-next">
         <div className="eyebrow mute">{t.pf_next}</div>
         <div className="case-next-title">
           {t.titles[WORKS[(WORKS.findIndex(w => w.id === work.id) + 1) % WORKS.length].id]}
         </div>
+      </div>
+    </div>
+  );
+}
+
+function TabbedGallery({ sets }) {
+  const { t } = useLang();
+  const tipos = Object.keys(sets);
+  const [tipo, setTipo] = useState(tipos[0]);
+  return (
+    <div className="case-gallery">
+      <div className="gal-tabs" role="tablist">
+        {tipos.map(k => (
+          <button key={k} type="button" role="tab" aria-selected={k === tipo}
+            className={'gal-tab' + (k === tipo ? ' on' : '')} onClick={() => setTipo(k)}>
+            {t.gal_tabs[k]}
+          </button>
+        ))}
+      </div>
+      <div className="gal-masonry" role="tabpanel">
+        {sets[tipo].map(({ src, w, h }) => (
+          <img key={src} src={src} width={w} height={h} loading="lazy" decoding="async" alt="" />
+        ))}
       </div>
     </div>
   );
