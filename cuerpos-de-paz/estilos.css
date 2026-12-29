@@ -280,6 +280,7 @@ a { color: inherit; }
 }
 .galeria-foto { grid-column: var(--col, 3 / span 6); grid-row: var(--row, auto); margin-top: var(--y, 0); }
 .galeria-foto img { width: 100%; height: auto; background: var(--bg-2); }
+.galeria-foto figcaption { margin-top: 8px; font-size: 11px; line-height: 1.4; color: var(--mute); }
 
 /* ── Encarga tu obra ────────────────────────────────────── */
 .encargo-pagina { padding: 12vh var(--pad) 0; max-width: 1100px; }

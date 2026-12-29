@@ -51,6 +51,15 @@ img { display:block; max-width:100%; }
 .puertas:hover .puerta img { filter:grayscale(.6) brightness(.95); }
 .puertas .puerta:hover img, .puertas .puerta:focus-visible img { filter:none; transform:scale(1.035); }
 .puerta:focus-visible { outline:1px solid var(--ink); outline-offset:6px; }
+.puerta figcaption {
+  position:absolute; left:0; right:0; bottom:0; padding:28px 12px 9px;
+  font-size:11px; line-height:1.35; color:#fff;
+  background:linear-gradient(180deg, transparent, rgba(0,0,0,.5));
+  opacity:0; transition:opacity .4s;
+}
+.puerta figcaption span { opacity:.8; }
+.puerta:hover figcaption, .puerta:focus-visible figcaption { opacity:1; }
+@media (hover: none) { .puerta figcaption { opacity:1; } }
 
 /* ── Páginas de texto ───────────────── */
 .pagina { flex:1; padding:8vh var(--pad) 10vh; }

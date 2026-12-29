@@ -73,6 +73,7 @@
   const img = area.querySelector('img');
   const contador = visor.querySelector('.visor-contador');
   const nombre = visor.querySelector('.visor-seccion');
+  const leyenda = visor.querySelector('.visor-leyenda');
   const btnMenos = visor.querySelector('.visor-menos');
   const btnMas = visor.querySelector('.visor-mas');
   const btnPantalla = visor.querySelector('.visor-pantalla');
@@ -125,6 +126,9 @@
     const origen = fotos[indice].querySelector('img');
     img.src = origen.currentSrc || origen.src;
     img.alt = origen.alt;
+    const { desc = '', foto: credito = '' } = fotos[indice].dataset;
+    leyenda.textContent = [desc, credito && `Foto: ${credito}`].filter(Boolean).join(' · ');
+    leyenda.hidden = !leyenda.textContent;
     reiniciar();
     contador.textContent = `${String(indice + 1).padStart(2, '0')} / ${String(fotos.length).padStart(2, '0')}`;
     // Precarga la siguiente
