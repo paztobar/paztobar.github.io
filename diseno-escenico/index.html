@@ -383,8 +383,27 @@ a.contact-link-val:hover { color:var(--accent); }
 .gal-tab:hover { color:var(--ink); border-color:var(--ink-mute); }
 .gal-tab.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
 .gal-masonry { columns:3; column-gap:3px; padding-bottom:56px; }
+.gal-masonry figure { position:relative; margin:0 0 3px; break-inside:avoid; }
+.gal-masonry figcaption {
+  position:absolute; left:0; right:0; bottom:0; padding:28px 12px 10px;
+  background:linear-gradient(180deg, transparent, rgba(10,9,8,0.72));
+  opacity:0; transition:opacity 300ms; pointer-events:none;
+}
+.gal-masonry figure:hover figcaption { opacity:1; }
+@media (hover: none) { .gal-masonry figcaption { opacity:1; } }
+.pie-foto {
+  font-family:'JetBrains Mono',monospace; font-size:10px; line-height:1.5;
+  letter-spacing:0.06em; color:var(--ink);
+}
+.pie-foto span { color:var(--ink-dim); }
+.pie-foto--esquina {
+  position:absolute; top:96px; right:48px; z-index:2; max-width:42ch; text-align:right;
+  text-shadow:0 1px 8px rgba(10,9,8,0.8);
+}
+.pie-foto--bajo { margin-top:12px; color:var(--ink-dim); }
+.pie-foto--bajo span { color:var(--ink-mute); }
 .gal-masonry img {
-  display:block; width:100%; height:auto; margin-bottom:3px; break-inside:avoid;
+  display:block; width:100%; height:auto; break-inside:avoid;
   filter:grayscale(0.1); transition:filter 400ms;
 }
 .gal-masonry img:hover { filter:none; }
@@ -463,6 +482,7 @@ a.contact-link-val:hover { color:var(--accent); }
   .case-gallery { padding:40px 20px 0; }
   .gallery-3 { grid-template-columns:1fr 1fr; }
   .gal-masonry { columns:2; padding-bottom:40px; }
+  .pie-foto--esquina { top:76px; right:20px; max-width:30ch; }
   .gal-tab { flex:1; padding:10px 8px; letter-spacing:0.14em; }
   .case-next { padding:36px 20px; flex-direction:column; align-items:flex-start; }
   .case-next-title { font-size:28px; }
@@ -526,6 +546,7 @@ const I18N = {
     pf_research: 'Material de investigación / proceso',
     pf_gallery: 'Galería',
     gal_tabs: { galeria: 'Galería', vestuario: 'Vestuario', proceso: 'Proceso', bitacora: 'Bitácora', festivales: 'Festivales' },
+    photo_by: 'Foto',
     pf_next: 'Siguiente obra →',
     pf_year: 'Año', pf_format: 'Formato', pf_credits: 'Créditos',
     // About
@@ -584,6 +605,7 @@ const I18N = {
     pf_research: 'Research material / process',
     pf_gallery: 'Gallery',
     gal_tabs: { galeria: 'Gallery', vestuario: 'Costume', proceso: 'Process', bitacora: 'Logbook', festivales: 'Festivals' },
+    photo_by: 'Photo',
     pf_next: 'Next work →',
     pf_year: 'Year', pf_format: 'Format', pf_credits: 'Credits',
     about_eyebrow: 'About — Paz Tobar Miranda',
@@ -758,6 +780,153 @@ function Nav({ page, setPage, tweaks, setTweaks }) {
   );
 }
 
+// ── Descripción y crédito de cada foto (planilla «Inventario de fotos paztobar.cl») ──
+// [descripción, crédito fotográfico]
+const FOTOS = {
+  "../images/obras/et-la-mer/galeria/01.webp": ["Photoframe “Et la mer”","Gabriel Estay"],
+  "../images/obras/et-la-mer/galeria/02.webp": ["Photoframe “Et la mer”","Gabriel Estay"],
+  "../images/obras/et-la-mer/galeria/03.webp": ["Photoframe “Et la mer”","Gabriel Estay"],
+  "../images/obras/et-la-mer/portada/portadaetlamer01.webp": ["Photoframe “Et la mer”","Gabriel Estay"],
+  "../images/obras/infancias/bitacora/01.webp": ["Bitácora, Infancias Desplazadas","Paz Tobar"],
+  "../images/obras/infancias/bitacora/02.webp": ["Bitácora, Infancias Desplazadas","Paz Tobar"],
+  "../images/obras/infancias/bitacora/03.webp": ["Bitácora, Infancias Desplazadas","Paz Tobar"],
+  "../images/obras/infancias/bitacora/04.webp": ["Bitácora, Infancias Desplazadas","Paz Tobar"],
+  "../images/obras/infancias/bitacora/05.webp": ["Bitácora, Infancias Desplazadas","Paz Tobar"],
+  "../images/obras/infancias/bitacora/06.webp": ["Bitácora, Infancias Desplazadas","Paz Tobar"],
+  "../images/obras/infancias/bitacora/07.webp": ["Bitácora, Infancias Desplazadas","Paz Tobar"],
+  "../images/obras/infancias/bitacora/08.webp": ["Bitácora, Infancias Desplazadas","Paz Tobar"],
+  "../images/obras/infancias/bitacora/09.webp": ["Bitácora, Infancias Desplazadas","Paz Tobar"],
+  "../images/obras/infancias/bitacora/10.webp": ["Bitácora, Infancias Desplazadas","Paz Tobar"],
+  "../images/obras/infancias/galeria/01.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
+  "../images/obras/infancias/galeria/02.webp": ["Registro performance Infancias Desplazadas","Foto Escarela"],
+  "../images/obras/infancias/galeria/03.webp": ["Registro performance Infancias Desplazadas","Foto Escarela"],
+  "../images/obras/infancias/galeria/04.webp": ["Registro performance Infancias Desplazadas","Foto Escarela"],
+  "../images/obras/infancias/galeria/05.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
+  "../images/obras/infancias/galeria/06.webp": ["Registro performance Infancias Desplazadas","Foto Escarela"],
+  "../images/obras/infancias/galeria/07.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
+  "../images/obras/infancias/galeria/08.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
+  "../images/obras/infancias/galeria/09.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
+  "../images/obras/infancias/galeria/10.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
+  "../images/obras/infancias/galeria/11.webp": ["Registro performance Infancias Desplazadas","Foto Escarela"],
+  "../images/obras/infancias/galeria/12.webp": ["Registro performance Infancias Desplazadas","Foto Escarela"],
+  "../images/obras/infancias/galeria/13.webp": ["Registro performance Infancias Desplazadas","Foto Escarela"],
+  "../images/obras/infancias/galeria/14.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
+  "../images/obras/infancias/galeria/15.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
+  "../images/obras/infancias/galeria/16.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
+  "../images/obras/infancias/portada/portada.webp": ["Bitácora, boceto de diseño. Infancias Desplazadas","Paz Tobar"],
+  "../images/obras/infancias/proceso/01.webp": ["Registro instalación de dispositivos escénicos en DETUCH","Marisa Niño"],
+  "../images/obras/infancias/proceso/02.webp": ["Registro instalación de dispositivos escénicos en DETUCH","Marisa Niño"],
+  "../images/obras/infancias/proceso/03.webp": ["Registro instalación de dispositivos escénicos en DETUCH","Marisa Niño"],
+  "../images/obras/infancias/proceso/04.webp": ["Afiche promocional de performance Infancias Desplazadas 2026","Paz Tobar"],
+  "../images/obras/lona/bitacora/01.webp": ["Boceto diseño Lona Azul","Paz Tobar"],
+  "../images/obras/lona/bitacora/02.webp": ["Boceto diseño Lona Azul","Paz Tobar"],
+  "../images/obras/lona/bitacora/03.webp": ["Lámina de diseño Lona Azul","Paz Tobar"],
+  "../images/obras/lona/bitacora/04.webp": ["Lámina de diseño Lona Azul","Paz Tobar"],
+  "../images/obras/lona/galeria/01.webp": ["Registro performance Lona Azul","Marisa Niño"],
+  "../images/obras/lona/galeria/02.webp": ["Registro performance Lona Azul","Marisa Niño"],
+  "../images/obras/lona/galeria/03.webp": ["Registro performance Lona Azul","Marisa Niño"],
+  "../images/obras/lona/galeria/04.webp": ["Registro performance Lona Azul","Marisa Niño"],
+  "../images/obras/lona/galeria/05.webp": ["Registro performance Lona Azul","Marisa Niño"],
+  "../images/obras/lona/galeria/06.webp": ["Registro performance Lona Azul","Marisa Niño"],
+  "../images/obras/lona/galeria/07.webp": ["Registro performance Lona Azul","Marisa Niño"],
+  "../images/obras/lona/galeria/08.webp": ["Registro performance Lona Azul","Marisa Niño"],
+  "../images/obras/lona/galeria/09.webp": ["Registro performance Lona Azul","Marisa Niño"],
+  "../images/obras/lona/galeria/10.webp": ["Registro performance Lona Azul","Marisa Niño"],
+  "../images/obras/lona/galeria/11.webp": ["Registro performance Lona Azul","Marisa Niño"],
+  "../images/obras/lona/galeria/12.webp": ["Registro performance Lona Azul","Marisa Niño"],
+  "../images/obras/lona/portada/portada.webp": ["Registro performance Lona Azul","Marisa Niño"],
+  "../images/obras/lona/proceso/01.webp": ["Archivo proceso vestuario","Maite Tobar"],
+  "../images/obras/lona/proceso/02.webp": ["Archivo proceso vestuario","Maite Tobar"],
+  "../images/obras/lona/proceso/03.webp": ["Archivo proceso vestuario","Paz Tobar"],
+  "../images/obras/lona/proceso/04.webp": ["Archivo proceso vestuario","Paz Tobar"],
+  "../images/obras/lona/proceso/05.webp": ["Archivo proceso vestuario","Paz Tobar"],
+  "../images/obras/lona/proceso/06.webp": ["Archivo proceso vestuario","Paz Tobar"],
+  "../images/obras/lona/proceso/07.webp": ["Archivo proceso vestuario","Paz Tobar"],
+  "../images/obras/lona/proceso/08.webp": ["Archivo exploración de movimiento","Paz Tobar"],
+  "../images/obras/lona/proceso/09.webp": ["Archivo exploración de movimiento","Paz Tobar"],
+  "../images/obras/lona/proceso/10.webp": ["Archivo exploración de movimiento","Paz Tobar"],
+  "../images/obras/lona/proceso/11.webp": ["Archivo exploración de movimiento","Paz Tobar"],
+  "../images/obras/resiste/festivales/01.webp": ["Afiche “Resiste” mejor video danza","Emiliano Romero"],
+  "../images/obras/resiste/festivales/02.webp": ["Afiche “Resiste”, selección festivales","Emiliano Romero"],
+  "../images/obras/resiste/galeria/01.webp": ["Photoframe “Resiste”","Emiliano Romero"],
+  "../images/obras/resiste/galeria/02.webp": ["Photoframe “Resiste”","Emiliano Romero"],
+  "../images/obras/resiste/galeria/03.webp": ["Photoframe “Resiste”","Emiliano Romero"],
+  "../images/obras/resiste/galeria/04.webp": ["Photoframe “Resiste”","Emiliano Romero"],
+  "../images/obras/resiste/galeria/05.webp": ["Photoframe “Resiste”","Emiliano Romero"],
+  "../images/obras/resiste/galeria/06.webp": ["Photoframe “Resiste”","Emiliano Romero"],
+  "../images/obras/resiste/galeria/07.webp": ["Photoframe “Resiste”","Emiliano Romero"],
+  "../images/obras/resiste/galeria/08.webp": ["Photoframe “Resiste”","Emiliano Romero"],
+  "../images/obras/resiste/galeria/09.webp": ["Photoframe “Resiste”","Emiliano Romero"],
+  "../images/obras/resiste/galeria/10.webp": ["Photoframe “Resiste”","Emiliano Romero"],
+  "../images/obras/resiste/portada/portadaresiste01.webp": ["Photoframe “Resiste”","Emiliano Romero"],
+  "../images/obras/sirena/bitacora/01.webp": ["R. Bitácora de Sirena de Niebla","Paz Tobar"],
+  "../images/obras/sirena/bitacora/02.webp": ["R. Bitácora de Sirena de Niebla","Paz Tobar"],
+  "../images/obras/sirena/bitacora/03.webp": ["R. Bitácora de Sirena de Niebla","Paz Tobar"],
+  "../images/obras/sirena/bitacora/04.webp": ["R. Bitácora de Sirena de Niebla","Paz Tobar"],
+  "../images/obras/sirena/bitacora/05.webp": ["R. Bitácora de Sirena de Niebla","Paz Tobar"],
+  "../images/obras/sirena/bitacora/06.webp": ["R. Bitácora de Sirena de Niebla","Paz Tobar"],
+  "../images/obras/sirena/bitacora/07.webp": ["R. Bitácora de Sirena de Niebla","Paz Tobar"],
+  "../images/obras/sirena/bitacora/08.webp": ["R. Bitácora de Sirena de Niebla","Paz Tobar"],
+  "../images/obras/sirena/bitacora/09.webp": ["R. Bitácora de Sirena de Niebla","Paz Tobar"],
+  "../images/obras/sirena/portada/portada.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
+  "../images/obras/sirena/proceso/01.webp": ["Registro proceso de grabación fílmica y sonora","Paz Tobar"],
+  "../images/obras/sirena/proceso/02.webp": ["Registro proceso de vestuario","Paz Tobar"],
+  "../images/obras/sirena/proceso/03.webp": ["Registro proceso de vestuario","Paz Tobar"],
+  "../images/obras/sirena/proceso/04.webp": ["Sesión performance Sirena de Niebla, 35 mm","Marisa Niño"],
+  "../images/obras/sirena/proceso/05.webp": ["Sesión performance Sirena de Niebla, 35 mm","Marisa Niño"],
+  "../images/obras/sirena/proceso/06.webp": ["Sesión performance Sirena de Niebla, 35 mm","Marisa Niño"],
+  "../images/obras/sirena/proceso/07.webp": ["Sesión performance Sirena de Niebla","Marisa Niño"],
+  "../images/obras/sirena/proceso/08.webp": ["Sesión performance Sirena de Niebla","Marisa Niño"],
+  "../images/obras/sirena/vestuario/01.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
+  "../images/obras/sirena/vestuario/02.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
+  "../images/obras/sirena/vestuario/03.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
+  "../images/obras/sirena/vestuario/04.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
+  "../images/obras/sirena/vestuario/05.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
+  "../images/obras/sirena/vestuario/06.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
+  "../images/obras/sirena/vestuario/07.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
+  "../images/obras/sirena/vestuario/08.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
+  "../images/obras/sirena/vestuario/09.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
+  "../images/obras/sirena/vestuario/10.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
+  "../images/obras/sirena/vestuario/11.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
+  "../images/sirena-01.jpg": ["Sesión performance Sirena de Niebla, 35 mm","Marisa Niño"],
+  "../images/sirena-02.jpg": ["Sesión performance Sirena de Niebla, 35 mm","Marisa Niño"],
+  "../images/sirena-03.jpg": ["Sesión performance Sirena de Niebla, 35 mm","Marisa Niño"],
+};
+const FOTOS_EN = {
+  "Registro performance Lona Azul": "Lona Azul performance documentation",
+  "Archivo proceso vestuario": "Costume process archive",
+  "Archivo exploración de movimiento": "Movement exploration archive",
+  "Boceto diseño Lona Azul": "Lona Azul design sketch",
+  "Lámina de diseño Lona Azul": "Lona Azul design sheet",
+  "Bitácora, boceto de diseño. Infancias Desplazadas": "Logbook, design sketch. Infancias Desplazadas",
+  "Registro performance Infancias Desplazadas": "Infancias Desplazadas performance documentation",
+  "Registro instalación de dispositivos escénicos en DETUCH": "Installation of the stage devices at DETUCH",
+  "Afiche promocional de performance Infancias Desplazadas 2026": "Promotional poster for the Infancias Desplazadas performance, 2026",
+  "Bitácora, Infancias Desplazadas": "Logbook, Infancias Desplazadas",
+  "Sesión vestuario final Sirena de Niebla": "Final costume session, Sirena de Niebla",
+  "Registro proceso de grabación fílmica y sonora": "Film and sound recording process",
+  "Registro proceso de vestuario": "Costume process documentation",
+  "Sesión performance Sirena de Niebla, 35 mm": "Sirena de Niebla performance session, 35 mm",
+  "Sesión performance Sirena de Niebla": "Sirena de Niebla performance session",
+  "R. Bitácora de Sirena de Niebla": "Sirena de Niebla logbook",
+  "Photoframe “Resiste”": "Still from “Resiste”",
+  "Afiche “Resiste” mejor video danza": "“Resiste” poster, Best Videodance",
+  "Afiche “Resiste”, selección festivales": "“Resiste” poster, festival selections",
+  "Photoframe “Et la mer”": "Still from “Et la mer”",
+};
+function PieFoto({ src, className = '' }) {
+  const { lang, t } = useLang();
+  const f = FOTOS[src];
+  if (!f) return null;
+  const [desc, credito] = f;
+  const texto = lang === 'en' ? (FOTOS_EN[desc] || desc) : desc;
+  return (
+    <div className={'pie-foto ' + className}>
+      {texto}{credito && <span>{texto ? ' · ' : ''}{t.photo_by}: {credito}</span>}
+    </div>
+  );
+}
+
 // ── Landing ──────────────────────────────────────────────────────────────────
 function Landing({ setPage, motion }) {
   const { t } = useLang();
@@ -790,6 +959,7 @@ function Landing({ setPage, motion }) {
             }} />
         ))}
         <div className="hero-overlay" />
+        <PieFoto src={slides[cur]} className="pie-foto--esquina" />
 
         <div className="hero-content">
           <div style={{ marginBottom: 40 }}>
@@ -901,6 +1071,7 @@ function CaseStudy({ work, motion }) {
       <div className="case-hero">
         <div className="case-hero-img" style={{ backgroundImage: `url(${work.cover})` }} />
         <div className="case-hero-overlay" />
+        <PieFoto src={work.cover} className="pie-foto--esquina" />
         <div className="case-hero-text">
           <div className="eyebrow accent" style={{ marginBottom: 18 }}>
             {work.num} — {work.year} — {kind}
@@ -973,7 +1144,10 @@ function TabbedGallery({ sets }) {
       </div>
       <div className="gal-masonry" role="tabpanel">
         {sets[tipo].map(({ src, w, h }) => (
-          <img key={src} src={src} width={w} height={h} loading="lazy" decoding="async" alt="" />
+          <figure key={src}>
+            <img src={src} width={w} height={h} loading="lazy" decoding="async" alt={(FOTOS[src] || [''])[0]} />
+            <figcaption><PieFoto src={src} /></figcaption>
+          </figure>
         ))}
       </div>
     </div>
@@ -1013,6 +1187,7 @@ function About({ setPage }) {
         </div>
         <div>
           <div className="about-img" style={{ backgroundImage: `url(${IMGS.sirena[1]})` }} />
+          <PieFoto src={IMGS.sirena[1]} className="pie-foto--bajo" />
           <div className="mono" style={{ fontSize: 10, color: 'var(--ink-mute)', letterSpacing: '0.18em', marginTop: 12 }}>
             {t.about_meta}
           </div>
@@ -1077,6 +1252,7 @@ function Contact() {
         <div className="contact-img"
           style={{ backgroundImage: `url(${IMGS.sirena[2]})` }}>
           <div className="contact-img-overlay" />
+          <PieFoto src={IMGS.sirena[2]} className="pie-foto--esquina" />
           <div className="contact-img-text">
             <div className="display contact-lets">
               {t.contact_lets[0]}<br/>{t.contact_lets[1]}
