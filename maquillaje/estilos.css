@@ -46,7 +46,7 @@ button { font: inherit; color: inherit; }
 .marca-sep { margin: 0 0.4em; }
 .marca-logo { display: block; background-color:var(--ink); -webkit-mask:url(../img/logo-pazzz-negro.svg) center / contain no-repeat; mask:url(../img/logo-pazzz-negro.svg) center / contain no-repeat; transition:background-color .2s; }
 .marca-logo:hover, .marca-logo:focus-visible { background-color: var(--rosa); }
-.marca-logo img { display: block; height: 58px; width: auto; opacity: 0; }
+.marca-logo img { display: block; height: clamp(64px, 9vw, 140px); width: auto; opacity: 0; }
 .marca a:hover { color: var(--mute); }
 .marca-sep { color: var(--mute); }
 .menu { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5em; row-gap: 8px; font-size: 14px; list-style: none; }
