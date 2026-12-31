@@ -105,6 +105,10 @@ body { overflow-x: hidden; }
 .site-nav .brand a { font:inherit; letter-spacing:inherit; color:inherit; }
 .site-nav .brand a:hover { color:var(--accent); }
 .site-nav .brand-sep { margin:0 0.6em; color:var(--ink-dim); }
+.site-nav .brand { display:flex; align-items:center; }
+.site-nav .brand-logo { display:block; background-color:var(--ink); -webkit-mask:url(../img/logo-pazzz-blanco.svg) center / contain no-repeat; mask:url(../img/logo-pazzz-blanco.svg) center / contain no-repeat; transition:background-color .2s; }
+.site-nav .brand-logo:hover, .site-nav .brand-logo:focus-visible { background-color:var(--accent-deep); }
+.site-nav .brand-logo img { display:block; height:52px; width:auto; opacity:0; }
 .site-nav ul { list-style:none; margin:0; padding:0; display:flex; gap:36px; }
 .site-nav a {
   font-family:'JetBrains Mono',monospace;
@@ -446,6 +450,7 @@ a.contact-link-val:hover { color:var(--accent); }
   .site-nav.is-open { backdrop-filter:none; -webkit-backdrop-filter:none; }
   .site-nav .brand { position:relative; z-index:2; font-size:11px; letter-spacing:0.16em; }
   .site-nav .brand-sep { margin:0 0.4em; }
+  .site-nav .brand-logo img { height:40px; }
   .site-nav ul a { font-size:14px; }
   .site-nav .nav-lang { margin-left:0 !important; margin-top:20px; }
   .site-nav .nav-lang button { font-size:12px !important; }
@@ -747,7 +752,7 @@ function Nav({ page, setPage, tweaks, setTweaks }) {
   return (
     <nav className={`site-nav ${scrolled ? 'scrolled' : ''} ${open ? 'is-open' : ''}`}>
       <div className="brand">
-        <a href="../">Paz Tobar</a>
+        <a className="brand-logo" href="../"><img src="../img/logo-pazzz-blanco.svg" alt="Paz Tobar" width="348" height="215" /></a>
         <span className="brand-sep" aria-hidden="true">&gt;</span>
         <a href="./" onClick={e => { e.preventDefault(); setOpen(false); setPage('landing'); window.scrollTo(0,0); }}>Diseño escénico</a>
       </div>
