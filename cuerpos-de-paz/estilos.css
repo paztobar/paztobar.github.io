@@ -25,13 +25,18 @@ a { color: inherit; }
 /* ── Cabecera ───────────────────────────────────────────── */
 .cabecera {
   position: sticky; top: 0; z-index: 10;
-  display: flex; justify-content: space-between; align-items: baseline; gap: 24px;
+  display: flex; justify-content: space-between; align-items: center; gap: 24px;
   padding: 20px var(--pad);
   background: var(--cabecera);
   backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
 }
 .marca { font-size: 23px; font-weight: 500; letter-spacing: -0.02em; line-height: 1; }
+.marca { display: flex; align-items: center; }
 .marca a { text-decoration: none; }
+.marca-sep { margin: 0 0.4em; }
+.marca-logo { display: block; background-color:var(--ink); -webkit-mask:url(../img/logo-pazzz-negro.svg) center / contain no-repeat; mask:url(../img/logo-pazzz-negro.svg) center / contain no-repeat; transition:background-color .2s; }
+.marca-logo:hover, .marca-logo:focus-visible { background-color: var(--accent); }
+.marca-logo img { display: block; height: 58px; width: auto; opacity: 0; }
 .marca a:hover { color: var(--accent); }
 .marca-sep { color: var(--mute); }
 .cabecera-der { display: flex; align-items: center; gap: 22px; }
