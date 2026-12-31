@@ -12,6 +12,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hifi.css">
 <style>
+/* Alto de la barra superior: logo (mismo tamaño que en la portada principal) + márgenes */
+:root { --logo-h:clamp(64px, 9vw, 140px); --nav-h:calc(var(--logo-h) + 48px); }
 body { overflow-x: hidden; }
 
 /* --- Landing --- */
@@ -108,7 +110,7 @@ body { overflow-x: hidden; }
 .site-nav .brand { display:flex; align-items:center; }
 .site-nav .brand-logo { display:block; background-color:var(--ink); -webkit-mask:url(../img/logo-pazzz-blanco.svg) center / contain no-repeat; mask:url(../img/logo-pazzz-blanco.svg) center / contain no-repeat; transition:background-color .2s; }
 .site-nav .brand-logo:hover, .site-nav .brand-logo:focus-visible { background-color:var(--accent-deep); }
-.site-nav .brand-logo img { display:block; height:52px; width:auto; opacity:0; }
+.site-nav .brand-logo img { display:block; height:var(--logo-h); width:auto; opacity:0; }
 .site-nav ul { list-style:none; margin:0; padding:0; display:flex; gap:36px; }
 .site-nav a {
   font-family:'JetBrains Mono',monospace;
@@ -143,7 +145,7 @@ body { overflow-x: hidden; }
 }
 .pf-sidebar::-webkit-scrollbar { display:none; }
 .pf-sidebar-head {
-  padding:90px 28px 24px;
+  padding:calc(var(--nav-h) + 16px) 28px 24px;
   border-bottom:1px solid var(--line);
 }
 .work-item {
@@ -243,7 +245,7 @@ body { overflow-x: hidden; }
 
 /* --- About --- */
 .about-statement {
-  padding:160px 48px 72px;
+  padding:96px 48px 72px;
   border-bottom:1px solid var(--line);
 }
 .about-body {
@@ -262,7 +264,7 @@ body { overflow-x: hidden; }
 /* --- Contact --- */
 .contact-grid {
   display:grid; grid-template-columns:1fr 1.1fr;
-  min-height:calc(100vh - 80px);
+  min-height:calc(100vh - var(--nav-h));
 }
 .contact-img {
   position:relative;
@@ -310,23 +312,15 @@ a.contact-link-val:hover { color:var(--accent); }
 }
 .form-textarea { min-height:90px; }
 
-/* --- Footer --- */
-.footer {
+/* --- Footer (igual que en Cuerpos de Paz y Maquillaje) --- */
+.pie {
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:12px 32px;
+  padding:28px 48px 32px; font-size:13px; color:var(--ink-mute);
   border-top:1px solid var(--line);
-  background:var(--bg-2);
-  padding:56px 48px 40px;
-  display:grid; grid-template-columns:1fr 1fr 1fr;
-  gap:32px;
 }
-.footer-bottom {
-  margin-top:48px; padding-top:20px;
-  border-top:1px solid var(--line);
-  display:flex; justify-content:space-between;
-  font-family:'JetBrains Mono',monospace;
-  font-size:9px; color:var(--ink-mute);
-  letter-spacing:0.2em; text-transform:uppercase;
-  grid-column:1/-1;
-}
+.pie nav { display:flex; flex-wrap:wrap; gap:6px 20px; }
+.pie a { color:inherit; text-decoration:none; transition:color .2s; }
+.pie a:hover { color:var(--ink); }
 
 /* Tweaks */
 .tweaks-panel {
@@ -395,13 +389,49 @@ a.contact-link-val:hover { color:var(--accent); }
 }
 .gal-masonry figure:hover figcaption { opacity:1; }
 @media (hover: none) { .gal-masonry figcaption { opacity:1; } }
+.gal-masonry figure { cursor:zoom-in; }
+.gal-masonry figure:focus-visible { outline:1px solid var(--ink); outline-offset:2px; }
+
+/* --- Visor de fotos --- */
+body.visor-abierto { overflow:hidden; }
+.visor { position:fixed; inset:0; z-index:300; background:var(--bg); animation:visor-entra .3s ease; }
+@keyframes visor-entra { from { opacity:0; } }
+.visor-escena { position:absolute; inset:68px 88px 76px; }
+.visor-area { position:absolute; inset:0; overflow:hidden; touch-action:none; cursor:zoom-in; user-select:none; -webkit-user-select:none; }
+.visor-area img {
+  position:absolute; inset:0; width:100%; height:100%; max-width:none;
+  object-fit:contain; transform-origin:0 0; will-change:transform; -webkit-user-drag:none;
+}
+.visor.con-zoom .visor-area { cursor:grab; }
+.visor-area.arrastrando { cursor:grabbing; }
+.visor-pie { position:absolute; padding-top:10px; text-align:left; pointer-events:none; }
+.visor-pie .pie-foto { color:var(--ink); }
+.visor.con-zoom .visor-pie { display:none; }
+.visor-contador { position:absolute; top:26px; left:28px; font-size:10px; letter-spacing:0.2em; color:var(--ink-mute); }
+.visor-btn {
+  position:absolute; z-index:2; display:grid; place-items:center; width:44px; height:44px; padding:0;
+  background:rgba(10,9,8,0.6); color:var(--ink); border:1px solid var(--line); border-radius:50%;
+  cursor:pointer; transition:border-color .2s, opacity .2s;
+}
+.visor-btn:hover, .visor-btn:focus-visible { border-color:var(--ink); }
+.visor-btn:disabled { opacity:.3; cursor:default; border-color:var(--line); }
+.visor-cerrar { top:12px; right:16px; }
+.visor-mas { top:12px; right:68px; }
+.visor-menos { top:12px; right:120px; }
+.visor-ant, .visor-sig { top:50%; transform:translateY(-50%); }
+.visor-ant { left:20px; }
+.visor-sig { right:20px; }
+@media (max-width: 760px) {
+  .visor-escena { inset:68px 12px 76px; }
+  .visor-ant, .visor-sig { display:none; }
+}
 .pie-foto {
   font-family:'JetBrains Mono',monospace; font-size:10px; line-height:1.5;
   letter-spacing:0.06em; color:var(--ink);
 }
 .pie-foto span { color:var(--ink-dim); }
 .pie-foto--esquina {
-  position:absolute; top:96px; right:48px; z-index:2; max-width:42ch; text-align:right;
+  position:absolute; top:calc(var(--nav-h) + 16px); right:48px; z-index:2; max-width:42ch; text-align:right;
   text-shadow:0 1px 8px rgba(10,9,8,0.8);
 }
 .pie-foto--bajo { margin-top:12px; color:var(--ink-dim); }
@@ -411,8 +441,6 @@ a.contact-link-val:hover { color:var(--accent); }
   filter:grayscale(0.1); transition:filter 400ms;
 }
 .gal-masonry img:hover { filter:none; }
-.case-next { padding:48px 56px; display:flex; justify-content:space-between; align-items:center; gap:24px; }
-.case-next-title { font-size:36px; font-weight:700; letter-spacing:-0.02em; }
 .about-lede { font-size:24px; line-height:1.4; margin:0; letter-spacing:-0.01em; max-width:30ch; }
 .about-img { height:580px; background-size:cover; background-position:center; filter:grayscale(0.2) contrast(1.05); }
 .about-resume { padding:0 48px 80px; border-top:1px solid var(--line); }
@@ -450,7 +478,6 @@ a.contact-link-val:hover { color:var(--accent); }
   .site-nav.is-open { backdrop-filter:none; -webkit-backdrop-filter:none; }
   .site-nav .brand { position:relative; z-index:2; font-size:11px; letter-spacing:0.16em; }
   .site-nav .brand-sep { margin:0 0.4em; }
-  .site-nav .brand-logo img { height:40px; }
   .site-nav ul a { font-size:14px; }
   .site-nav .nav-lang { margin-left:0 !important; margin-top:20px; }
   .site-nav .nav-lang button { font-size:12px !important; }
@@ -469,7 +496,7 @@ a.contact-link-val:hover { color:var(--accent); }
   .pf-grid { display:block; }
   .pf-sidebar {
     position:static; height:auto; border-right:none; border-bottom:1px solid var(--line);
-    display:flex; overflow-x:auto; overflow-y:hidden; padding-top:64px;
+    display:flex; overflow-x:auto; overflow-y:hidden; padding-top:calc(var(--logo-h) + 32px);
     -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity;
   }
   .pf-sidebar-head, .pf-sidebar > div:last-child { display:none; }
@@ -487,13 +514,11 @@ a.contact-link-val:hover { color:var(--accent); }
   .case-gallery { padding:40px 20px 0; }
   .gallery-3 { grid-template-columns:1fr 1fr; }
   .gal-masonry { columns:2; padding-bottom:40px; }
-  .pie-foto--esquina { top:76px; right:20px; max-width:30ch; }
+  .pie-foto--esquina { top:calc(var(--logo-h) + 44px); right:20px; max-width:30ch; }
   .gal-tab { flex:1; padding:10px 8px; letter-spacing:0.14em; }
-  .case-next { padding:36px 20px; flex-direction:column; align-items:flex-start; }
-  .case-next-title { font-size:28px; }
 
   /* Biografía */
-  .about-statement { padding:110px 20px 48px; }
+  .about-statement { padding:64px 20px 48px; }
   .about-body { grid-template-columns:1fr; gap:40px; padding:48px 20px; }
   .about-lede { font-size:20px; }
   .about-img { height:420px; }
@@ -511,8 +536,7 @@ a.contact-link-val:hover { color:var(--accent); }
   .contact-link-val { font-size:16px; overflow-wrap:anywhere; }
 
   /* Pie */
-  .footer { grid-template-columns:1fr; padding:44px 20px 32px; gap:28px; }
-  .footer-bottom { flex-direction:column; gap:8px; margin-top:16px; }
+  .pie { padding:24px 20px 28px; }
 }
 </style>
 </head>
@@ -540,8 +564,6 @@ const I18N = {
     // Nav
     nav_hub: '← Paz Tobar', nav_index: 'Inicio', nav_works: 'Obras', nav_about: 'Biografía', nav_contact: 'Contacto',
     // Landing
-    land_badge: 'En producción — Infancias desplazadas · 2026',
-    land_tagline: 'Artista visual que trabaja en la intersección entre performance, escenografía e imagen. Basada en Santiago.',
     land_cta: 'Ver obras',
     land_cta_sub: '— 05 seleccionadas',
     land_index_label: 'Obras seleccionadas — índice',
@@ -552,10 +574,9 @@ const I18N = {
     pf_gallery: 'Galería',
     gal_tabs: { galeria: 'Galería', vestuario: 'Vestuario', proceso: 'Proceso', bitacora: 'Bitácora', festivales: 'Festivales' },
     photo_by: 'Foto',
-    pf_next: 'Siguiente obra →',
+    visor_close: 'Cerrar', visor_prev: 'Foto anterior', visor_next: 'Foto siguiente', visor_in: 'Acercar', visor_out: 'Alejar',
     pf_year: 'Año', pf_format: 'Formato', pf_credits: 'Créditos',
     // About
-    about_eyebrow: 'Sobre mí — Paz Tobar Miranda',
     about_heading: 'Construyo\necosistemas\ndonde dialogan\nmateria y\natmósfera.',
     about_lede: 'Mi práctica es una exploración constante del territorio como experiencia identitaria.',
     about_bio_1: 'Artista interdisciplinaria de Valparaíso, Chile (1984). Transita de manera fluida entre las artes visuales, el diseño escénico y la performance, construyendo ecosistemas donde la materia y la atmósfera dialogan y ponen en tensión la identidad y el territorio.',
@@ -563,10 +584,9 @@ const I18N = {
     about_bio_3: 'Entre sus proyectos destacan "Sirena de Niebla" (videodanza, 2025) e "Infancias Desplazadas" (performance, 2026), junto a su trabajo en cerámica contemporánea y diseño textil. Licenciada en Artes (PUCV), con diplomados en Escultura en Cerámica y Diseño Escénico.',
     about_meta: 'Valparaíso, Chile · n. 1984 · Artista interdisciplinaria',
     about_selected: 'Proyectos seleccionados',
-    about_education: 'Formación',
     // Contact
-    contact_lets: ["Trabajemos", "juntas."],
-    contact_open: 'Abierta a comisiones, residencias\ny colaboraciones — 2026',
+    contact_lets: 'Contáctame',
+    contact_open: 'Abierta a comisiones, residencias\ny colaboraciones',
     contact_get: 'Contáctame',
     contact_email: 'Email', contact_ig: 'Instagram', contact_loc: 'Ubicación',
     contact_location: 'Santiago, Chile',
@@ -575,8 +595,6 @@ const I18N = {
     contact_send: 'Enviar →',
     contact_sent: 'Mensaje recibido — gracias.',
     // Footer
-    foot_nav: 'Navegación', foot_socials: 'Redes',
-    foot_desc_1: 'Artista visual · Artes escénicas', foot_desc_2: 'Santiago, Chile',
     // Obras: formato, ficha técnica (además del año), descripción y créditos
     obras: {
       lona: {"formato": "Proyecto interdisciplinar", "ficha": [], "desc": ["Lona azul (2026) es un proyecto interdisciplinar cuyo eje central es la investigación de un artefacto textil particular: la lona plástica azul.", "Este punto de color sugiere y delimita espacios comunes y privados dentro de un territorio específico: la zona centro-sur de Chile. Como un elemento visual recurrente en la cotidianidad del paisaje, la lona funciona como una membrana que resguarda los cuerpos y objetos de la intemperie, ya sea en una feria, una bodega, un auto o un bote.", "En su pliegue habita una paradoja: es una arquitectura portátil del cuidado inmediato, pero también la huella plástica de un descuido global. El proyecto abstrae este material de su lógica utilitaria para convertirlo en vestuario y dispositivo escénico, explorando cómo su sonido, su peso y su color articulan una nueva relación física y política entre cuerpo, cuidado y paisaje."], "creditos": [["Diseño escénico, realización y dirección", "Paz Tobar"], ["Performance", "Camila Villanueva"], ["Registro fotográfico / audiovisual", "Marisa Niño / Nicolas Calderón"], ["Diseño sonoro", "Sandra Ulloa"], ["Jefa de taller de vestuario", "Maite Tobar"]]},
@@ -592,17 +610,9 @@ const I18N = {
       resiste: 'Resiste',
       etlamar: 'Et la mer',
     },
-    res_rows: [
-      ['2025–26', 'Diplomado Diseño Escénico', 'Universidad de Chile'],
-      ['2023–24', 'Diplomado Escultura en Cerámica', 'Finis Terrae'],
-      ['2003–07', 'Licenciatura en Artes', 'PUCV'],
-      ['2013', 'Fondo CORFO emprendedores', 'Punto Aguayo (diseño textil)'],
-    ],
   },
   en: {
     nav_hub: '← Paz Tobar', nav_index: 'Index', nav_works: 'Works', nav_about: 'About', nav_contact: 'Contact',
-    land_badge: 'Currently in production — Infancias desplazadas · 2026',
-    land_tagline: 'Visual artist working at the intersection of performance, scenography, and image. Based in Santiago.',
     land_cta: 'View works', land_cta_sub: '— 05 selected',
     land_index_label: 'Selected works — index',
     pf_works: 'Works',
@@ -611,9 +621,8 @@ const I18N = {
     pf_gallery: 'Gallery',
     gal_tabs: { galeria: 'Gallery', vestuario: 'Costume', proceso: 'Process', bitacora: 'Logbook', festivales: 'Festivals' },
     photo_by: 'Photo',
-    pf_next: 'Next work →',
+    visor_close: 'Close', visor_prev: 'Previous photo', visor_next: 'Next photo', visor_in: 'Zoom in', visor_out: 'Zoom out',
     pf_year: 'Year', pf_format: 'Format', pf_credits: 'Credits',
-    about_eyebrow: 'About — Paz Tobar Miranda',
     about_heading: 'I build\necosystems\nwhere matter\nand atmosphere\nconverse.',
     about_lede: 'My practice is a constant exploration of territory as an identity experience.',
     about_bio_1: 'Interdisciplinary artist from Valparaíso, Chile (1984). She moves fluidly between visual arts, set design, and performance, building ecosystems where matter and atmosphere dialogue and put identity and territory in tension.',
@@ -621,9 +630,8 @@ const I18N = {
     about_bio_3: 'Among her projects are "Sirena de Niebla" (videodance, 2025) and "Infancias Desplazadas" (performance, 2026), alongside her work in contemporary ceramics and textile design. BA in Arts (PUCV), with diplomas in Ceramic Sculpture and Set Design.',
     about_meta: 'Valparaíso, Chile · b. 1984 · Interdisciplinary artist',
     about_selected: 'Selected projects',
-    about_education: 'Education',
-    contact_lets: ["Let's", "work."],
-    contact_open: 'Open to commissions, residencies\nand collaborations — 2026',
+    contact_lets: 'Contact me',
+    contact_open: 'Open to commissions, residencies\nand collaborations',
     contact_get: 'Get in touch',
     contact_email: 'Email', contact_ig: 'Instagram', contact_loc: 'Location',
     contact_location: 'Santiago, Chile',
@@ -631,8 +639,6 @@ const I18N = {
     contact_name: 'Name', contact_email_label: 'Email', contact_msg: 'Message',
     contact_send: 'Send →',
     contact_sent: 'Message received — thank you.',
-    foot_nav: 'Navigation', foot_socials: 'Socials',
-    foot_desc_1: 'Visual artist · Performing arts', foot_desc_2: 'Santiago, Chile',
     // Works
     obras: {
       lona: {"formato": "Interdisciplinary project", "ficha": [], "desc": ["Lona azul (2026) is an interdisciplinary project centred on the study of one particular textile artefact: the blue plastic tarp.", "This spot of colour suggests and marks out shared and private spaces within a specific territory: south-central Chile. A recurring visual element in the everyday landscape, the tarp works as a membrane that shields bodies and objects from the weather, whether at a street market, in a storehouse, over a car or a boat.", "A paradox lives in its folds: it is a portable architecture of immediate care, but also the plastic trace of a global neglect. The project lifts this material out of its utilitarian logic and turns it into costume and stage device, exploring how its sound, its weight and its colour articulate a new physical and political relationship between body, care and landscape."], "creditos": [["Set design, production and direction", "Paz Tobar"], ["Performance", "Camila Villanueva"], ["Photography / video", "Marisa Niño / Nicolas Calderón"], ["Sound design", "Sandra Ulloa"], ["Head of costume workshop", "Maite Tobar"]]},
@@ -648,12 +654,6 @@ const I18N = {
       resiste: 'Resiste',
       etlamar: 'Et la mer',
     },
-    res_rows: [
-      ['2025–26', 'Diploma in Set Design', 'Universidad de Chile'],
-      ['2023–24', 'Diploma in Ceramic Sculpture', 'Finis Terrae'],
-      ['2003–07', 'BA in Arts', 'PUCV'],
-      ['2013', 'CORFO Entrepreneurs Fund', 'Punto Aguayo (textile design)'],
-    ],
   },
 };
 const LangContext = React.createContext({ lang:'es', t: I18N.es });
@@ -711,7 +711,7 @@ const GALERIAS = {
     bitacora: [[1125,2000],[1125,2000],[1106,1450],[1602,2000]],
   }),
   infancias: galerias('infancias', {
-    galeria: [[1800,2400],[2400,1600],[2400,1600],[2400,1600],[2400,1600],[1000,1350],[1640,900],[1080,1400],[1080,1400],[2400,1600],[2400,1600],[2400,1600],[2400,1600],[1000,1350],[2400,1800],[1800,2400]],
+    galeria: [[1800,2400],[1600,2400],[1600,2400],[1600,2400],[1600,2400],[1000,1350],[1640,900],[1080,1400],[1080,1400],[1600,2400],[1600,2400],[1600,2400],[1600,2400],[1000,1350],[2400,1800],[1800,2400]],
     proceso: [[1000,1350],[1500,2000],[2000,1333],[1080,1350]],
     bitacora: [[1640,700],[1640,700],[1640,700],[2000,871],[2000,833],[2000,847],[2000,1437],[1457,2000],[2000,1310],[1372,2000]],
   }),
@@ -919,7 +919,7 @@ const FOTOS_EN = {
   "Afiche “Resiste”, selección festivales": "“Resiste” poster, festival selections",
   "Photoframe “Et la mer”": "Still from “Et la mer”",
 };
-function PieFoto({ src, className = '' }) {
+function PieFoto({ src, className = '', sinCredito = false }) {
   const { lang, t } = useLang();
   const f = FOTOS[src];
   if (!f) return null;
@@ -927,7 +927,7 @@ function PieFoto({ src, className = '' }) {
   const texto = lang === 'en' ? (FOTOS_EN[desc] || desc) : desc;
   return (
     <div className={'pie-foto ' + className}>
-      {texto}{credito && <span>{texto ? ' · ' : ''}{t.photo_by}: {credito}</span>}
+      {texto}{credito && !sinCredito && <span>{texto ? ' · ' : ''}{t.photo_by}: {credito}</span>}
     </div>
   );
 }
@@ -964,20 +964,13 @@ function Landing({ setPage, motion }) {
             }} />
         ))}
         <div className="hero-overlay" />
-        <PieFoto src={slides[cur]} className="pie-foto--esquina" />
+        <PieFoto src={slides[cur]} className="pie-foto--esquina" sinCredito />
 
         <div className="hero-content">
           <div style={{ marginBottom: 40 }}>
-            <div className="pill" style={{ marginBottom: 28 }}>
-              <span className="dot" />
-              {t.land_badge}
-            </div>
             <h1 className="display" style={{ fontSize: 'clamp(72px, 16vw, 240px)', margin: 0, lineHeight: 0.87 }}>
               PAZ<br/>TOBAR
             </h1>
-            <p style={{ fontSize: 17, lineHeight: 1.5, color: 'var(--ink-dim)', margin: '28px 0 0', maxWidth: '44ch' }}>
-              {t.land_tagline}
-            </p>
           </div>
 
           <div className="hero-meta-bar">
@@ -1017,7 +1010,7 @@ function Landing({ setPage, motion }) {
         </div>
       </div>
 
-      <SiteFooter setPage={setPage} />
+      <SiteFooter />
     </div>
   );
 }
@@ -1043,7 +1036,7 @@ function Portfolio({ motion }) {
               className={`work-item ${w.id === activeId ? 'is-active' : ''}`}
               onClick={() => { setActiveId(w.id); window.scrollTo(0,0); }}
             >
-              <div className="work-num">{w.num} — {w.year}</div>
+              <div className="work-num">{w.year}</div>
               <div className="work-title">{t.titles[w.id]}</div>
               <div className="work-year">{t.obras[w.id].formato}</div>
             </div>
@@ -1059,6 +1052,7 @@ function Portfolio({ motion }) {
         {/* Case study */}
         <CaseStudy work={work} motion={motion} />
       </div>
+      <SiteFooter />
     </div>
   );
 }
@@ -1076,10 +1070,10 @@ function CaseStudy({ work, motion }) {
       <div className="case-hero">
         <div className="case-hero-img" style={{ backgroundImage: `url(${work.cover})` }} />
         <div className="case-hero-overlay" />
-        <PieFoto src={work.cover} className="pie-foto--esquina" />
+        <PieFoto src={work.cover} className="pie-foto--esquina" sinCredito />
         <div className="case-hero-text">
           <div className="eyebrow accent" style={{ marginBottom: 18 }}>
-            {work.num} — {work.year} — {kind}
+            {work.year} — {kind}
           </div>
           <h1 className="display" style={{ fontSize: 'clamp(48px, 9vw, 152px)', margin: 0 }}>
             {title.includes(' ') ? (
@@ -1122,13 +1116,6 @@ function CaseStudy({ work, motion }) {
 
       {/* Galería con pestañas (galería / proceso / bitácora / …) */}
       {GALERIAS[work.id] && <TabbedGallery key={work.id} sets={GALERIAS[work.id]} />}
-
-      <div className="case-next">
-        <div className="eyebrow mute">{t.pf_next}</div>
-        <div className="case-next-title">
-          {t.titles[WORKS[(WORKS.findIndex(w => w.id === work.id) + 1) % WORKS.length].id]}
-        </div>
-      </div>
     </div>
   );
 }
@@ -1137,24 +1124,193 @@ function TabbedGallery({ sets }) {
   const { t } = useLang();
   const tipos = Object.keys(sets);
   const [tipo, setTipo] = useState(tipos[0]);
+  const [abierta, setAbierta] = useState(null);
   return (
     <div className="case-gallery">
       <div className="gal-tabs" role="tablist">
         {tipos.map(k => (
           <button key={k} type="button" role="tab" aria-selected={k === tipo}
-            className={'gal-tab' + (k === tipo ? ' on' : '')} onClick={() => setTipo(k)}>
+            className={'gal-tab' + (k === tipo ? ' on' : '')} onClick={() => { setTipo(k); setAbierta(null); }}>
             {t.gal_tabs[k]}
           </button>
         ))}
       </div>
       <div className="gal-masonry" role="tabpanel">
-        {sets[tipo].map(({ src, w, h }) => (
-          <figure key={src}>
+        {sets[tipo].map(({ src, w, h }, i) => (
+          <figure key={src} role="button" tabIndex={0} onClick={() => setAbierta(i)}
+            onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setAbierta(i); } }}>
             <img src={src} width={w} height={h} loading="lazy" decoding="async" alt={(FOTOS[src] || [''])[0]} />
             <figcaption><PieFoto src={src} /></figcaption>
           </figure>
         ))}
       </div>
+      {abierta !== null && <Visor fotos={sets[tipo]} inicio={abierta} onClose={() => setAbierta(null)} />}
+    </div>
+  );
+}
+
+// Visor: foto ampliada con zoom (rueda, doble clic, pellizco, botones) y arrastre.
+// El pie con la descripción y el crédito va fuera de la foto, bajo su borde inferior izquierdo.
+const VISOR_MAX = 5;
+function Visor({ fotos, inicio, onClose }) {
+  const { t } = useLang();
+  const [i, setI] = useState(inicio);
+  const [zoom, setZoom] = useState(false);
+  const [caja, setCaja] = useState(null);
+  const areaRef = useRef(null), imgRef = useRef(null);
+  const est = useRef({ s: 1, tx: 0, ty: 0 });
+  const iRef = useRef(i); iRef.current = i;
+  const foto = fotos[i];
+  const ir = d => setI(k => (k + d + fotos.length) % fotos.length);
+  const cerrar = () => history.back();
+
+  const medidas = () => {
+    const a = areaRef.current, im = imgRef.current, f = fotos[iRef.current];
+    const cw = a.clientWidth, ch = a.clientHeight;
+    const nw = (im && im.naturalWidth) || f.w, nh = (im && im.naturalHeight) || f.h;
+    const k = Math.min(cw / nw, ch / nh);
+    return { cw, ch, dw: nw * k, dh: nh * k };
+  };
+  const aplicar = (animar) => {
+    if (!areaRef.current || !imgRef.current) return;
+    const { cw, ch, dw, dh } = medidas(), st = est.current;
+    // Centrada si cabe; sin bordes vacíos si es más grande que el área
+    const eje = (v, c, d) => (st.s * d <= c) ? (c - st.s * c) / 2
+      : Math.min(-st.s * (c - d) / 2, Math.max(c - st.s * (c + d) / 2, v));
+    st.tx = eje(st.tx, cw, dw); st.ty = eje(st.ty, ch, dh);
+    const im = imgRef.current;
+    im.style.transition = animar ? 'transform .25s ease' : 'none';
+    im.style.transform = `translate(${st.tx}px, ${st.ty}px) scale(${st.s})`;
+    setZoom(st.s > 1.001);
+    setCaja({ x: (cw - dw) / 2, y: (ch - dh) / 2, w: dw, h: dh });
+  };
+  const zoomEn = (s2, px, py, animar) => {
+    const st = est.current;
+    s2 = Math.min(VISOR_MAX, Math.max(1, s2));
+    st.tx = px - (px - st.tx) * (s2 / st.s);
+    st.ty = py - (py - st.ty) * (s2 / st.s);
+    st.s = s2;
+    aplicar(animar);
+  };
+  const zoomCentro = f => { const a = areaRef.current; zoomEn(est.current.s * f, a.clientWidth / 2, a.clientHeight / 2, true); };
+
+  // Se abre como una página: el botón Atrás del navegador la cierra
+  useEffect(() => {
+    history.pushState({ visor: true }, '');
+    const pop = () => onClose();
+    addEventListener('popstate', pop);
+    document.body.classList.add('visor-abierto');
+    return () => { removeEventListener('popstate', pop); document.body.classList.remove('visor-abierto'); };
+  }, []);
+
+  useEffect(() => { est.current = { s: 1, tx: 0, ty: 0 }; aplicar(false); }, [i]);
+
+  useEffect(() => {
+    const onKey = e => {
+      if (e.key === 'Escape') cerrar();
+      else if (e.key === 'ArrowLeft') ir(-1);
+      else if (e.key === 'ArrowRight') ir(1);
+      else if (e.key === '+' || e.key === '=') zoomCentro(1.6);
+      else if (e.key === '-') zoomCentro(1 / 1.6);
+      else if (e.key === '0') { est.current.s = 1; aplicar(true); }
+    };
+    const onResize = () => aplicar(false);
+    addEventListener('keydown', onKey);
+    addEventListener('resize', onResize);
+    return () => { removeEventListener('keydown', onKey); removeEventListener('resize', onResize); };
+  }, []);
+
+  // Rueda / trackpad, arrastre, pellizco, doble clic o doble toque y deslizar para cambiar de foto
+  useEffect(() => {
+    const a = areaRef.current;
+    const punto = e => { const r = a.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+    const onWheel = e => {
+      e.preventDefault();
+      zoomEn(est.current.s * Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0015)), ...punto(e), false);
+    };
+    const ps = new Map();
+    let g = null, ultimo = 0;
+    const iniciar = () => {
+      const v = [...ps.values()], st = est.current;
+      if (v.length === 1) g = { tipo: 'uno', x0: v[0].x, y0: v[0].y, tx0: st.tx, ty0: st.ty, movido: false };
+      else if (v.length === 2) {
+        const [p, q] = v, r = a.getBoundingClientRect();
+        g = { tipo: 'pinza', d0: Math.hypot(p.x - q.x, p.y - q.y) || 1, s0: st.s, tx0: st.tx, ty0: st.ty,
+              cx0: (p.x + q.x) / 2 - r.left, cy0: (p.y + q.y) / 2 - r.top };
+      }
+    };
+    const down = e => { a.setPointerCapture(e.pointerId); ps.set(e.pointerId, { x: e.clientX, y: e.clientY }); iniciar(); };
+    const move = e => {
+      if (!ps.has(e.pointerId) || !g) return;
+      ps.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      const st = est.current;
+      if (g.tipo === 'uno') {
+        const dx = e.clientX - g.x0, dy = e.clientY - g.y0;
+        if (Math.hypot(dx, dy) > 6) g.movido = true;
+        if (st.s > 1.001 && g.movido) { st.tx = g.tx0 + dx; st.ty = g.ty0 + dy; a.classList.add('arrastrando'); aplicar(false); }
+      } else if (g.tipo === 'pinza' && ps.size === 2) {
+        const [p, q] = [...ps.values()], r = a.getBoundingClientRect();
+        const s2 = Math.min(VISOR_MAX, Math.max(1, g.s0 * Math.hypot(p.x - q.x, p.y - q.y) / g.d0));
+        const cx = (p.x + q.x) / 2 - r.left, cy = (p.y + q.y) / 2 - r.top;
+        st.tx = cx - (g.cx0 - g.tx0) * (s2 / g.s0);
+        st.ty = cy - (g.cy0 - g.ty0) * (s2 / g.s0);
+        st.s = s2;
+        aplicar(false);
+      }
+    };
+    const up = e => {
+      if (!ps.has(e.pointerId)) return;
+      ps.delete(e.pointerId);
+      a.classList.remove('arrastrando');
+      if (g && g.tipo === 'uno' && ps.size === 0) {
+        const dx = e.clientX - g.x0;
+        if (!g.movido) {
+          const ahora = Date.now();
+          if (ahora - ultimo < 320) { ultimo = 0; zoomEn(est.current.s > 1.001 ? 1 : 2.5, ...punto(e), true); }
+          else ultimo = ahora;
+        } else if (est.current.s <= 1.001 && Math.abs(dx) > 60) ir(dx < 0 ? 1 : -1);
+      }
+      g = null;
+      if (ps.size) iniciar();
+    };
+    a.addEventListener('wheel', onWheel, { passive: false });
+    a.addEventListener('pointerdown', down);
+    a.addEventListener('pointermove', move);
+    a.addEventListener('pointerup', up);
+    a.addEventListener('pointercancel', up);
+    return () => {
+      a.removeEventListener('wheel', onWheel);
+      a.removeEventListener('pointerdown', down);
+      a.removeEventListener('pointermove', move);
+      a.removeEventListener('pointerup', up);
+      a.removeEventListener('pointercancel', up);
+    };
+  }, []);
+
+  // Precarga la siguiente
+  useEffect(() => { new Image().src = fotos[(i + 1) % fotos.length].src; }, [i]);
+
+  const Icono = ({ d }) => <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d={d} fill="none" stroke="currentColor" strokeWidth="1.5"/></svg>;
+  return (
+    <div className={'visor' + (zoom ? ' con-zoom' : '')} role="dialog" aria-modal="true" aria-label={(FOTOS[foto.src] || [''])[0]}>
+      <div className="visor-contador mono">{String(i + 1).padStart(2, '0')} / {String(fotos.length).padStart(2, '0')}</div>
+      <div className="visor-escena">
+        <div className="visor-area" ref={areaRef}>
+          <img ref={imgRef} src={foto.src} alt={(FOTOS[foto.src] || [''])[0]} draggable="false" onLoad={() => aplicar(false)} />
+        </div>
+        {caja && (
+          <div className="visor-pie" style={{ left: caja.x, top: caja.y + caja.h, width: caja.w }}>
+            <PieFoto src={foto.src} />
+          </div>
+        )}
+      </div>
+      <button type="button" className="visor-btn visor-menos" aria-label={t.visor_out} title={t.visor_out} disabled={!zoom} onClick={() => zoomCentro(1 / 1.6)}><Icono d="M3 8h10" /></button>
+      <button type="button" className="visor-btn visor-mas" aria-label={t.visor_in} title={t.visor_in} onClick={() => zoomCentro(1.6)}><Icono d="M3 8h10M8 3v10" /></button>
+      <button type="button" className="visor-btn visor-cerrar" aria-label={t.visor_close} title={t.visor_close} onClick={cerrar} autoFocus><Icono d="M3 3l10 10M13 3 3 13" /></button>
+      {fotos.length > 1 && <>
+        <button type="button" className="visor-btn visor-ant" aria-label={t.visor_prev} onClick={() => ir(-1)}><Icono d="M10.5 3 5.5 8l5 5" /></button>
+        <button type="button" className="visor-btn visor-sig" aria-label={t.visor_next} onClick={() => ir(1)}><Icono d="m5.5 3 5 5-5 5" /></button>
+      </>}
     </div>
   );
 }
@@ -1163,10 +1319,9 @@ function TabbedGallery({ sets }) {
 function About({ setPage }) {
   const { t } = useLang();
   return (
-    <div style={{ paddingTop: 80 }}>
+    <div style={{ paddingTop: 'var(--nav-h)' }}>
       {/* Statement */}
       <div className="about-statement">
-        <div className="eyebrow mute" style={{ marginBottom: 24 }}>{t.about_eyebrow}</div>
         <h1 className="display" style={{ fontSize: 'clamp(46px, 10vw, 148px)', margin: 0, maxWidth: '18ch' }}>
           {t.about_heading.split('\n').map((line, i, arr) => (
             <React.Fragment key={i}>{line}{i < arr.length - 1 && <br/>}</React.Fragment>
@@ -1210,17 +1365,9 @@ function About({ setPage }) {
           </div>
         ))}
 
-        <div className="eyebrow mute" style={{ padding: '52px 0 24px' }}>{t.about_education}</div>
-        {t.res_rows.map(([y, label, venue]) => (
-          <div key={label} className="resume-row">
-            <span className="mono" style={{ fontSize: 11, color: 'var(--ink-dim)' }}>{y}</span>
-            <span style={{ fontSize: 18, letterSpacing: '-0.01em' }}>{label}</span>
-            <span className="mono" style={{ fontSize: 11, color: 'var(--ink-mute)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{venue}</span>
-          </div>
-        ))}
       </div>
 
-      <SiteFooter setPage={setPage} />
+      <SiteFooter />
     </div>
   );
 }
@@ -1252,7 +1399,7 @@ function Contact() {
   };
 
   return (
-    <div style={{ paddingTop: 80 }}>
+    <div style={{ paddingTop: 'var(--nav-h)' }}>
       <div className="contact-grid">
         <div className="contact-img"
           style={{ backgroundImage: `url(${IMGS.sirena[2]})` }}>
@@ -1260,7 +1407,7 @@ function Contact() {
           <PieFoto src={IMGS.sirena[2]} className="pie-foto--esquina" />
           <div className="contact-img-text">
             <div className="display contact-lets">
-              {t.contact_lets[0]}<br/>{t.contact_lets[1]}
+              {t.contact_lets}
             </div>
             <div className="mono" style={{ fontSize: 10, color: 'var(--ink-dim)', letterSpacing: '0.22em', textTransform: 'uppercase', marginTop: 20, whiteSpace: 'pre-line' }}>
               {t.contact_open}
@@ -1314,43 +1461,21 @@ function Contact() {
           )}
         </div>
       </div>
+      <SiteFooter />
     </div>
   );
 }
 
 // ── Footer ────────────────────────────────────────────────────────────────────
-function SiteFooter({ setPage }) {
-  const { t } = useLang();
+function SiteFooter() {
   return (
-    <footer className="footer">
-      <div>
-        <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.01em', marginBottom: 16 }}>PAZ TOBAR</div>
-        <div className="mono" style={{ fontSize: 10, color: 'var(--ink-mute)', letterSpacing: '0.18em', lineHeight: 2 }}>
-          {t.foot_desc_1}<br/>{t.foot_desc_2}
-        </div>
-      </div>
-      <div>
-        <div className="eyebrow mute" style={{ marginBottom: 16 }}>{t.foot_nav}</div>
-        {[[t.nav_works, 'portfolio'],[t.nav_about, 'about'],[t.nav_contact, 'contact']].map(([l,id]) => (
-          <div key={id} style={{ paddingBottom: 8 }}>
-            <a href="#" onClick={e => { e.preventDefault(); setPage(id); window.scrollTo(0,0); }}
-               style={{ fontSize: 15, color: 'var(--ink-dim)', textDecoration: 'none' }}>{l}</a>
-          </div>
-        ))}
-      </div>
-      <div>
-        <div className="eyebrow mute" style={{ marginBottom: 16 }}>{t.foot_socials}</div>
-        <div style={{ paddingBottom: 8 }}>
-          <a href="https://instagram.com/paztobarm" style={{ fontSize: 15, color: 'var(--ink-dim)', textDecoration: 'none' }}>Instagram ↗</a>
-        </div>
-        <div>
-          <a href="mailto:ptobarmiranda@gmail.com" style={{ fontSize: 15, color: 'var(--ink-dim)', textDecoration: 'none' }}>ptobarmiranda@gmail.com</a>
-        </div>
-      </div>
-      <div className="footer-bottom">
-        <span>© Paz Tobar</span>
-        <span>{t.foot_desc_2}</span>
-      </div>
+    <footer className="pie">
+      <span>© Paz Tobar</span>
+      <nav aria-label="Otros sitios">
+        <a href="../cuerpos-de-paz/">Cuerpos de Paz</a>
+        <a href="../maquillaje/">Maquillaje</a>
+        <a href="../">← Paz Tobar</a>
+      </nav>
     </footer>
   );
 }
