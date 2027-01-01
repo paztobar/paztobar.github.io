@@ -16,53 +16,6 @@
 :root { --logo-h:clamp(64px, 9vw, 140px); --nav-h:calc(var(--logo-h) + 48px); }
 body { overflow-x: hidden; }
 
-/* --- Landing --- */
-.hero-wrap { position:relative; height:100vh; overflow:hidden; }
-.hero-bg {
-  position:absolute; inset:0;
-  background-size:cover; background-position:center;
-  transition: opacity 1.6s ease-in-out;
-  filter: grayscale(0.25) contrast(1.05);
-}
-.hero-overlay {
-  position:absolute; inset:0;
-  background: linear-gradient(180deg,
-    rgba(10,9,8,0.28) 0%,
-    rgba(10,9,8,0.08) 35%,
-    rgba(10,9,8,0.72) 80%,
-    rgba(10,9,8,0.95) 100%
-  );
-}
-.hero-content {
-  position:absolute; inset:0;
-  display:flex; flex-direction:column; justify-content:flex-end;
-  padding:0 48px 56px;
-  z-index:2;
-}
-.hero-meta-bar {
-  display:flex; justify-content:space-between; align-items:flex-end;
-}
-.pill {
-  display:inline-flex; align-items:center; gap:8px;
-  padding:7px 14px;
-  border:1px solid rgba(244,241,234,0.25);
-  backdrop-filter:blur(6px);
-  font-size:13px; letter-spacing:0;
-  color:var(--ink-dim);
-}
-.pill .dot { width:6px; height:6px; border-radius:3px; background:var(--accent); animation: pulse 3s ease-in-out infinite; }
-@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.4} }
-
-/* Slide dots */
-.slide-dots { display:flex; gap:8px; }
-.slide-dot {
-  width:22px; height:2px;
-  background:rgba(244,241,234,0.28);
-  border:none; padding:0; cursor:pointer;
-  transition:background 300ms, width 300ms;
-}
-.slide-dot.is-active { background:var(--accent); width:38px; }
-
 
 /* --- Nav --- */
 .site-nav {
@@ -93,13 +46,14 @@ body { overflow-x: hidden; }
 .site-nav .brand { display:flex; align-items:center; }
 .site-nav .brand-logo { position:relative; display:block; }
 .site-nav .brand-logo img { display:block; height:var(--logo-h); width:auto; }
+
 /* Color al pasar el mouse o al tocar: el mismo logo ya coloreado, encima (se carga como imagen normal,
  * así funciona también al abrir los archivos directamente). */
 .site-nav .brand-logo::after { content:''; position:absolute; inset:0; pointer-events:none; background:url(../img/logo-pazzz-arena.svg) center / contain no-repeat; opacity:0; transition:opacity .2s; }
 .site-nav .brand-logo img { transition:opacity .2s; }
 .site-nav .brand-logo:hover::after, .site-nav .brand-logo:focus-visible::after, .site-nav .brand-logo:active::after { opacity:1; }
 .site-nav .brand-logo:hover img, .site-nav .brand-logo:focus-visible img, .site-nav .brand-logo:active img { opacity:0; }
-.site-nav ul { list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:24px; }
+.site-nav .nav-links { list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:24px; }
 .site-nav a, .site-nav .brand a { white-space:nowrap; }
 .site-nav a {
   font-size:14px; letter-spacing:0;
@@ -114,50 +68,54 @@ body { overflow-x: hidden; }
 }
 .site-nav a:hover, .site-nav a:focus-visible { color:var(--accent); }
 
+/* Obras: botón con menú desplegable */
+.nav-obras { position:relative; }
+.nav-drop-btn {
+  display:inline-flex; align-items:center; gap:7px;
+  background:none; border:none; padding:0; cursor:pointer;
+  font:inherit; font-size:14px; letter-spacing:0; color:var(--ink-dim);
+  position:relative; transition:color 200ms;
+}
+.nav-drop-btn.is-active { color:var(--ink); }
+.nav-drop-btn.is-active::after {
+  content:''; position:absolute; bottom:-5px; left:0; right:0;
+  height:1px; background:var(--accent);
+}
+.nav-drop-btn:hover, .nav-drop-btn:focus-visible { color:var(--accent); }
+.nav-caret {
+  width:6px; height:6px; margin-top:-3px;
+  border-right:1.5px solid currentColor; border-bottom:1.5px solid currentColor;
+  transform:rotate(45deg); transition:transform 200ms, margin 200ms;
+}
+.nav-obras.is-open .nav-caret { transform:rotate(-135deg); margin-top:3px; }
+.nav-drop {
+  display:none; position:absolute; top:calc(100% + 16px); left:-18px; z-index:5;
+  list-style:none; margin:0; padding:8px 0; min-width:280px;
+  background:rgba(10,9,8,0.96); border:1px solid var(--line);
+  backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px);
+  flex-direction:column;
+}
+.nav-obras.is-open .nav-drop { display:flex; }
+.site-nav .nav-drop a {
+  display:flex; justify-content:space-between; align-items:baseline; gap:28px;
+  padding:10px 18px; font-size:15px;
+}
+.site-nav .nav-drop li:first-child a { border-bottom:1px solid var(--line); margin-bottom:6px; padding-bottom:14px; }
+.site-nav .nav-drop a.is-current { color:var(--ink); }
+.site-nav .nav-drop a:hover, .site-nav .nav-drop a:focus-visible { color:var(--accent); background:var(--bg-2); }
+.nav-drop-year { font-size:12px; color:var(--ink-mute); font-variant-numeric:tabular-nums; }
+
+/* Índice de obras */
+.obras-title { font-size:clamp(46px, 8vw, 120px); margin:0 0 40px; }
+a.cover-item { display:block; }
+.cover-item:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.cover-item .cover-title { transition:background 200ms, color 200ms; }
+/* Se resalta solo el botón del título (no al pasar sobre la foto); toda la foto sigue siendo el link */
+.cover-item .cover-title:hover, .cover-item .cover-title:active, .cover-item:focus-visible .cover-title { background:var(--accent); color:#0a0908; }
+
 /* --- Page transitions --- */
 .page-view { opacity:0; transition:opacity 500ms ease; }
 .page-view.is-shown { opacity:1; }
-
-/* --- Portfolio --- */
-.pf-grid {
-  display:grid; grid-template-columns:260px 1fr;
-  min-height:calc(100vh - 0px);
-}
-.pf-sidebar {
-  position:sticky; top:0; height:100vh;
-  overflow-y:auto; overflow-x:hidden;
-  border-right:1px solid var(--line);
-  padding:0;
-  background:var(--bg);
-  scrollbar-width:none;
-}
-.pf-sidebar::-webkit-scrollbar { display:none; }
-.pf-sidebar-head {
-  padding:calc(var(--nav-h) + 16px) 28px 24px;
-  border-bottom:1px solid var(--line);
-}
-.work-item {
-  padding:20px 28px;
-  border-bottom:1px solid var(--line);
-  cursor:pointer;
-  transition:background 200ms;
-  position:relative;
-}
-.work-item:hover { background:var(--bg-2); }
-.work-item.is-active { background:var(--bg-2); }
-.work-item.is-active::before {
-  content:''; position:absolute; left:0; top:0; bottom:0;
-  width:2px; background:var(--accent);
-}
-.work-num {
-  font-size:12px; color:var(--ink-mute);
-  letter-spacing:0;
-  margin-bottom:6px;
-}
-.work-title { font-size:16px; letter-spacing:-0.01em; line-height:1.2; }
-.work-year {
-  font-size:13px; color:var(--ink-mute); margin-top:5px;
-}
 
 .case-study { padding-bottom:80px; }
 .case-hero {
@@ -167,15 +125,12 @@ body { overflow-x: hidden; }
 .case-hero-img {
   position:absolute; inset:0;
   background-size:cover; background-position:center;
-  filter:grayscale(0.15) contrast(1.05);
 }
-.case-hero-overlay {
-  position:absolute; inset:0;
-  background:linear-gradient(180deg, rgba(10,9,8,0.1) 0%, rgba(10,9,8,0.8) 100%);
-}
+/* La foto se ve tal cual, sin oscurecer; el título lleva solo una sombra tenue en las letras */
 .case-hero-text {
-  position:absolute; bottom:0; left:0; right:0;
+  position:absolute; bottom:0; left:0; max-width:100%;
   padding:56px 56px 48px;
+  text-shadow:0 1px 18px rgba(10,9,8,0.35);
 }
 .case-meta-grid {
   display:grid; grid-template-columns:repeat(var(--cols, 4),1fr);
@@ -221,10 +176,10 @@ body { overflow-x: hidden; }
   cursor:pointer; overflow:hidden;
 }
 .cover-title {
-  position:absolute; left:16px; bottom:16px;
+  position:absolute; left:16px; top:16px;
   background:#000; color:var(--ink);
-  padding:8px 12px;
-  font-size:13px; letter-spacing:0;
+  padding:10px 14px;
+  font-size:18px; letter-spacing:-0.01em; line-height:1.2;
 }
 
 /* --- About --- */
@@ -418,7 +373,6 @@ body.visor-abierto { overflow:hidden; }
 
 /* --- Tablet --- */
 @media (max-width: 1024px) {
-  .pf-grid { grid-template-columns:220px 1fr; }
   .case-meta-grid { grid-template-columns:repeat(2,1fr); }
   .case-meta-cell:nth-child(2) { border-right:none; }
   .case-meta-cell:nth-child(-n+2) { border-bottom:1px solid var(--line); }
@@ -436,16 +390,26 @@ body.visor-abierto { overflow:hidden; }
     padding:8px 12px; cursor:pointer;
     font-size:13px; letter-spacing:0;
   }
-  .site-nav ul {
+  .site-nav .nav-links {
     display:none; position:fixed; inset:0; z-index:1;
     flex-direction:column; justify-content:center; gap:28px;
     padding:96px 24px 40px; background:var(--bg);
   }
-  .site-nav.is-open ul { display:flex; }
+  .site-nav.is-open .nav-links { display:flex; }
   .site-nav.is-open { backdrop-filter:none; -webkit-backdrop-filter:none; }
   .site-nav .brand { position:relative; z-index:2; font-size:18px; letter-spacing:-0.02em; }
   .site-nav .brand-sep { margin:0 0.4em; }
-  .site-nav ul a { font-size:22px; letter-spacing:-0.01em; }
+  .site-nav .nav-links > li > a, .site-nav .nav-drop-btn { font-size:22px; letter-spacing:-0.01em; }
+  .site-nav .nav-links { overflow-y:auto; justify-content:safe center; }
+  .nav-obras { display:flex; flex-direction:column; align-items:center; }
+  .nav-drop {
+    position:static; min-width:0; margin-top:14px; padding:0;
+    background:none; border:none; backdrop-filter:none; -webkit-backdrop-filter:none;
+    align-items:center;
+  }
+  .site-nav .nav-drop a { justify-content:center; gap:10px; padding:7px 12px; font-size:17px; }
+  .site-nav .nav-drop li:first-child a { border-bottom:none; margin-bottom:0; padding-bottom:7px; }
+  .site-nav .nav-drop a:hover { background:none; }
   .site-nav .nav-lang { margin-left:0 !important; margin-top:20px; }
   .site-nav .nav-lang button { font-size:12px !important; }
   body.nav-locked { overflow:hidden; }
@@ -455,26 +419,8 @@ body.visor-abierto { overflow:hidden; }
 @media (max-width: 760px) {
   .site-nav, .site-nav.scrolled { padding:16px 20px; }
 
-  /* Portada */
-  .hero-content { padding:0 20px 32px; }
-  .hero-meta-bar { gap:16px; }
-  .hero-meta-bar .btn { padding:12px 16px; font-size:13px; white-space:nowrap; }
-  .hero-meta-bar .btn span { display:none; }
-  .pill { font-size:12px; letter-spacing:0; }
   .land-index { padding:56px 20px 32px; }
   .cover-item { width:100%; }
-
-  /* Obras: la barra lateral pasa a una fila deslizable */
-  .pf-grid { display:block; }
-  .pf-sidebar {
-    position:static; height:auto; border-right:none; border-bottom:1px solid var(--line);
-    display:flex; overflow-x:auto; overflow-y:hidden; padding-top:calc(var(--logo-h) + 32px);
-    -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity;
-  }
-  .pf-sidebar-head, .pf-sidebar > div:last-child { display:none; }
-  .work-item { flex:0 0 auto; min-width:150px; padding:14px 18px; border-bottom:none; border-right:1px solid var(--line); scroll-snap-align:start; }
-  .work-item.is-active::before { top:auto; right:0; width:auto; height:2px; }
-  .work-title { font-size:15px; white-space:nowrap; }
 
   .case-hero { height:68vh; }
   .case-hero-text { padding:24px 20px 28px; }
@@ -533,11 +479,8 @@ const TWEAKS_DEFAULTS = /*EDITMODE-BEGIN*/{
 const I18N = {
   es: {
     // Nav
-    nav_hub: '← Paz Tobar', nav_index: 'Inicio', nav_works: 'Obras', nav_about: 'Biografía', nav_contact: 'Contacto',
+    nav_works: 'Obras', nav_all_works: 'Todas las obras', nav_about: 'Biografía', nav_contact: 'Contacto',
     // Landing
-    land_cta: 'Ver obras',
-    land_cta_sub: '— 05 seleccionadas',
-    land_index_label: 'Obras seleccionadas — índice',
     // Portfolio
     pf_works: 'Obras',
     pf_about_work: 'Sobre la obra',
@@ -583,9 +526,7 @@ const I18N = {
     },
   },
   en: {
-    nav_hub: '← Paz Tobar', nav_index: 'Index', nav_works: 'Works', nav_about: 'About', nav_contact: 'Contact',
-    land_cta: 'View works', land_cta_sub: '— 05 selected',
-    land_index_label: 'Selected works — index',
+    nav_works: 'Works', nav_all_works: 'All works', nav_about: 'About', nav_contact: 'Contact',
     pf_works: 'Works',
     pf_about_work: 'About the work',
     pf_research: 'Research material / process',
@@ -707,11 +648,23 @@ const WORKS = [
   { id:'infancias',   num:'02', year:'2026', cover: '../images/obras/infancias/portada/portada02.webp' },
   { id:'sirena',      num:'03', year:'2025', cover: '../images/obras/sirena/portada/portada.webp' },
   { id:'resiste',     num:'04', year:'2023', cover: '../images/obras/resiste/portada/portadaresiste01.webp' },
-  { id:'etlamar',     num:'05', year:'2021', cover: '../images/obras/et-la-mer/portada/portadaetlamer01.webp' },
+  { id:'etlamar',     num:'05', year:'2021', cover: '../images/obras/et-la-mer/portada/portadaetlamer01.webp', tituloUnaLinea: true },
 ];
 
+// ── Rutas (en la URL: #obras, #obra/<id>, #biografia, #contacto) ─────────────
+function leerRuta() {
+  const h = decodeURIComponent(location.hash.replace(/^#\/?/, ''));
+  if (h.startsWith('obra/')) {
+    const id = h.slice(5);
+    if (WORKS.some(w => w.id === id)) return { page: 'obra', id };
+  }
+  if (h === 'biografia') return { page: 'about' };
+  if (h === 'contacto') return { page: 'contact' };
+  return { page: 'obras' };
+}
+
 // ── Nav ──────────────────────────────────────────────────────────────────────
-function Nav({ page, setPage, tweaks, setTweaks }) {
+function Nav({ ruta, tweaks, setTweaks }) {
   const { lang, t } = useLang();
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
@@ -719,28 +672,51 @@ function Nav({ page, setPage, tweaks, setTweaks }) {
     window.addEventListener('scroll', h, { passive: true });
     return () => window.removeEventListener('scroll', h);
   }, []);
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(false);          // menú a pantalla completa (pantallas angostas)
+  const [dropOpen, setDropOpen] = useState(false);  // desplegable de obras
+  const dropRef = useRef(null);
   useEffect(() => { document.body.classList.toggle('nav-locked', open); }, [open]);
-  const links = [['landing', t.nav_index],['portfolio', t.nav_works],['about', t.nav_about],['contact', t.nav_contact]];
+  // Al cambiar de página se cierran los menús
+  useEffect(() => { setOpen(false); setDropOpen(false); }, [ruta.page, ruta.id]);
+  // El desplegable se cierra al hacer clic fuera o con Escape
+  useEffect(() => {
+    if (!dropOpen) return;
+    const fuera = e => { if (dropRef.current && !dropRef.current.contains(e.target)) setDropOpen(false); };
+    const esc = e => { if (e.key === 'Escape') setDropOpen(false); };
+    document.addEventListener('click', fuera);
+    document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('click', fuera); document.removeEventListener('keydown', esc); };
+  }, [dropOpen]);
+  const enObras = ruta.page === 'obras' || ruta.page === 'obra';
   return (
     <nav className={`site-nav ${scrolled ? 'scrolled' : ''} ${open ? 'is-open' : ''}`}>
       <div className="brand">
         <a className="brand-logo" href="../"><img src="../img/logo-pazzz-blanco.svg" alt="Paz Tobar" width="348" height="215" /></a>
         <span className="brand-sep" aria-hidden="true">&gt;</span>
-        <a href="./" onClick={e => { e.preventDefault(); setOpen(false); setPage('landing'); window.scrollTo(0,0); }}>Diseño escénico</a>
+        <a href="#obras">Diseño escénico</a>
       </div>
       <button className="nav-toggle" aria-expanded={open} onClick={() => setOpen(!open)}>
         {open ? (lang === 'es' ? 'Cerrar' : 'Close') : (lang === 'es' ? 'Menú' : 'Menu')}
       </button>
-      <ul>
-        {links.map(([id, label]) => (
-          <li key={id}>
-            <a href="#" className={page === id ? 'is-active' : ''}
-               onClick={e => { e.preventDefault(); setOpen(false); setPage(id); window.scrollTo(0,0); }}>
-              {label}
-            </a>
-          </li>
-        ))}
+      <ul className="nav-links">
+        <li ref={dropRef} className={`nav-obras ${dropOpen ? 'is-open' : ''}`}>
+          <button type="button" className={`nav-drop-btn ${enObras ? 'is-active' : ''}`}
+            aria-expanded={dropOpen} aria-controls="nav-drop" onClick={() => setDropOpen(!dropOpen)}>
+            {t.nav_works}<span className="nav-caret" aria-hidden="true" />
+          </button>
+          <ul id="nav-drop" className="nav-drop">
+            <li><a href="#obras" className={ruta.page === 'obras' ? 'is-current' : ''}>{t.nav_all_works}</a></li>
+            {WORKS.map(w => (
+              <li key={w.id}>
+                <a href={`#obra/${w.id}`} className={ruta.id === w.id ? 'is-current' : ''}>
+                  <span>{t.titles[w.id]}</span><span className="nav-drop-year">{w.year}</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </li>
+        <li><a href="#biografia" className={ruta.page === 'about' ? 'is-active' : ''}>{t.nav_about}</a></li>
+        <li><a href="#contacto" className={ruta.page === 'contact' ? 'is-active' : ''}>{t.nav_contact}</a></li>
         <li className="nav-lang" style={{ marginLeft: 'auto', display: 'flex', gap: 12 }}>
           <button onClick={() => setTweaks({ ...tweaks, lang: 'es' })}
             style={{ background: 'none', border: 'none', color: lang === 'es' ? 'var(--ink)' : 'var(--ink-dim)', cursor: 'pointer', fontSize: 13, letterSpacing: 0, textTransform: 'none', fontFamily: 'inherit', transition: 'color 200ms' }}>
@@ -905,116 +881,39 @@ function PieFoto({ src, className = '', sinCredito = false }) {
   );
 }
 
-// ── Landing ──────────────────────────────────────────────────────────────────
-function Landing({ setPage, motion }) {
+// ── Obras: índice con la portada de cada obra ───────────────────────────────
+function ObrasIndex() {
   const { t } = useLang();
-  const slides = IMGS.sirena;
-  const [cur, setCur] = useState(0);
-
-  useEffect(() => {
-    if (!motion) return;
-    const iv = setInterval(() => setCur(c => (c + 1) % slides.length), 7000);
-    return () => clearInterval(iv);
-  }, [motion]);
-
   return (
-    <div>
-      {/* Hero */}
-      <div className="hero-wrap">
-        {slides.map((src, i) => (
-          <div key={i} className="hero-bg"
-            style={{
-              backgroundImage: `url(${src})`,
-              opacity: i === cur ? 1 : 0,
-              transition: motion ? 'opacity 1.6s ease-in-out' : 'none',
-            }} />
-        ))}
-        <div className="hero-overlay" />
-
-        <div className="hero-content">
-          <div style={{ marginBottom: 40 }}>
-            <h1 className="display" style={{ fontSize: 'clamp(72px, 16vw, 240px)', margin: 0, lineHeight: 0.87 }}>
-              Paz<br/>Tobar
-            </h1>
-          </div>
-
-          <div className="hero-meta-bar">
-            <button className="btn" onClick={() => { setPage('portfolio'); window.scrollTo(0,0); }}
-              style={{ marginTop: 0 }}>
-              {t.land_cta} <span style={{ opacity:0.5 }}>{t.land_cta_sub}</span>
-            </button>
-            <div className="slide-dots">
-              {slides.map((_, i) => (
-                <button key={i} className={`slide-dot ${i === cur ? 'is-active' : ''}`}
-                  onClick={() => setCur(i)} />
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Works index list below hero */}
+    <div style={{ paddingTop: 'var(--nav-h)' }}>
       <div className="land-index">
-        <div className="eyebrow mute" style={{ marginBottom: 32 }}>{t.land_index_label}</div>
+        <h1 className="display obras-title">{t.pf_works}</h1>
         <div className="cover-list">
           {WORKS.map(w => (
-            <div key={w.id} className="cover-item"
-              style={{ backgroundImage: `url(${w.cover})` }}
-              onClick={() => { localStorage.setItem('pt.work', w.id); setPage('portfolio'); window.scrollTo(0,0); }}
-            >
+            <a key={w.id} className="cover-item" href={`#obra/${w.id}`}
+              style={{ backgroundImage: `url(${w.cover})` }}>
               <span className="cover-title">{t.titles[w.id]}</span>
-            </div>
+            </a>
           ))}
         </div>
       </div>
-
       <SiteFooter />
     </div>
   );
 }
 
-// ── Portfolio ─────────────────────────────────────────────────────────────────
-function Portfolio({ motion }) {
-  const { t } = useLang();
-  const [activeId, setActiveId] = useState(() => localStorage.getItem('pt.work') || 'sirena');
-  useEffect(() => { localStorage.setItem('pt.work', activeId); }, [activeId]);
-  const work = WORKS.find(w => w.id === activeId) || WORKS[1];
-
+// ── Obra: detalle y fotos de una obra ───────────────────────────────────────
+function Obra({ id }) {
+  const work = WORKS.find(w => w.id === id) || WORKS[0];
   return (
-    <div style={{ paddingTop: 0 }}>
-      <div className="pf-grid">
-        {/* Sidebar */}
-        <aside className="pf-sidebar">
-          <div className="pf-sidebar-head">
-            <div style={{ fontSize: 28, fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1 }}>{t.pf_works}</div>
-          </div>
-          {WORKS.map(w => (
-            <div key={w.id}
-              className={`work-item ${w.id === activeId ? 'is-active' : ''}`}
-              onClick={() => { setActiveId(w.id); window.scrollTo(0,0); }}
-            >
-              <div className="work-num">{w.year}</div>
-              <div className="work-title">{t.titles[w.id]}</div>
-              <div className="work-year">{t.obras[w.id].formato}</div>
-            </div>
-          ))}
-          <div style={{ padding: '24px 28px', marginTop: 'auto', borderTop: '1px solid var(--line)' }}>
-            <div className="mono" style={{ fontSize: 13, color: 'var(--ink-mute)', letterSpacing: 0, textTransform: 'none', lineHeight: 2 }}>
-              <a href="https://instagram.com/paztobarm" target="_blank" rel="noopener" style={{ color: 'inherit', textDecoration: 'none', display: 'block' }}>↗ instagram.com/paztobarm</a>
-              <a href="mailto:ptobarmiranda@gmail.com" style={{ color: 'inherit', textDecoration: 'none', display: 'block' }}>↗ ptobarmiranda@gmail.com</a>
-            </div>
-          </div>
-        </aside>
-
-        {/* Case study */}
-        <CaseStudy work={work} motion={motion} />
-      </div>
+    <div>
+      <CaseStudy work={work} />
       <SiteFooter />
     </div>
   );
 }
 
-function CaseStudy({ work, motion }) {
+function CaseStudy({ work }) {
   const { t } = useLang();
   const obra = t.obras[work.id];
   const title = t.titles[work.id];
@@ -1026,13 +925,9 @@ function CaseStudy({ work, motion }) {
       {/* Hero */}
       <div className="case-hero">
         <div className="case-hero-img" style={{ backgroundImage: `url(${work.cover})` }} />
-        <div className="case-hero-overlay" />
         <div className="case-hero-text">
-          <div className="eyebrow accent" style={{ marginBottom: 18 }}>
-            {work.year} — {kind}
-          </div>
           <h1 className="display" style={{ fontSize: 'clamp(48px, 9vw, 152px)', margin: 0 }}>
-            {title.includes(' ') ? (
+            {title.includes(' ') && !work.tituloUnaLinea ? (
               <>
                 {title.split(' ').slice(0, Math.ceil(title.split(' ').length / 2)).join(' ')}<br/>
                 {title.split(' ').slice(Math.ceil(title.split(' ').length / 2)).join(' ')}
@@ -1271,7 +1166,7 @@ function Visor({ fotos, inicio, onClose }) {
 }
 
 // ── About ─────────────────────────────────────────────────────────────────────
-function About({ setPage }) {
+function About() {
   const { t } = useLang();
   return (
     <div style={{ paddingTop: 'var(--nav-h)' }}>
@@ -1495,13 +1390,17 @@ function TweaksPanel({ tweaks, setTweaks }) {
 
 // ── App ───────────────────────────────────────────────────────────────────────
 function App() {
-  const [page, setPage] = useState(() => localStorage.getItem('pt.page2') || 'landing');
+  const [ruta, setRuta] = useState(leerRuta);
+  useEffect(() => {
+    const h = () => { setRuta(leerRuta()); window.scrollTo(0, 0); };
+    window.addEventListener('hashchange', h);
+    return () => window.removeEventListener('hashchange', h);
+  }, []);
   const [tweaks, setTweaks] = useState(() => {
     try { const s = JSON.parse(localStorage.getItem('pt.tweaks2')); return s || TWEAKS_DEFAULTS; }
     catch { return TWEAKS_DEFAULTS; }
   });
 
-  useEffect(() => { localStorage.setItem('pt.page2', page); }, [page]);
   useEffect(() => {
     localStorage.setItem('pt.tweaks2', JSON.stringify(tweaks));
     document.documentElement.style.setProperty('--accent', tweaks.accent);
@@ -1515,15 +1414,21 @@ function App() {
 
   const lang = tweaks.lang || 'es';
   const t = I18N[lang] || I18N.es;
+  useEffect(() => {
+    const base = 'Paz Tobar — Diseño escénico';
+    document.title = ruta.page === 'obra' ? `${t.titles[ruta.id]} — ${base}`
+      : ruta.page === 'about' ? `${t.nav_about} — ${base}`
+      : ruta.page === 'contact' ? `${t.nav_contact} — ${base}` : base;
+  }, [ruta, t]);
 
   return (
     <LangContext.Provider value={{ lang, t }}>
-      <Nav page={page} setPage={setPage} tweaks={tweaks} setTweaks={setTweaks} />
+      <Nav ruta={ruta} tweaks={tweaks} setTweaks={setTweaks} />
       <div style={{ opacity: 1, transition: 'opacity 300ms' }}>
-        {page === 'landing'   && <Landing setPage={setPage} motion={tweaks.motion} />}
-        {page === 'portfolio' && <Portfolio motion={tweaks.motion} />}
-        {page === 'about'     && <About setPage={setPage} />}
-        {page === 'contact'   && <Contact />}
+        {ruta.page === 'obras'   && <ObrasIndex />}
+        {ruta.page === 'obra'    && <Obra key={ruta.id} id={ruta.id} />}
+        {ruta.page === 'about'   && <About />}
+        {ruta.page === 'contact' && <Contact />}
       </div>
       <TweaksPanel tweaks={tweaks} setTweaks={setTweaks} />
     </LangContext.Provider>
