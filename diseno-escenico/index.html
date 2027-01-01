@@ -9,7 +9,7 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Epilogue:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="hifi.css">
 <style>
 /* Alto de la barra superior: logo (mismo tamaño que en la portada principal) + márgenes */
@@ -47,8 +47,7 @@ body { overflow-x: hidden; }
   padding:7px 14px;
   border:1px solid rgba(244,241,234,0.25);
   backdrop-filter:blur(6px);
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px; letter-spacing:0.2em; text-transform:uppercase;
+  font-size:13px; letter-spacing:0;
   color:var(--ink-dim);
 }
 .pill .dot { width:6px; height:6px; border-radius:3px; background:var(--accent); animation: pulse 3s ease-in-out infinite; }
@@ -64,24 +63,6 @@ body { overflow-x: hidden; }
 }
 .slide-dot.is-active { background:var(--accent); width:38px; }
 
-/* Marquee strip */
-.marquee-strip {
-  border-top:1px solid var(--line);
-  border-bottom:1px solid var(--line);
-  background:rgba(10,9,8,0.72);
-  backdrop-filter:blur(6px);
-  overflow:hidden; padding:16px 0;
-}
-.marquee-inner { display:flex; gap:64px; animation:marquee 70s linear infinite; white-space:nowrap; }
-@keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
-.marquee-item {
-  font-family:'JetBrains Mono',monospace;
-  font-size:11px; letter-spacing:0.26em; text-transform:uppercase;
-  color:var(--ink-dim);
-  display:inline-flex; align-items:center; gap:24px;
-}
-.marquee-item span { color:var(--ink-mute); }
-.marquee-divider { color:var(--line-2); }
 
 /* --- Nav --- */
 .site-nav {
@@ -90,6 +71,9 @@ body { overflow-x: hidden; }
   padding:24px 48px;
   transition: background 400ms, backdrop-filter 400ms, border-color 400ms, padding 400ms;
   border-bottom:1px solid transparent;
+  background:rgba(10,9,8,0.55);
+  backdrop-filter:blur(10px) saturate(140%);
+  -webkit-backdrop-filter:blur(10px) saturate(140%);
 }
 .site-nav.scrolled {
   background:rgba(10,9,8,0.82);
@@ -99,22 +83,26 @@ body { overflow-x: hidden; }
   padding:18px 48px;
 }
 .site-nav .brand {
-  font-family:'JetBrains Mono',monospace;
-  font-weight:700; font-size:12px;
-  letter-spacing:0.32em; text-transform:uppercase;
+  font-weight:500; font-size:23px;
+  letter-spacing:-0.02em;
   color:var(--ink);
 }
 .site-nav .brand a { font:inherit; letter-spacing:inherit; color:inherit; }
 .site-nav .brand a:hover { color:var(--accent); }
 .site-nav .brand-sep { margin:0 0.6em; color:var(--ink-dim); }
 .site-nav .brand { display:flex; align-items:center; }
-.site-nav .brand-logo { display:block; background-color:var(--ink); -webkit-mask:url(../img/logo-pazzz-blanco.svg) center / contain no-repeat; mask:url(../img/logo-pazzz-blanco.svg) center / contain no-repeat; transition:background-color .2s; }
-.site-nav .brand-logo:hover, .site-nav .brand-logo:focus-visible { background-color:var(--accent-deep); }
-.site-nav .brand-logo img { display:block; height:var(--logo-h); width:auto; opacity:0; }
-.site-nav ul { list-style:none; margin:0; padding:0; display:flex; gap:36px; }
+.site-nav .brand-logo { position:relative; display:block; }
+.site-nav .brand-logo img { display:block; height:var(--logo-h); width:auto; }
+/* Color al pasar el mouse o al tocar: el mismo logo ya coloreado, encima (se carga como imagen normal,
+ * así funciona también al abrir los archivos directamente). */
+.site-nav .brand-logo::after { content:''; position:absolute; inset:0; pointer-events:none; background:url(../img/logo-pazzz-arena.svg) center / contain no-repeat; opacity:0; transition:opacity .2s; }
+.site-nav .brand-logo img { transition:opacity .2s; }
+.site-nav .brand-logo:hover::after, .site-nav .brand-logo:focus-visible::after, .site-nav .brand-logo:active::after { opacity:1; }
+.site-nav .brand-logo:hover img, .site-nav .brand-logo:focus-visible img, .site-nav .brand-logo:active img { opacity:0; }
+.site-nav ul { list-style:none; margin:0; padding:0; display:flex; align-items:center; gap:24px; }
+.site-nav a, .site-nav .brand a { white-space:nowrap; }
 .site-nav a {
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px; letter-spacing:0.22em; text-transform:uppercase;
+  font-size:14px; letter-spacing:0;
   color:var(--ink-dim); text-decoration:none;
   position:relative;
   transition:color 200ms;
@@ -124,7 +112,7 @@ body { overflow-x: hidden; }
   content:''; position:absolute; bottom:-5px; left:0; right:0;
   height:1px; background:var(--accent);
 }
-.site-nav a:hover { color:var(--accent); }
+.site-nav a:hover, .site-nav a:focus-visible { color:var(--accent); }
 
 /* --- Page transitions --- */
 .page-view { opacity:0; transition:opacity 500ms ease; }
@@ -162,15 +150,13 @@ body { overflow-x: hidden; }
   width:2px; background:var(--accent);
 }
 .work-num {
-  font-family:'JetBrains Mono',monospace;
-  font-size:9px; color:var(--ink-mute);
-  letter-spacing:0.2em; text-transform:uppercase;
+  font-size:12px; color:var(--ink-mute);
+  letter-spacing:0;
   margin-bottom:6px;
 }
 .work-title { font-size:16px; letter-spacing:-0.01em; line-height:1.2; }
 .work-year {
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px; color:var(--ink-mute); margin-top:5px;
+  font-size:13px; color:var(--ink-mute); margin-top:5px;
 }
 
 .case-study { padding-bottom:80px; }
@@ -203,9 +189,8 @@ body { overflow-x: hidden; }
 }
 .case-meta-cell:last-child { border-right:none; }
 .case-meta-label {
-  font-family:'JetBrains Mono',monospace;
-  font-size:9px; color:var(--ink-mute);
-  letter-spacing:0.22em; text-transform:uppercase; margin-bottom:8px;
+  font-size:12px; color:var(--ink-mute);
+  letter-spacing:0; margin-bottom:8px;
 }
 .case-meta-value { font-size:15px; color:var(--ink); }
 
@@ -239,8 +224,7 @@ body { overflow-x: hidden; }
   position:absolute; left:16px; bottom:16px;
   background:#000; color:var(--ink);
   padding:8px 12px;
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px; letter-spacing:0.22em; text-transform:uppercase;
+  font-size:13px; letter-spacing:0;
 }
 
 /* --- About --- */
@@ -286,9 +270,8 @@ body { overflow-x: hidden; }
   align-items:baseline;
 }
 .contact-link-key {
-  font-family:'JetBrains Mono',monospace;
-  font-size:9px; color:var(--ink-mute);
-  letter-spacing:0.24em; text-transform:uppercase;
+  font-size:12px; color:var(--ink-mute);
+  letter-spacing:0;
 }
 .contact-link-val {
   font-size:18px; color:var(--ink); text-decoration:none;
@@ -300,9 +283,8 @@ a.contact-link-val:hover { color:var(--accent); }
   margin-bottom:0;
 }
 .form-label {
-  font-family:'JetBrains Mono',monospace;
-  font-size:9px; color:var(--ink-mute);
-  letter-spacing:0.22em; text-transform:uppercase;
+  font-size:12px; color:var(--ink-mute);
+  letter-spacing:0;
   display:block; margin-bottom:8px;
 }
 .form-input, .form-textarea {
@@ -334,14 +316,13 @@ a.contact-link-val:hover { color:var(--accent); }
 }
 .tweaks-panel.open { display:block; }
 .tweaks-title {
-  font-family:'JetBrains Mono',monospace;
-  font-size:10px; letter-spacing:0.22em; text-transform:uppercase;
+  font-size:13px; letter-spacing:0;
   color:var(--ink-mute); margin:0 0 16px;
   display:flex; justify-content:space-between; align-items:center;
 }
 .tweaks-close { background:none; border:none; color:var(--ink-mute); cursor:pointer; font-size:16px; padding:0; }
 .tweak-row { padding:12px 0; border-top:1px solid var(--line); }
-.tweak-label { font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--ink-dim); letter-spacing:0.2em; text-transform:uppercase; display:block; margin-bottom:10px; }
+.tweak-label { font-size:12px; color:var(--ink-dim); letter-spacing:0; display:block; margin-bottom:10px; }
 .swatch-row { display:flex; gap:8px; }
 .swatch {
   width:24px; height:24px; border-radius:50%; border:1px solid var(--line-2);
@@ -352,8 +333,7 @@ a.contact-link-val:hover { color:var(--accent); }
 .tog-btn {
   flex:1; padding:7px 8px;
   background:transparent; border:1px solid var(--line-2);
-  color:var(--ink-mute); font-family:'JetBrains Mono',monospace;
-  font-size:9px; letter-spacing:0.14em; text-transform:uppercase; cursor:pointer;
+  color:var(--ink-mute); font-size:12px; letter-spacing:0; cursor:pointer;
   transition:background 150ms, color 150ms;
 }
 .tog-btn.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
@@ -365,7 +345,7 @@ a.contact-link-val:hover { color:var(--accent); }
 .case-credits { margin:0; }
 .case-credits div { display:grid; grid-template-columns:minmax(0,2fr) minmax(0,3fr); gap:20px; padding:12px 0; border-top:1px solid var(--line); }
 .case-credits div:last-child { border-bottom:1px solid var(--line); }
-.case-credits dt { font-family:'JetBrains Mono',monospace; font-size:9px; color:var(--ink-mute); letter-spacing:0.18em; text-transform:uppercase; line-height:1.9; }
+.case-credits dt { font-size:12px; color:var(--ink-mute); letter-spacing:0; line-height:1.9; }
 .case-credits dd { margin:0; font-size:14px; line-height:1.5; color:var(--ink); }
 .case-process-img { height:500px; background-size:cover; background-position:center; filter:grayscale(0.1); }
 .case-pad { padding-left:56px; padding-right:56px; }
@@ -374,21 +354,13 @@ a.contact-link-val:hover { color:var(--accent); }
 .gal-tabs { display:flex; gap:4px; margin-bottom:24px; }
 .gal-tab {
   padding:9px 16px; background:transparent; border:1px solid var(--line-2);
-  color:var(--ink-mute); font-family:'JetBrains Mono',monospace;
-  font-size:10px; letter-spacing:0.2em; text-transform:uppercase; cursor:pointer;
+  color:var(--ink-mute); font-size:13px; letter-spacing:0; cursor:pointer;
   transition:background 150ms, color 150ms, border-color 150ms;
 }
 .gal-tab:hover { color:var(--ink); border-color:var(--ink-mute); }
 .gal-tab.on { background:var(--ink); color:var(--bg); border-color:var(--ink); }
 .gal-masonry { columns:3; column-gap:3px; padding-bottom:56px; }
 .gal-masonry figure { position:relative; margin:0 0 3px; break-inside:avoid; }
-.gal-masonry figcaption {
-  position:absolute; left:0; right:0; bottom:0; padding:28px 12px 10px;
-  background:linear-gradient(180deg, transparent, rgba(10,9,8,0.72));
-  opacity:0; transition:opacity 300ms; pointer-events:none;
-}
-.gal-masonry figure:hover figcaption { opacity:1; }
-@media (hover: none) { .gal-masonry figcaption { opacity:1; } }
 .gal-masonry figure { cursor:zoom-in; }
 .gal-masonry figure:focus-visible { outline:1px solid var(--ink); outline-offset:2px; }
 
@@ -407,7 +379,7 @@ body.visor-abierto { overflow:hidden; }
 .visor-pie { position:absolute; padding-top:10px; text-align:left; pointer-events:none; }
 .visor-pie .pie-foto { color:var(--ink); }
 .visor.con-zoom .visor-pie { display:none; }
-.visor-contador { position:absolute; top:26px; left:28px; font-size:10px; letter-spacing:0.2em; color:var(--ink-mute); }
+.visor-contador { position:absolute; top:26px; left:28px; font-size:13px; letter-spacing:0; color:var(--ink-mute); }
 .visor-btn {
   position:absolute; z-index:2; display:grid; place-items:center; width:44px; height:44px; padding:0;
   background:rgba(10,9,8,0.6); color:var(--ink); border:1px solid var(--line); border-radius:50%;
@@ -426,14 +398,10 @@ body.visor-abierto { overflow:hidden; }
   .visor-ant, .visor-sig { display:none; }
 }
 .pie-foto {
-  font-family:'JetBrains Mono',monospace; font-size:10px; line-height:1.5;
-  letter-spacing:0.06em; color:var(--ink);
+  font-size:13px; line-height:1.5;
+  letter-spacing:0; color:var(--ink);
 }
 .pie-foto span { color:var(--ink-dim); }
-.pie-foto--esquina {
-  position:absolute; top:calc(var(--nav-h) + 16px); right:48px; z-index:2; max-width:42ch; text-align:right;
-  text-shadow:0 1px 8px rgba(10,9,8,0.8);
-}
 .pie-foto--bajo { margin-top:12px; color:var(--ink-dim); }
 .pie-foto--bajo span { color:var(--ink-mute); }
 .gal-masonry img {
@@ -458,16 +426,15 @@ body.visor-abierto { overflow:hidden; }
   .contact-lets { font-size:64px; }
 }
 
-/* --- Celular --- */
-@media (max-width: 760px) {
+/* --- Menú compacto (la barra completa no cabe junto al logo) --- */
+@media (max-width: 1100px) {
   /* Nav: botón Menú + panel a pantalla completa */
-  .site-nav, .site-nav.scrolled { padding:16px 20px; }
   .site-nav.scrolled, .site-nav.is-open { background:rgba(10,9,8,0.92); }
   .nav-toggle {
     display:block; position:relative; z-index:2;
     background:none; border:1px solid var(--line-2); color:var(--ink);
     padding:8px 12px; cursor:pointer;
-    font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.22em; text-transform:uppercase;
+    font-size:13px; letter-spacing:0;
   }
   .site-nav ul {
     display:none; position:fixed; inset:0; z-index:1;
@@ -476,19 +443,24 @@ body.visor-abierto { overflow:hidden; }
   }
   .site-nav.is-open ul { display:flex; }
   .site-nav.is-open { backdrop-filter:none; -webkit-backdrop-filter:none; }
-  .site-nav .brand { position:relative; z-index:2; font-size:11px; letter-spacing:0.16em; }
+  .site-nav .brand { position:relative; z-index:2; font-size:18px; letter-spacing:-0.02em; }
   .site-nav .brand-sep { margin:0 0.4em; }
-  .site-nav ul a { font-size:14px; }
+  .site-nav ul a { font-size:22px; letter-spacing:-0.01em; }
   .site-nav .nav-lang { margin-left:0 !important; margin-top:20px; }
   .site-nav .nav-lang button { font-size:12px !important; }
   body.nav-locked { overflow:hidden; }
+}
+
+/* --- Celular --- */
+@media (max-width: 760px) {
+  .site-nav, .site-nav.scrolled { padding:16px 20px; }
 
   /* Portada */
   .hero-content { padding:0 20px 32px; }
   .hero-meta-bar { gap:16px; }
-  .hero-meta-bar .btn { padding:12px 16px; font-size:10px; white-space:nowrap; }
+  .hero-meta-bar .btn { padding:12px 16px; font-size:13px; white-space:nowrap; }
   .hero-meta-bar .btn span { display:none; }
-  .pill { font-size:9px; letter-spacing:0.14em; }
+  .pill { font-size:12px; letter-spacing:0; }
   .land-index { padding:56px 20px 32px; }
   .cover-item { width:100%; }
 
@@ -514,8 +486,7 @@ body.visor-abierto { overflow:hidden; }
   .case-gallery { padding:40px 20px 0; }
   .gallery-3 { grid-template-columns:1fr 1fr; }
   .gal-masonry { columns:2; padding-bottom:40px; }
-  .pie-foto--esquina { top:calc(var(--logo-h) + 44px); right:20px; max-width:30ch; }
-  .gal-tab { flex:1; padding:10px 8px; letter-spacing:0.14em; }
+  .gal-tab { flex:1; padding:10px 8px; letter-spacing:0; }
 
   /* Biografía */
   .about-statement { padding:64px 20px 48px; }
@@ -664,6 +635,8 @@ const FORMSPREE_ID = 'YOUR_FORM_ID'; // Replace with your Formspree form ID (e.g
 
 // ── Images ──────────────────────────────────────────────────────────────────
 const IMGS = {
+  biografia: '../images/biografia/biografia02.webp',
+  contacto: '../images/contacto/contacto01.webp',
   sirena: [
     '../images/sirena-01.jpg',
     '../images/sirena-02.jpg',
@@ -700,10 +673,10 @@ const IMGS = {
 };
 
 // Galerías con pestañas: por obra, { tipo: [[ancho, alto], …] } en orden (la 1ª pestaña es la inicial).
-// Archivos en images/obras/<carpeta>/<tipo>/01.webp, 02.webp, …
+// Archivos en images/obras/<carpeta>/<tipo>/01.webp, 02.webp, …  (null = foto retirada; se salta sin renumerar)
 const H = [2400, 1615], V = [1615, 2400]; // Lona azul: horizontal / vertical
 const galerias = (carpeta, tipos) => Object.fromEntries(Object.entries(tipos).map(([tipo, dims]) =>
-  [tipo, dims.map(([w, h], i) => ({ src: `../images/obras/${carpeta}/${tipo}/${String(i + 1).padStart(2, '0')}.webp`, w, h }))]));
+  [tipo, dims.map((d, i) => d && { src: `../images/obras/${carpeta}/${tipo}/${String(i + 1).padStart(2, '0')}.webp`, w: d[0], h: d[1] }).filter(Boolean)]));
 const GALERIAS = {
   lona: galerias('lona', {
     galeria: [H, V, H, V, V, H, H, H, V, V, V, V],
@@ -711,12 +684,12 @@ const GALERIAS = {
     bitacora: [[1125,2000],[1125,2000],[1106,1450],[1602,2000]],
   }),
   infancias: galerias('infancias', {
-    galeria: [[1800,2400],[1600,2400],[1600,2400],[1600,2400],[1600,2400],[1000,1350],[1640,900],[1080,1400],[1080,1400],[1600,2400],[1600,2400],[1600,2400],[1600,2400],[1000,1350],[2400,1800],[1800,2400]],
+    galeria: [[1800,2400],[1600,2400],[1600,2400],[1600,2400],[1600,2400],[1000,1350],[1640,900],[1080,1400],null,[1600,2400],[1600,2400],[1600,2400],[1600,2400],[1000,1350],[2400,1800],[1800,2400]],
     proceso: [[1000,1350],[1500,2000],[2000,1333],[1080,1350]],
     bitacora: [[1640,700],[1640,700],[1640,700],[2000,871],[2000,833],[2000,847],[2000,1437],[1457,2000],[2000,1310],[1372,2000]],
   }),
   sirena: galerias('sirena', {
-    vestuario: [[1602,2400],[2400,1602],[2400,1602],[1602,2400],[1602,2400],[2400,1602],[1602,2400],[1602,2400],[1602,2400],[1602,2400],[2400,1462]],
+    vestuario: [[1602,2400],[2400,1602],[2400,1602],[1602,2400],[1602,2400],[2400,1602],null,[1602,2400],[1602,2400],[1602,2400],[2400,1462]],
     proceso: [[1125,2000],[1136,2000],[1206,648],[1700,800],[1700,800],[1700,800],[1700,800],[1700,800]],
     bitacora: [[1640,700],[1640,700],[1640,700],[1640,700],[1640,700],[1640,700],[1640,700],[1640,700],[2000,1125]],
   }),
@@ -731,7 +704,7 @@ const GALERIAS = {
 
 const WORKS = [
   { id:'lona',        num:'01', year:'2026', cover: '../images/obras/lona/portada/portada.webp' },
-  { id:'infancias',   num:'02', year:'2026', cover: '../images/obras/infancias/portada/portada.webp' },
+  { id:'infancias',   num:'02', year:'2026', cover: '../images/obras/infancias/portada/portada02.webp' },
   { id:'sirena',      num:'03', year:'2025', cover: '../images/obras/sirena/portada/portada.webp' },
   { id:'resiste',     num:'04', year:'2023', cover: '../images/obras/resiste/portada/portadaresiste01.webp' },
   { id:'etlamar',     num:'05', year:'2021', cover: '../images/obras/et-la-mer/portada/portadaetlamer01.webp' },
@@ -768,15 +741,14 @@ function Nav({ page, setPage, tweaks, setTweaks }) {
             </a>
           </li>
         ))}
-        <li><a href="../" title="paztobar.github.io">{t.nav_hub}</a></li>
         <li className="nav-lang" style={{ marginLeft: 'auto', display: 'flex', gap: 12 }}>
           <button onClick={() => setTweaks({ ...tweaks, lang: 'es' })}
-            style={{ background: 'none', border: 'none', color: lang === 'es' ? 'var(--ink)' : 'var(--ink-dim)', cursor: 'pointer', fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', fontFamily: "'JetBrains Mono', monospace", transition: 'color 200ms' }}>
+            style={{ background: 'none', border: 'none', color: lang === 'es' ? 'var(--ink)' : 'var(--ink-dim)', cursor: 'pointer', fontSize: 13, letterSpacing: 0, textTransform: 'none', fontFamily: 'inherit', transition: 'color 200ms' }}>
             ES
           </button>
-          <span style={{ color: 'var(--ink-dim)', fontSize: 10 }}>/</span>
+          <span style={{ color: 'var(--ink-dim)', fontSize: 13 }}>/</span>
           <button onClick={() => setTweaks({ ...tweaks, lang: 'en' })}
-            style={{ background: 'none', border: 'none', color: lang === 'en' ? 'var(--ink)' : 'var(--ink-dim)', cursor: 'pointer', fontSize: 10, letterSpacing: '0.22em', textTransform: 'uppercase', fontFamily: "'JetBrains Mono', monospace", transition: 'color 200ms' }}>
+            style={{ background: 'none', border: 'none', color: lang === 'en' ? 'var(--ink)' : 'var(--ink-dim)', cursor: 'pointer', fontSize: 13, letterSpacing: 0, textTransform: 'none', fontFamily: 'inherit', transition: 'color 200ms' }}>
             EN
           </button>
         </li>
@@ -788,6 +760,7 @@ function Nav({ page, setPage, tweaks, setTweaks }) {
 // ── Descripción y crédito de cada foto (planilla «Inventario de fotos paztobar.cl») ──
 // [descripción, crédito fotográfico]
 const FOTOS = {
+  "../images/biografia/biografia02.webp": ["Retrato","Paz Olivares Droguett"],
   "../images/obras/et-la-mer/galeria/01.webp": ["Photoframe “Et la mer”","Gabriel Estay"],
   "../images/obras/et-la-mer/galeria/02.webp": ["Photoframe “Et la mer”","Gabriel Estay"],
   "../images/obras/et-la-mer/galeria/03.webp": ["Photoframe “Et la mer”","Gabriel Estay"],
@@ -810,7 +783,6 @@ const FOTOS = {
   "../images/obras/infancias/galeria/06.webp": ["Registro performance Infancias Desplazadas","Foto Escarela"],
   "../images/obras/infancias/galeria/07.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
   "../images/obras/infancias/galeria/08.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
-  "../images/obras/infancias/galeria/09.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
   "../images/obras/infancias/galeria/10.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
   "../images/obras/infancias/galeria/11.webp": ["Registro performance Infancias Desplazadas","Foto Escarela"],
   "../images/obras/infancias/galeria/12.webp": ["Registro performance Infancias Desplazadas","Foto Escarela"],
@@ -818,6 +790,7 @@ const FOTOS = {
   "../images/obras/infancias/galeria/14.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
   "../images/obras/infancias/galeria/15.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
   "../images/obras/infancias/galeria/16.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
+  "../images/obras/infancias/portada/portada02.webp": ["Registro performance Infancias Desplazadas","Marisa Niño"],
   "../images/obras/infancias/portada/portada.webp": ["Bitácora, boceto de diseño. Infancias Desplazadas","Paz Tobar"],
   "../images/obras/infancias/proceso/01.webp": ["Registro instalación de dispositivos escénicos en DETUCH","Marisa Niño"],
   "../images/obras/infancias/proceso/02.webp": ["Registro instalación de dispositivos escénicos en DETUCH","Marisa Niño"],
@@ -888,7 +861,6 @@ const FOTOS = {
   "../images/obras/sirena/vestuario/04.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
   "../images/obras/sirena/vestuario/05.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
   "../images/obras/sirena/vestuario/06.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
-  "../images/obras/sirena/vestuario/07.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
   "../images/obras/sirena/vestuario/08.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
   "../images/obras/sirena/vestuario/09.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
   "../images/obras/sirena/vestuario/10.webp": ["Sesión vestuario final Sirena de Niebla","Marisa Niño"],
@@ -898,6 +870,7 @@ const FOTOS = {
   "../images/sirena-03.jpg": ["Sesión performance Sirena de Niebla, 35 mm","Marisa Niño"],
 };
 const FOTOS_EN = {
+  "Retrato": "Portrait",
   "Registro performance Lona Azul": "Lona Azul performance documentation",
   "Archivo proceso vestuario": "Costume process archive",
   "Archivo exploración de movimiento": "Movement exploration archive",
@@ -944,13 +917,6 @@ function Landing({ setPage, motion }) {
     return () => clearInterval(iv);
   }, [motion]);
 
-  const works_marquee = [...WORKS, ...WORKS].map((w, i) => (
-    <span key={i} className="marquee-item">
-      {t.titles[w.id]} <span>{w.year}</span>
-      <span className="marquee-divider" style={{ margin: '0 4px', opacity: 0.3 }}>✦</span>
-    </span>
-  ));
-
   return (
     <div>
       {/* Hero */}
@@ -964,12 +930,11 @@ function Landing({ setPage, motion }) {
             }} />
         ))}
         <div className="hero-overlay" />
-        <PieFoto src={slides[cur]} className="pie-foto--esquina" sinCredito />
 
         <div className="hero-content">
           <div style={{ marginBottom: 40 }}>
             <h1 className="display" style={{ fontSize: 'clamp(72px, 16vw, 240px)', margin: 0, lineHeight: 0.87 }}>
-              PAZ<br/>TOBAR
+              Paz<br/>Tobar
             </h1>
           </div>
 
@@ -985,13 +950,6 @@ function Landing({ setPage, motion }) {
               ))}
             </div>
           </div>
-        </div>
-      </div>
-
-      {/* Marquee */}
-      <div className="marquee-strip">
-        <div className="marquee-inner" style={{ animationDuration: motion ? '70s' : '0s', animationPlayState: motion ? 'running' : 'paused' }}>
-          {works_marquee}
         </div>
       </div>
 
@@ -1028,8 +986,7 @@ function Portfolio({ motion }) {
         {/* Sidebar */}
         <aside className="pf-sidebar">
           <div className="pf-sidebar-head">
-            <div className="eyebrow mute" style={{ marginBottom: 10 }}>{t.pf_works}</div>
-            <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: '-0.02em', lineHeight: 1 }}>PAZ<br/>TOBAR</div>
+            <div style={{ fontSize: 28, fontWeight: 500, letterSpacing: '-0.02em', lineHeight: 1 }}>{t.pf_works}</div>
           </div>
           {WORKS.map(w => (
             <div key={w.id}
@@ -1042,7 +999,7 @@ function Portfolio({ motion }) {
             </div>
           ))}
           <div style={{ padding: '24px 28px', marginTop: 'auto', borderTop: '1px solid var(--line)' }}>
-            <div className="mono" style={{ fontSize: 9, color: 'var(--ink-mute)', letterSpacing: '0.22em', textTransform: 'uppercase', lineHeight: 2 }}>
+            <div className="mono" style={{ fontSize: 13, color: 'var(--ink-mute)', letterSpacing: 0, textTransform: 'none', lineHeight: 2 }}>
               <a href="https://instagram.com/paztobarm" target="_blank" rel="noopener" style={{ color: 'inherit', textDecoration: 'none', display: 'block' }}>↗ instagram.com/paztobarm</a>
               <a href="mailto:ptobarmiranda@gmail.com" style={{ color: 'inherit', textDecoration: 'none', display: 'block' }}>↗ ptobarmiranda@gmail.com</a>
             </div>
@@ -1070,7 +1027,6 @@ function CaseStudy({ work, motion }) {
       <div className="case-hero">
         <div className="case-hero-img" style={{ backgroundImage: `url(${work.cover})` }} />
         <div className="case-hero-overlay" />
-        <PieFoto src={work.cover} className="pie-foto--esquina" sinCredito />
         <div className="case-hero-text">
           <div className="eyebrow accent" style={{ marginBottom: 18 }}>
             {work.year} — {kind}
@@ -1140,7 +1096,6 @@ function TabbedGallery({ sets }) {
           <figure key={src} role="button" tabIndex={0} onClick={() => setAbierta(i)}
             onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setAbierta(i); } }}>
             <img src={src} width={w} height={h} loading="lazy" decoding="async" alt={(FOTOS[src] || [''])[0]} />
-            <figcaption><PieFoto src={src} /></figcaption>
           </figure>
         ))}
       </div>
@@ -1346,9 +1301,9 @@ function About({ setPage }) {
           </p>
         </div>
         <div>
-          <div className="about-img" style={{ backgroundImage: `url(${IMGS.sirena[1]})` }} />
-          <PieFoto src={IMGS.sirena[1]} className="pie-foto--bajo" />
-          <div className="mono" style={{ fontSize: 10, color: 'var(--ink-mute)', letterSpacing: '0.18em', marginTop: 12 }}>
+          <div className="about-img" style={{ backgroundImage: `url(${IMGS.biografia})`, backgroundPosition: 'center 30%' }} />
+          <PieFoto src={IMGS.biografia} className="pie-foto--bajo" />
+          <div className="mono" style={{ fontSize: 13, color: 'var(--ink-mute)', letterSpacing: 0, marginTop: 12 }}>
             {t.about_meta}
           </div>
         </div>
@@ -1359,9 +1314,9 @@ function About({ setPage }) {
         <div className="eyebrow mute" style={{ padding: '40px 0 24px' }}>{t.about_selected}</div>
         {WORKS.filter(w => w.id !== 'otros').map(w => (
           <div key={w.id} className="resume-row">
-            <span className="mono" style={{ fontSize: 11, color: 'var(--ink-dim)' }}>{w.year}</span>
+            <span className="mono" style={{ fontSize: 13, color: 'var(--ink-dim)' }}>{w.year}</span>
             <span style={{ fontSize: 18, letterSpacing: '-0.01em' }}>{t.titles[w.id]}</span>
-            <span className="mono" style={{ fontSize: 11, color: 'var(--ink-mute)', textTransform: 'uppercase', letterSpacing: '0.1em' }}>{t.obras[w.id].formato}</span>
+            <span className="mono" style={{ fontSize: 13, color: 'var(--ink-mute)', textTransform: 'none', letterSpacing: 0 }}>{t.obras[w.id].formato}</span>
           </div>
         ))}
 
@@ -1402,14 +1357,13 @@ function Contact() {
     <div style={{ paddingTop: 'var(--nav-h)' }}>
       <div className="contact-grid">
         <div className="contact-img"
-          style={{ backgroundImage: `url(${IMGS.sirena[2]})` }}>
+          style={{ backgroundImage: `url(${IMGS.contacto})`, backgroundPosition: 'center 25%' }}>
           <div className="contact-img-overlay" />
-          <PieFoto src={IMGS.sirena[2]} className="pie-foto--esquina" />
           <div className="contact-img-text">
             <div className="display contact-lets">
               {t.contact_lets}
             </div>
-            <div className="mono" style={{ fontSize: 10, color: 'var(--ink-dim)', letterSpacing: '0.22em', textTransform: 'uppercase', marginTop: 20, whiteSpace: 'pre-line' }}>
+            <div className="mono" style={{ fontSize: 13, color: 'var(--ink-dim)', letterSpacing: 0, textTransform: 'none', marginTop: 20, whiteSpace: 'pre-line' }}>
               {t.contact_open}
             </div>
           </div>
@@ -1553,7 +1507,7 @@ function App() {
     document.documentElement.style.setProperty('--accent', tweaks.accent);
     document.documentElement.style.setProperty('--font-body', 'Epilogue, sans-serif');
     document.documentElement.style.setProperty('--font-display', 'Epilogue, sans-serif');
-    document.documentElement.style.setProperty('--font-display-weight', '700');
+    document.documentElement.style.setProperty('--font-display-weight', '500');
     document.documentElement.style.setProperty('--font-body-weight', '400');
     document.body.classList.toggle('motion-off', !tweaks.motion);
     document.documentElement.lang = tweaks.lang || 'es';

@@ -44,9 +44,14 @@ button { font: inherit; color: inherit; }
 .marca { display: flex; align-items: center; }
 .marca a { text-decoration: none; }
 .marca-sep { margin: 0 0.4em; }
-.marca-logo { display: block; background-color:var(--ink); -webkit-mask:url(../img/logo-pazzz-negro.svg) center / contain no-repeat; mask:url(../img/logo-pazzz-negro.svg) center / contain no-repeat; transition:background-color .2s; }
-.marca-logo:hover, .marca-logo:focus-visible { background-color: var(--rosa); }
-.marca-logo img { display: block; height: clamp(64px, 9vw, 140px); width: auto; opacity: 0; }
+.marca-logo { position:relative; display:block; }
+.marca-logo img { display:block; height:clamp(64px, 9vw, 140px); width:auto; }
+/* Color al pasar el mouse o al tocar: el mismo logo ya coloreado, encima (se carga como imagen normal,
+ * así funciona también al abrir los archivos directamente). */
+.marca-logo::after { content:''; position:absolute; inset:0; pointer-events:none; background:url(../img/logo-pazzz-rosa.svg) center / contain no-repeat; opacity:0; transition:opacity .2s; }
+.marca-logo img { transition:opacity .2s; }
+.marca-logo:hover::after, .marca-logo:focus-visible::after, .marca-logo:active::after { opacity:1; }
+.marca-logo:hover img, .marca-logo:focus-visible img, .marca-logo:active img { opacity:0; }
 .marca a:hover { color: var(--mute); }
 .marca-sep { color: var(--mute); }
 .menu { display: flex; align-items: center; flex-wrap: wrap; gap: 0.5em; row-gap: 8px; font-size: 14px; list-style: none; }
