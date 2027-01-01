@@ -19,9 +19,14 @@ img { display:block; max-width:100%; }
   font-weight:500; text-transform:uppercase; text-decoration:none;
   font-size:clamp(40px, 6.4vw, 104px); line-height:.9; letter-spacing:-.035em;
 }
-.nombre { display:inline-block; background-color:var(--ink); -webkit-mask:url(img/logo-pazzz-negro.svg) center / contain no-repeat; mask:url(img/logo-pazzz-negro.svg) center / contain no-repeat; transition:background-color .2s; }
-.nombre:hover, .nombre:focus-visible { background-color:#e0821c; }
-.nombre img { display:block; height:clamp(64px, 9vw, 140px); width:auto; opacity:0; }
+.nombre { position:relative; display:inline-block; }
+.nombre img { display:block; height:clamp(64px, 9vw, 140px); width:auto; }
+/* Color al pasar el mouse o al tocar: el mismo logo ya coloreado, encima (se carga como imagen normal,
+ * así funciona también al abrir los archivos directamente). */
+.nombre::after { content:''; position:absolute; inset:0; pointer-events:none; background:url(img/logo-pazzz-naranjo.svg) center / contain no-repeat; opacity:0; transition:opacity .2s; }
+.nombre img { transition:opacity .2s; }
+.nombre:hover::after, .nombre:focus-visible::after, .nombre:active::after { opacity:1; }
+.nombre:hover img, .nombre:focus-visible img, .nombre:active img { opacity:0; }
 .enlaces { display:flex; align-items:center; gap:24px; font-size:14px; list-style:none; }
 .enlaces a { text-decoration:none; color:var(--mute); transition:color .2s; }
 .enlaces a:hover, .enlaces a[aria-current="page"] { color:var(--ink); }

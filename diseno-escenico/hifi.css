@@ -22,11 +22,11 @@ body {
   overflow-x: hidden;
 }
 
-.mono { font-family: 'JetBrains Mono', ui-monospace, monospace; font-feature-settings: 'ss01'; }
+.mono { font-variant-numeric: tabular-nums; }
 .display {
   font-family: var(--font-display, 'Epilogue'), sans-serif;
-  font-weight: var(--font-display-weight, 700);
-  line-height: 0.88;
+  font-weight: var(--font-display-weight, 500);
+  line-height: 0.95;
   letter-spacing: -0.035em;
 }
 
@@ -55,10 +55,8 @@ body {
   z-index: 60;
   display: flex; justify-content: space-between; align-items: center;
   padding: 22px 40px;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.18em;
+  font-size:13px;
+  letter-spacing:0;
   transition: background 300ms ease, backdrop-filter 300ms ease, border-color 300ms ease;
   border-bottom: 1px solid transparent;
 }
@@ -69,7 +67,7 @@ body {
   border-bottom-color: var(--line);
 }
 .nav .brand {
-  font-weight: 700; letter-spacing: 0.32em; color: var(--ink);
+  font-weight: 700; letter-spacing:0; color: var(--ink);
   cursor: pointer;
 }
 .nav ul { list-style: none; display: flex; gap: 32px; margin: 0; padding: 0; }
@@ -99,10 +97,8 @@ body {
   padding: 14px 22px;
   background: var(--ink); color: var(--bg);
   border: none;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+  font-size:13px;
+  letter-spacing:0;
   cursor: pointer;
   transition: transform 200ms, background 200ms;
 }
@@ -117,11 +113,9 @@ body {
 
 /* --- Labels --- */
 .eyebrow {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 11px;
+  font-size:13px;
   color: var(--ink-dim);
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
+  letter-spacing:0;
 }
 .eyebrow.accent { color: var(--accent); }
 .eyebrow.mute { color: var(--ink-mute); }
@@ -192,13 +186,12 @@ body {
   border: 1px solid var(--line-2);
   padding: 18px 20px;
   width: 280px;
-  font-family: 'JetBrains Mono', monospace;
   color: var(--ink);
   display: none;
 }
 .tweaks.is-open { display: block; }
 .tweaks h3 {
-  font-size: 10px; letter-spacing: 0.26em; text-transform: uppercase;
+  font-size:13px; letter-spacing:0;
   color: var(--ink-mute); margin: 0 0 14px;
   display: flex; justify-content: space-between; align-items: center;
 }
@@ -208,7 +201,7 @@ body {
 }
 .tweak-row { padding: 10px 0; border-top: 1px solid var(--line); }
 .tweak-row:first-of-type { border-top: 0; }
-.tweak-row label { font-size: 10px; color: var(--ink-dim); letter-spacing: 0.18em; text-transform: uppercase; display: block; margin-bottom: 8px; }
+.tweak-row label { font-size:13px; color: var(--ink-dim); letter-spacing:0; display: block; margin-bottom: 8px; }
 .swatches { display: flex; gap: 8px; }
 .swatch {
   width: 26px; height: 26px; border-radius: 50%;
@@ -222,7 +215,7 @@ body {
   flex: 1;
   padding: 6px 8px;
   background: transparent; border: 1px solid var(--line-2); color: var(--ink-dim);
-  font-family: inherit; font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer;
+  font-family: inherit; font-size:12px; letter-spacing:0; cursor: pointer;
 }
 .toggle-btns button.is-on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
 
@@ -245,11 +238,9 @@ body {
 }
 .field label {
   display: block;
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 10px;
+  font-size:13px;
   color: var(--ink-mute);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
+  letter-spacing:0;
   margin-bottom: 8px;
 }
 .field input, .field textarea {
